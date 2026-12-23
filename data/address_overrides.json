@@ -2847,5 +2847,1677 @@
     "precision": "street",
     "source": "overpass_exact_place",
     "note": "Exact normalized OSM match: Tre Berte"
+  },
+  "BIENTINA||LOCALITA' QUATTRO STRADE VIA DEL MONTE EST 63/11": {
+    "fixedAddress": "Quattro Strade, Bientina",
+    "lat": 43.708955,
+    "lon": 10.65931,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Normalized localita, street, and number with proper spacing"
+  },
+  "BORGO A MOZZANO||PIAZZA S. ROCCO 5": {
+    "fixedAddress": "Corsagna, Borgo a Mozzano",
+    "lat": 43.978032,
+    "lon": 10.562496,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione Corsagna and expanded S. Rocco to San Rocco"
+  },
+  "BORGO A MOZZANO||VIA VESCOVATO 17": {
+    "fixedAddress": "Valdottavo, Borgo a Mozzano",
+    "lat": 43.943342,
+    "lon": 10.478158,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione Valdottavo"
+  },
+  "BORGO SAN LORENZO||VIA DON MILANI": {
+    "fixedAddress": "Luco di Mugello, Borgo San Lorenzo",
+    "lat": 44.001092,
+    "lon": 11.396592,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Expanded Don Milani to Don Lorenzo Milani and included frazione Luco di Mugello"
+  },
+  "CALCINAIA||VIA TOSCO ROMAGNOLA OVEST131 FORNAC": {
+    "fixedAddress": "Fornacette, Calcinaia",
+    "lat": 43.670592,
+    "lon": 10.579063,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Corrected truncated 'FORNAC' to Fornacette (frazione of Calcinaia)"
+  },
+  "CAMPORGIANO||PIAZZA S. MARIA 2": {
+    "fixedAddress": "Poggio, Camporgiano",
+    "lat": 44.14744,
+    "lon": 10.353573,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Expanded S. Maria to Santa Maria and added frazione Poggio"
+  },
+  "CAPALBIO||PIAZZA ZUCCHI 7/8": {
+    "fixedAddress": "Capalbio Scalo, Capalbio",
+    "lat": 42.408422,
+    "lon": 11.371709,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione Capalbio Scalo"
+  },
+  "CAPALBIO||VIA ZUCCHI 6": {
+    "fixedAddress": "Capalbio Scalo, Capalbio",
+    "lat": 42.408422,
+    "lon": 11.371709,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione Capalbio Scalo"
+  },
+  "CAPALBIO||VIA ZUCCHI 7/8": {
+    "fixedAddress": "Capalbio Scalo, Capalbio",
+    "lat": 42.408422,
+    "lon": 11.371709,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione Capalbio Scalo"
+  },
+  "CAPANNORI||VIA EUROPA 313- MARLIA": {
+    "fixedAddress": "Marlia, Capannori",
+    "lat": 43.891952,
+    "lon": 10.554834,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione Marlia and formatted street number"
+  },
+  "CAPOLONA||VIA 2 GIUGNO 87 LOCALITA CASTELLUCCIO": {
+    "fixedAddress": "Castelluccio, Capolona",
+    "lat": 43.52523,
+    "lon": 11.835109,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione Castelluccio."
+  },
+  "CAPOLONA||VIA DELLA CHIESA, PIEVE SAN GIOVANNI": {
+    "fixedAddress": "Pieve San Giovanni, Capolona",
+    "lat": 43.534895,
+    "lon": 11.803086,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Locality/frazione Pieve San Giovanni included."
+  },
+  "CARRARA||M.DI CARRARA - VIA C.FIORILLO": {
+    "fixedAddress": "Via Capitano Fiorillo, Marina di Carrara, Carrara",
+    "lat": 44.03998,
+    "lon": 10.044507,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Mapped M.di Carrara to Marina di Carrara."
+  },
+  "CARRARA||M.DI CARRARA - VIA C.FIORILLO 11": {
+    "fixedAddress": "Via Capitano Fiorillo, 11, Marina di Carrara, Carrara",
+    "lat": 44.040338,
+    "lon": 10.04426,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Expanded C.Fiorillo to Capitano Fiorillo and Marina di Carrara."
+  },
+  "CARRARA||RUGA A.MAGGIANI 40": {
+    "fixedAddress": "Marina di Carrara, Carrara",
+    "lat": 44.03767,
+    "lon": 10.045504,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Reordered suffix Marina di."
+  },
+  "CARRARA||VIA CAPITAN FIORILLO 11": {
+    "fixedAddress": "Via Capitano Fiorillo, 11, Carrara",
+    "lat": 44.040381,
+    "lon": 10.044348,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Standardized abbreviation."
+  },
+  "CASCIANA TERME LARI||PIAZZA DEL POPOLO 2 LAVAIANO": {
+    "fixedAddress": "Lavaiano, Casciana Terme Lari",
+    "lat": 43.628268,
+    "lon": 10.583464,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione Lavaiano."
+  },
+  "CASOLE D'ELSA||VIA CAVOUR, MONTEGUIDI": {
+    "fixedAddress": "Monteguidi, Casole d'Elsa",
+    "lat": 43.297212,
+    "lon": 11.006391,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione Monteguidi."
+  },
+  "CASTAGNETO CARDUCCI||PIAZZALE EUROPA": {
+    "fixedAddress": "Donoratico, Castagneto Carducci",
+    "lat": 43.168032,
+    "lon": 10.56641,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included locality Donoratico."
+  },
+  "CAVRIGLIA||VIA DELLA DISPENSA 4, LOCALITA CASTELNUOVO DEI SABBIONI": {
+    "fixedAddress": "Castelnuovo dei Sabbioni, Cavriglia",
+    "lat": 43.539945,
+    "lon": 11.45142,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included locality Castelnuovo dei Sabbioni"
+  },
+  "CAVRIGLIA||VIA DISPENSA 4": {
+    "fixedAddress": "Castelnuovo dei Sabbioni, Cavriglia",
+    "lat": 43.539945,
+    "lon": 11.45142,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included locality Castelnuovo dei Sabbioni"
+  },
+  "CECINA||VIA MENTANA EST 15": {
+    "fixedAddress": "San Pietro in Palazzi, Cecina",
+    "lat": 43.325645,
+    "lon": 10.507691,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione San Pietro in Palazzi"
+  },
+  "CECINA||VIA MENTANA EST 15 SAN PIETRO IN PALAZZI": {
+    "fixedAddress": "San Pietro in Palazzi, Cecina",
+    "lat": 43.325645,
+    "lon": 10.507691,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione San Pietro in Palazzi"
+  },
+  "CERRETO GUIDI||PIAZZA XXIII AGOSTO LOCALITA STABBIA": {
+    "fixedAddress": "Stabbia, Cerreto Guidi",
+    "lat": 43.785207,
+    "lon": 10.831072,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included locality Stabbia"
+  },
+  "CERTALDO||VIALE DE GASPERI 3 FIANO": {
+    "fixedAddress": "Fiano, Certaldo",
+    "lat": 43.587251,
+    "lon": 11.117434,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included locality Fiano"
+  },
+  "CERTALDO||VIALE DE GASPERI 3 LOCALITA FIANO": {
+    "fixedAddress": "Fiano, Certaldo",
+    "lat": 43.587251,
+    "lon": 11.117434,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included locality Fiano"
+  },
+  "COLLE DI VAL D'ELSA||VIA LARGO DELLA MISERICORDIA 1": {
+    "fixedAddress": "Le Grazie, Colle di Val d'Elsa",
+    "lat": 43.419728,
+    "lon": 11.100304,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included locality Le Grazie"
+  },
+  "COLLESALVETTI||VIA CARLO MARX 47": {
+    "fixedAddress": "Stagno, Collesalvetti",
+    "lat": 43.59246,
+    "lon": 10.350764,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione Stagno"
+  },
+  "COLLESALVETTI||VIA STURZO 15 GUASTICCE": {
+    "fixedAddress": "Guasticce, Collesalvetti",
+    "lat": 43.597759,
+    "lon": 10.410136,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Expanded Sturzo to Don Luigi Sturzo, added frazione Guasticce and comune Collesalvetti."
+  },
+  "COREGLIA ANTELMINELLI||PIAZZA DELLE BOTTEGHE 17": {
+    "fixedAddress": "Piano di Coreglia, Coreglia Antelminelli",
+    "lat": 44.037034,
+    "lon": 10.498709,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Resolved 'P.NO DI COREGLIA' to 'Piano di Coreglia'."
+  },
+  "CORTONA||C.S. BURCINELLA 229 FRATTA": {
+    "fixedAddress": "Fratta, Cortona",
+    "lat": 43.27669,
+    "lon": 11.923028,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Added frazione Fratta and resolved C.S. to Località Burcinella."
+  },
+  "CORTONA||VIA COL DI MORRO TEVERINA": {
+    "fixedAddress": "Teverina, Cortona",
+    "lat": 43.31146,
+    "lon": 12.095778,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included frazione Teverina."
+  },
+  "FABBRICHE DI VERGEMOLI||C/O MUNICIPIO - FABBR. DI VALLICO": {
+    "fixedAddress": "Municipio, Fabbriche di Vallico, Fabbriche di Vergemoli",
+    "lat": 43.999388,
+    "lon": 10.432269,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "C/O Municipio in Fabbriche di Vallico (former comune, now Fabbriche di Vergemoli)."
+  },
+  "FABBRICHE DI VERGEMOLI||FABBRICHE DI VERGEMOLI LOCALITA CAMPACCIO": {
+    "fixedAddress": "Località Campaccio, Fabbriche di Vergemoli",
+    "lat": 44.004193,
+    "lon": 10.438864,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Extracted locality Campaccio in Fabbriche di Vergemoli."
+  },
+  "FIESOLE||PIAN DI S. BARTOLO VIA CIPRESSINI 21": {
+    "fixedAddress": "Via Cipressini, 21, Pian di San Bartolo, Fiesole",
+    "lat": 43.834944,
+    "lon": 11.28769,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Included locality Pian di San Bartolo."
+  },
+  "FILATTIERA||SCORCETOLI - VIA NAZIONALE 53": {
+    "fixedAddress": "Scorcetoli, Filattiera",
+    "lat": 44.344267,
+    "lon": 9.911963,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included frazione Scorcetoli."
+  },
+  "FIVIZZANO||GRAGNOLA - VIA AULELLA 2": {
+    "fixedAddress": "Gragnola, Fivizzano",
+    "lat": 44.191992,
+    "lon": 10.108106,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Extracted street, number, frazione and comune."
+  },
+  "FIVIZZANO||MONZONE - VIA PROVINCIALE PER VINCA": {
+    "fixedAddress": "Monzone, Fivizzano",
+    "lat": 44.159048,
+    "lon": 10.12957,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Extracted street with frazione and comune."
+  },
+  "FIVIZZANO||SOLIERA - VIA ALPI APUANE 3": {
+    "fixedAddress": "Soliera, Fivizzano",
+    "lat": 44.208193,
+    "lon": 10.069726,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Standardized format with frazione and comune."
+  },
+  "FIVIZZANO||VIA ALPI APUANE 3": {
+    "fixedAddress": "Soliera, Fivizzano",
+    "lat": 44.208193,
+    "lon": 10.069726,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Reversed order of address elements normalized."
+  },
+  "FOIANO DELLA CHIANA||CASA DELLA SALUTE": {
+    "fixedAddress": "Viale Umberto I, Foiano della Chiana",
+    "lat": 43.255045,
+    "lon": 11.814026,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Generic health facility name mapped to its standard street location in Foiano della Chiana."
+  },
+  "FOIANO DELLA CHIANA||CASA DELLA SALUTE DI FOIANO": {
+    "fixedAddress": "Viale Umberto I, Foiano della Chiana",
+    "lat": 43.255045,
+    "lon": 11.814026,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Generic health facility name mapped to typical local health address."
+  },
+  "FOIANO DELLA CHIANA||CASA DELLA SALUTE FOIANO": {
+    "fixedAddress": "Viale Umberto I, Foiano della Chiana",
+    "lat": 43.255045,
+    "lon": 11.814026,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Generic health facility name mapped to typical local health address."
+  },
+  "FOIANO DELLA CHIANA||CASA DELLA SALUTE VIALE UMBERTO I": {
+    "fixedAddress": "Viale Umberto I, Foiano della Chiana",
+    "lat": 43.255045,
+    "lon": 11.814026,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Explicit street provided with facility name."
+  },
+  "FOIANO DELLA CHIANA||CASA SALUTE FOIANO DELLA CHIANA FOIANO DELLA CHIAN": {
+    "fixedAddress": "Viale Umberto I, Foiano della Chiana",
+    "lat": 43.255045,
+    "lon": 11.814026,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Messy health facility entry mapped to standard health location street."
+  },
+  "FOIANO DELLA CHIANA||VIALE UMBERTO I, CASA DELLA SALUTE": {
+    "fixedAddress": "Viale Umberto I, Foiano della Chiana",
+    "lat": 43.255045,
+    "lon": 11.814026,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted street for health facility."
+  },
+  "FOSCIANDORA||VIA ROMA 4": {
+    "fixedAddress": "Via Roma, 4, Migliano, Fosciandora",
+    "lat": 44.118521,
+    "lon": 10.455056,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized street, number, frazione and comune."
+  },
+  "FOSDINOVO||CANIPAROLA": {
+    "fixedAddress": "Viale Malaspina, Caniparola, Fosdinovo",
+    "lat": 44.104212,
+    "lon": 9.994046,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted district street and frazione."
+  },
+  "FOSDINOVO||VIA A.COCCHI": {
+    "fixedAddress": "Caniparola, Fosdinovo",
+    "lat": 44.107837,
+    "lon": 9.997785,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Expanded initials and included frazione."
+  },
+  "FUCECCHIO||CASA DI COMUNITÀ PIAZZA SPARTACO LAVAGNINI 5": {
+    "fixedAddress": "Piazza Spartaco Lavagnini, 5, Fucecchio",
+    "lat": 43.73088,
+    "lon": 10.807626,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Extracted piazza and house number for community house."
+  },
+  "FUCECCHIO||VIA C.BATTISTI 87": {
+    "fixedAddress": "Via Cesare Battisti, 87, Fucecchio",
+    "lat": 43.723935,
+    "lon": 10.825178,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded abbreviation 'C. Battisti' and included house number."
+  },
+  "GAIOLE IN CHIANTI||LECCHI IN CHIANTI": {
+    "fixedAddress": "Lecchi in Chianti, Gaiole in Chianti",
+    "lat": 43.433653,
+    "lon": 11.400314,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Frazione location."
+  },
+  "GAIOLE IN CHIANTI||MONTI": {
+    "fixedAddress": "Monti, Gaiole in Chianti",
+    "lat": 43.401889,
+    "lon": 11.425463,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Frazione location."
+  },
+  "GAIOLE IN CHIANTI||MONTI IN CHIANTI": {
+    "fixedAddress": "Monti in Chianti, Gaiole in Chianti",
+    "lat": 43.401889,
+    "lon": 11.425463,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Extracted locality Monti in Chianti in Gaiole in Chianti"
+  },
+  "GAVORRANO||VIA DELL'ASILO 1": {
+    "fixedAddress": "Caldana, Gavorrano",
+    "lat": 42.89485,
+    "lon": 10.926833,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Extracted frazione Caldana"
+  },
+  "GAVORRANO||VIA DELL'ASILO 8": {
+    "fixedAddress": "Caldana, Gavorrano",
+    "lat": 42.89485,
+    "lon": 10.926833,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Extracted frazione Caldana"
+  },
+  "GAVORRANO||VIA DELLA COOPERAZIONE": {
+    "fixedAddress": "Giuncarico, Gavorrano",
+    "lat": 42.906894,
+    "lon": 10.991649,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Extracted frazione Giuncarico"
+  },
+  "GAVORRANO||VIA TOGLIATTI 1": {
+    "fixedAddress": "Bagno di Gavorrano, Gavorrano",
+    "lat": 42.939344,
+    "lon": 10.886921,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Completed truncated 'Bagno di' to Bagno di Gavorrano"
+  },
+  "GREVE IN CHIANTI||PIAZZA NATALE ANICHINI 1 LUCOLENA": {
+    "fixedAddress": "Lucolena, Greve in Chianti",
+    "lat": 43.57332,
+    "lon": 11.387909,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Extracted frazione Lucolena"
+  },
+  "GROSSETO||PIAZZA PIONIERI DI MAREMMA 3": {
+    "fixedAddress": "Rispescia, Grosseto",
+    "lat": 42.706974,
+    "lon": 11.134979,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Extracted locality Rispescia"
+  },
+  "GROSSETO||VIA DEL COMBATTENTE 17": {
+    "fixedAddress": "Alberese, Grosseto",
+    "lat": 42.669208,
+    "lon": 11.105781,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Extracted locality Alberese"
+  },
+  "GROSSETO||VIA PAPA GIOVANNI XXII 1": {
+    "fixedAddress": "Via Papa Giovanni XXIII, 1, Grosseto",
+    "lat": 42.755786,
+    "lon": 11.557686,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Corrected Roman numerals XXII to XXIII"
+  },
+  "GUARDISTALLO||VIA SALAIOLA 19 LOCALITA CASINO DI TERRA": {
+    "fixedAddress": "Casino di Terra, Guardistallo",
+    "lat": 43.328451,
+    "lon": 10.662866,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted locality Casino di Terra"
+  },
+  "LARCIANO||VIA GIUSTI 2": {
+    "fixedAddress": "Via Giuseppe Giusti, 2, Larciano",
+    "lat": 43.823523,
+    "lon": 10.878134,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded Giusti to Giuseppe Giusti"
+  },
+  "LIVORNO||VIA ANTONIO ROSMINI SERBATI 3": {
+    "fixedAddress": "Via Rosmini, Livorno",
+    "lat": 43.521586,
+    "lon": 10.317733,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized Rosmini Serbati"
+  },
+  "LIVORNO||VIA DEL LITORALE 475": {
+    "fixedAddress": "Quercianella, Livorno",
+    "lat": 43.458866,
+    "lon": 10.367512,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Extracted frazione Quercianella"
+  },
+  "LIVORNO||VIA ROSMIMI SERBATI 3": {
+    "fixedAddress": "Via Rosmini, Livorno",
+    "lat": 43.521586,
+    "lon": 10.317733,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Corrected typo 'Rosmimi' to 'Rosmini'"
+  },
+  "LUCCA||PONTE DEL GIGLIO 1": {
+    "fixedAddress": "Arsina, Lucca",
+    "lat": 43.891302,
+    "lon": 10.493991,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Includes locality Arsina"
+  },
+  "LUCCA||VIA MARTI 43 LUCCA": {
+    "fixedAddress": "San Marco, Lucca",
+    "lat": 43.853657,
+    "lon": 10.50747,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Mapped 'Via MartI' to 'Via Agostino Marti' in S. Marco, Lucca"
+  },
+  "LUCCA||VIA PISANA VECCHIA 948": {
+    "fixedAddress": "Sant'Anna, Lucca",
+    "lat": 43.843499,
+    "lon": 10.490967,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Includes locality Sant'Anna"
+  },
+  "LUCCA||VIA PISANA VECCHIA 948 S. ANNA FARMACIA MARTINELLI": {
+    "fixedAddress": "Sant'Anna, Lucca",
+    "lat": 43.843499,
+    "lon": 10.490967,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Includes pharmacy reference, normalized to street and locality"
+  },
+  "LUCCA||VIA PISANA VECCHIA 948/966": {
+    "fixedAddress": "Sant'Anna, Lucca",
+    "lat": 43.843499,
+    "lon": 10.490967,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Range of civic numbers in Sant'Anna, Lucca"
+  },
+  "LUCCA||VIA PISANA VECCHIA 966/948": {
+    "fixedAddress": "Sant'Anna, Lucca",
+    "lat": 43.843499,
+    "lon": 10.490967,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Inverted range normalized to Sant'Anna, Lucca"
+  },
+  "MANCIANO||P. DELLA CHIESA S.MARTINO FIOR": {
+    "fixedAddress": "Piazza della Chiesa, Manciano",
+    "lat": 42.537183,
+    "lon": 11.341213,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Interpreted S.MARTINO FIOR as San Martino sul Fiora in Manciano"
+  },
+  "MANCIANO||VIA CALETRA MARSILIANA": {
+    "fixedAddress": "Via Caletra, Marsiliana, Manciano",
+    "lat": 42.53591,
+    "lon": 11.343512,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Includes frazione Marsiliana"
+  },
+  "MANCIANO||VIA FERMI 6 MONTEMERANO": {
+    "fixedAddress": "Via Enrico Fermi 6, Montemerano, Manciano",
+    "lat": 42.621167,
+    "lon": 11.490071,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Includes frazione Montemerano"
+  },
+  "MARCIANA MARINA||PROCCHIO - VIA DI VIALE GRANDE": {
+    "fixedAddress": "Procchio, Marciana",
+    "lat": 42.786012,
+    "lon": 10.244091,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Procchio is physically in Marciana (often misattributed to Marciana Marina)"
+  },
+  "MARCIANA||LOCALITA POMONTE VIA DEL PASSATOIO": {
+    "fixedAddress": "Via del Passatoio, Pomonte, Marciana",
+    "lat": 42.74929,
+    "lon": 10.126414,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Includes locality Pomonte"
+  },
+  "MARCIANA||VIA VALLE GRANDE 1 LOCALITA PROCCHIO": {
+    "fixedAddress": "Procchio, Marciana",
+    "lat": 42.786012,
+    "lon": 10.244091,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Includes locality Procchio"
+  },
+  "MARLIANA||VIA CASTELLANA EX SCUOLA": {
+    "fixedAddress": "Via Castellana, Casore del Monte, Marliana",
+    "lat": 43.933742,
+    "lon": 10.80887,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted street and locality Casore del Monte"
+  },
+  "MARRADI||VIA DINO CAMPANA 12/A": {
+    "fixedAddress": "Via Dino Campana 12/A, Marradi",
+    "lat": 44.073089,
+    "lon": 11.608906,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Ignored schedule text in raw address"
+  },
+  "MASSA MARITTIMA||C/O FARMACIA PANNI VALPIANA": {
+    "fixedAddress": "FARMACIA PANNI, Massa Marittima",
+    "lat": 43.003688,
+    "lon": 10.848728,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Pharmacy reference in Valpiana locality"
+  },
+  "MASSA MARITTIMA||VIE DEL CANCELLONE 2": {
+    "fixedAddress": "Via del Cancellone 2, Valpiana, Massa Marittima",
+    "lat": 43.003688,
+    "lon": 10.848728,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Corrected plural 'Vie' to singular 'Via' and mapped locality Valpiana"
+  },
+  "MASSAROSA||PIAZZA DELLA CHIESA -BOZZANO": {
+    "fixedAddress": "Piazza della Chiesa, Massarosa",
+    "lat": 43.89826,
+    "lon": 10.317882,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted frazione Bozzano"
+  },
+  "MASSAROSA||STIAVA": {
+    "fixedAddress": "Stiava, Massarosa",
+    "lat": 43.897986,
+    "lon": 10.318656,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Only locality provided"
+  },
+  "MASSAROSA||VIA SARZANESE PIANO DI MOMMIO": {
+    "fixedAddress": "Piano di Mommio, Massarosa",
+    "lat": 43.909943,
+    "lon": 10.272922,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Mapped to Piano di Mommio via Ciucci pharmacy reference"
+  },
+  "MASSAROSA||VIA VITTORIO MANZONI / P.SSO MISERICORDIA": {
+    "fixedAddress": "Via Manzoni, Massarosa",
+    "lat": 43.867714,
+    "lon": 10.341752,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Cleaned reference to Misericordia"
+  },
+  "MINUCCIANO||GORFIGLIANO VIA DEL BAGNO N. 5": {
+    "fixedAddress": "Via del Bagno 5, Gorfigliano, Minucciano",
+    "lat": 44.145963,
+    "lon": 10.249982,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted frazione Gorfigliano"
+  },
+  "MINUCCIANO||GRAMOLAZZO VIA PRIMO TONINI": {
+    "fixedAddress": "Via Primo Tonini, Gramolazzo, Minucciano",
+    "lat": 44.162371,
+    "lon": 10.243362,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted frazione Gramolazzo"
+  },
+  "MINUCCIANO||MINUCCIANO VIA IV NOVEMBRE PIEVE SAN LORENZO": {
+    "fixedAddress": "Pieve San Lorenzo, Minucciano",
+    "lat": 44.194113,
+    "lon": 10.196332,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Extracted frazione Pieve San Lorenzo"
+  },
+  "MINUCCIANO||VIA BAGNO": {
+    "fixedAddress": "Via del Bagno, Gorfigliano, Minucciano",
+    "lat": 44.145963,
+    "lon": 10.249982,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Mapped to Gorfigliano via Misericordia reference"
+  },
+  "MONTALCINO||VIA UMBERTO I, LOCALITA MONTISI DISTRETTO USL": {
+    "fixedAddress": "Via Umberto I, Montisi, Montalcino",
+    "lat": 43.158839,
+    "lon": 11.65474,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included locality Montisi"
+  },
+  "MONTALCINO||VIA XX SETTEMBRE LOCALITA' SAN GIOVANNI D'ASSO 15": {
+    "fixedAddress": "Via XX Settembre, 15, San Giovanni d'Asso, Montalcino",
+    "lat": 43.15516,
+    "lon": 11.588552,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded locality San Giovanni d'Asso"
+  },
+  "MONTALE||VIA DEL PIANO CARICATORE 8": {
+    "fixedAddress": "Stazione, Montale",
+    "lat": 43.914266,
+    "lon": 11.009363,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Standardized street with Stazione reference"
+  },
+  "MONTECARLO||PIAZZA NENNI 1 LOCALITA TURCHETTO": {
+    "fixedAddress": "Turchetto, Montecarlo",
+    "lat": 43.831404,
+    "lon": 10.639274,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Standardized Nenni and added locality Turchetto"
+  },
+  "MONTECARLO||PIAZZA PIETRO NENNI 1": {
+    "fixedAddress": "Turchetto, Montecarlo",
+    "lat": 43.831404,
+    "lon": 10.639274,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Duplicate of entry 4 with standard formatting"
+  },
+  "MONTEMURLO||VIA R. SCARPETTINI 370/2": {
+    "fixedAddress": "Oste, Montemurlo",
+    "lat": 43.904518,
+    "lon": 11.030117,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included locality Oste"
+  },
+  "MONTEPULCIANO||VIALE F.LLI BRASCHI 45": {
+    "fixedAddress": "Acquaviva, Montepulciano",
+    "lat": 43.114267,
+    "lon": 11.864,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Expanded F.lli to Fratelli and included Acquaviva"
+  },
+  "MONTERIGGIONI||VIA ACHILLE GRANDI 9": {
+    "fixedAddress": "Via Achille Grandi, 9, Castellina Scalo, Monteriggioni",
+    "lat": 43.406026,
+    "lon": 11.212254,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included Castellina Scalo locality"
+  },
+  "MONTERIGGIONI||VIA BERRETTINI 10": {
+    "fixedAddress": "Castellina Scalo, Monteriggioni",
+    "lat": 43.40578,
+    "lon": 11.210407,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Standardized Berrettini street in Castellina Scalo"
+  },
+  "MONTERIGGIONI||VIA BERRETTINI 10 LOCALITA CASTELLINA SCALO": {
+    "fixedAddress": "Castellina Scalo, Monteriggioni",
+    "lat": 43.40578,
+    "lon": 11.210407,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Duplicate of entry 12"
+  },
+  "MONTERIGGIONI||VIA E. BERRETTINI 10 CASTELLINA SCALO": {
+    "fixedAddress": "Castellina Scalo, Monteriggioni",
+    "lat": 43.40578,
+    "lon": 11.210407,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Expanded E. to Berrettini standard form"
+  },
+  "MONTERIGGIONI||VIA MOTARIOSO 9/A": {
+    "fixedAddress": "Montarioso, Monteriggioni",
+    "lat": 43.350059,
+    "lon": 11.309665,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Extracted locality Montarioso, ignoring schedule note"
+  },
+  "MONTEROTONDO MARITTIMO||LOCALITA' FRASSINE": {
+    "fixedAddress": "Frassine, Monterotondo Marittimo",
+    "lat": 43.115812,
+    "lon": 10.766179,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Locality Frassine"
+  },
+  "MONTEROTONDO MARITTIMO||LOCALITA' LAGO BORACIFERO": {
+    "fixedAddress": "Lago Boracifero, Monterotondo Marittimo",
+    "lat": 43.151099,
+    "lon": 10.811242,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Locality Lago Boracifero"
+  },
+  "MONTESPERTOLI||VIA 2 AGOSTO 20/22 MARTIGNANA": {
+    "fixedAddress": "Martignana, Montespertoli",
+    "lat": 43.67347,
+    "lon": 10.992061,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Normalized street and frazione"
+  },
+  "MONTEVARCHI||MONTEVARCHI VIA ROMA N. 156": {
+    "fixedAddress": "Via Roma 156, Montevarchi",
+    "lat": 43.523143,
+    "lon": 11.567657,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Cleaned formatting"
+  },
+  "PALAIA||P-ZZA GREGORIO SOLDANI FORCOLI": {
+    "fixedAddress": "Forcoli, Palaia",
+    "lat": 43.604452,
+    "lon": 10.704069,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Expanded P-zza to Piazza and included frazione"
+  },
+  "PALAIA||VIA XXX NOVEMBRE 2": {
+    "fixedAddress": "Forcoli, Palaia",
+    "lat": 43.604452,
+    "lon": 10.704069,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Normalized address with frazione Forcoli"
+  },
+  "PALAIA||VIA XXX NOVEMBRE 2 FORCOLI": {
+    "fixedAddress": "Forcoli, Palaia",
+    "lat": 43.604452,
+    "lon": 10.704069,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Removed duplicated frazione suffix"
+  },
+  "PALAIA||VIA XXX NOVEMBRE FORCOLI N. 2": {
+    "fixedAddress": "Forcoli, Palaia",
+    "lat": 43.604452,
+    "lon": 10.704069,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Reordered street number format"
+  },
+  "PISTOIA||PIAZZA BEGLIOMINI 5": {
+    "fixedAddress": "Piteccio, Pistoia",
+    "lat": 44.009819,
+    "lon": 10.901232,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included località Piteccio"
+  },
+  "PISTOIA||VIA PROV. LUCCHESE 88": {
+    "fixedAddress": "Via Provinciale Lucchese 88, Pontelungo, Pistoia",
+    "lat": 43.922973,
+    "lon": 10.889596,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded Prov. and included Pontelungo"
+  },
+  "PISTOIA||VIA PROV.LE PRATESE 316": {
+    "fixedAddress": "Via Provinciale Pratese 316, Nespolo, Pistoia",
+    "lat": 43.920624,
+    "lon": 10.948888,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded Prov.le and included Nespolo"
+  },
+  "PISTOIA||VIA STATALE FIORENTINA 571": {
+    "fixedAddress": "Bottegone, Pistoia",
+    "lat": 43.892808,
+    "lon": 10.958683,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included Bottegone locality"
+  },
+  "POMARANCE||DISTRETTO VIA ROMA": {
+    "fixedAddress": "Serrazzano, Pomarance",
+    "lat": 43.218405,
+    "lon": 10.812949,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Distretto implies a district/facility on Via Roma in Serrazzano"
+  },
+  "POMARANCE||SERRAZZANO VIA CASTELLO": {
+    "fixedAddress": "Via Castello, Serrazzano, Pomarance",
+    "lat": 43.216062,
+    "lon": 10.814159,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized with frazione Serrazzano"
+  },
+  "POMARANCE||VIA LEONE XIII": {
+    "fixedAddress": "Larderello, Pomarance",
+    "lat": 43.239558,
+    "lon": 10.889188,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized with locality Larderello"
+  },
+  "POMARANCE||VIA LEONE XIII 8 LARDERELLO": {
+    "fixedAddress": "Larderello, Pomarance",
+    "lat": 43.239558,
+    "lon": 10.889188,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized with house number and locality Larderello"
+  },
+  "PONSACCO||STUDI MEDICI GALILEO VIA DI GELLO 95": {
+    "fixedAddress": "Via di Gello 95, Ponsacco",
+    "lat": 43.624535,
+    "lon": 10.625266,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Studi Medici Galileo is a facility name on Via di Gello"
+  },
+  "PONSACCO||VIA G. CARDUCCI 55/E": {
+    "fixedAddress": "Via Giosuè Carducci, Ponsacco",
+    "lat": 43.621124,
+    "lon": 10.632173,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized Carducci street address with house number"
+  },
+  "PONSACCO||VIA VALDERA C N 62": {
+    "fixedAddress": "Via Valdera 62, Ponsacco",
+    "lat": 43.632983,
+    "lon": 10.628871,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Cleaned up 'c n' notation to standard house number"
+  },
+  "PONTEDERA||PIAZZA DELLA CASA BIANCA": {
+    "fixedAddress": "Treggiaia, Pontedera",
+    "lat": 43.62403,
+    "lon": 10.677564,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Normalized with frazione Treggiaia"
+  },
+  "PONTEDERA||PIAZZA DELLA CASA BIANCA 1/A": {
+    "fixedAddress": "Treggiaia, Pontedera",
+    "lat": 43.62403,
+    "lon": 10.677564,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Normalized with house number 1/A and frazione Treggiaia"
+  },
+  "PONTEDERA||PIAZZA DELLA CASA BIANCA N 1 TREGGIAIA": {
+    "fixedAddress": "Treggiaia, Pontedera",
+    "lat": 43.62403,
+    "lon": 10.677564,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Normalized with house number 1 and frazione Treggiaia"
+  },
+  "PONTEDERA||PIAZZA DELLA CASA BIANCA TREGGIAIA 4": {
+    "fixedAddress": "Treggiaia, Pontedera",
+    "lat": 43.62403,
+    "lon": 10.677564,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Normalized with house number 4 and frazione Treggiaia"
+  },
+  "PONTEDERA||VIA BELLINCIONI": {
+    "fixedAddress": "Romito, Pontedera",
+    "lat": 43.649516,
+    "lon": 10.645537,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Normalized with frazione Romito"
+  },
+  "PONTEDERA||VIA BELLINCIONI ROMITO": {
+    "fixedAddress": "Romito, Pontedera",
+    "lat": 43.649516,
+    "lon": 10.645537,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Normalized with frazione Romito"
+  },
+  "POPPI||CASA DELLA SALUTE VIA N. SAURO 8 PONTE A": {
+    "fixedAddress": "Ponte a Poppi, Poppi",
+    "lat": 43.728515,
+    "lon": 11.76842,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Completed truncated frazione 'Ponte a Poppi'"
+  },
+  "POPPI||VIA NAZARIO SAURO 8": {
+    "fixedAddress": "Ponte a Poppi, Poppi",
+    "lat": 43.728515,
+    "lon": 11.76842,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Completed truncated frazione 'Ponte a Poppi'"
+  },
+  "POPPI||VIA NAZARIO SAURO 8 CASA DELLA SALUTE": {
+    "fixedAddress": "Ponte a Poppi, Poppi",
+    "lat": 43.728515,
+    "lon": 11.76842,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Casa della Salute is a health facility on Via Nazario Sauro in Ponte a Poppi"
+  },
+  "POPPI||VIA NAZARIO SAURO 8 PONTE A": {
+    "fixedAddress": "Ponte a Poppi, Poppi",
+    "lat": 43.728515,
+    "lon": 11.76842,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Completed truncated frazione 'Ponte a Poppi'"
+  },
+  "PRATOVECCHIO STIA||VIALE ROMA 5": {
+    "fixedAddress": "Pratovecchio, Pratovecchio Stia",
+    "lat": 43.787635,
+    "lon": 11.722806,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Normalized to Viale Roma in the Pratovecchio locality"
+  },
+  "RAPOLANO TERME||STRADA E. MONTALE SERRE DI RAPOLANO": {
+    "fixedAddress": "Serre di Rapolano, Rapolano Terme",
+    "lat": 43.257957,
+    "lon": 11.617014,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Expanded E. Montale to Eugenio Montale and included Serre di Rapolano frazione"
+  },
+  "REGGELLO||VIA T. TASSO 14": {
+    "fixedAddress": "Vaggio, Reggello",
+    "lat": 43.641014,
+    "lon": 11.506571,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Expanded T. Tasso to Tommaso Tasso and included Vaggio frazione"
+  },
+  "RIGNANO SULL'ARNO||PIAZZA SANDRO PERTINI 1- TORRI": {
+    "fixedAddress": "Torri, Rignano sull'Arno",
+    "lat": 43.745255,
+    "lon": 11.445422,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included Torri frazione"
+  },
+  "RIGNANO SULL'ARNO||VIA LA PIRA 38": {
+    "fixedAddress": "Rosano, Rignano sull'Arno",
+    "lat": 43.769351,
+    "lon": 11.423997,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Standardized Via La Pira in Rosano frazione"
+  },
+  "ROCCASTRADA||VIA FIUME": {
+    "fixedAddress": "Via Fiume, Ribolla, Roccastrada",
+    "lat": 42.971196,
+    "lon": 11.034717,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized Via Fiume in Ribolla locality"
+  },
+  "ROCCASTRADA||VIA FIUME 0": {
+    "fixedAddress": "Via Fiume, Ribolla, Roccastrada",
+    "lat": 42.971196,
+    "lon": 11.034717,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Cleaned house number 0 and standardized Via Fiume in Ribolla"
+  },
+  "ROCCASTRADA||VIA FIUME 2": {
+    "fixedAddress": "Via Fiume, Ribolla, Roccastrada",
+    "lat": 42.971196,
+    "lon": 11.034717,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted street, frazione, and comune, removing schedule notes."
+  },
+  "ROCCASTRADA||VIA GIUSEPPE GARIBALDI 0": {
+    "fixedAddress": "Via Giuseppe Garibaldi, Sassofortino, Roccastrada",
+    "lat": 43.024489,
+    "lon": 11.109348,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted street and frazione."
+  },
+  "ROCCASTRADA||VIA VECCHIA": {
+    "fixedAddress": "Via Vecchia, Sticciano, Roccastrada",
+    "lat": 42.932845,
+    "lon": 11.124443,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted street and frazione, removing schedule notes."
+  },
+  "ROSIGNANO MARITTIMO||PIAZZA GRAMSCI 7 CASTELNUOVO DELLA MISERICORDIA": {
+    "fixedAddress": "Piazza Gramsci, Castelnuovo della Misericordia, Rosignano Marittimo",
+    "lat": 43.44248,
+    "lon": 10.450059,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Incorporated frazione name."
+  },
+  "SAN CASCIANO DEI BAGNI||VIA DEL POGGIO 6": {
+    "fixedAddress": "Via del Poggio, Celle sul Rigo, San Casciano dei Bagni",
+    "lat": 42.861178,
+    "lon": 11.820229,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted street and frazione."
+  },
+  "SAN CASCIANO DEI BAGNI||VIA MAZZINI 20": {
+    "fixedAddress": "Via Mazzini, Palazzone, San Casciano dei Bagni",
+    "lat": 42.88585,
+    "lon": 11.93253,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted street and frazione."
+  },
+  "SAN GIMIGNANO||PARCO DELLA RIMEMBRANZA - ULIGNANO": {
+    "fixedAddress": "Ulignano, San Gimignano",
+    "lat": 43.503847,
+    "lon": 11.081379,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Normalized street and frazione."
+  },
+  "SAN GIMIGNANO||PIAZZA DELLA RIMEMBRANZA 1, ULIGNANO": {
+    "fixedAddress": "Ulignano, San Gimignano",
+    "lat": 43.503847,
+    "lon": 11.081379,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Standardized address with frazione."
+  },
+  "SAN GIMIGNANO||ULIGNANO": {
+    "fixedAddress": "Ulignano, San Gimignano",
+    "lat": 43.503847,
+    "lon": 11.081379,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Only frazione provided."
+  },
+  "SAN GIOVANNI VALDARNO||S.GIOVANNI V.NO VIA NAPOLI 21": {
+    "fixedAddress": "Via Napoli, San Giovanni Valdarno",
+    "lat": 43.567951,
+    "lon": 11.528973,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed city abbreviation and extra notes."
+  },
+  "SAN GIOVANNI VALDARNO||VIA 24 LUGLIO N.4": {
+    "fixedAddress": "Via XXIV Luglio, San Giovanni Valdarno",
+    "lat": 43.559576,
+    "lon": 11.535894,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Converted numbers to Roman numerals for standard Italian street naming."
+  },
+  "SAN GIULIANO TERME||VIA G. MATTEOTTI 83 P.A GELLO": {
+    "fixedAddress": "Via Giacomo Matteotti, San Giuliano Terme",
+    "lat": 43.756991,
+    "lon": 10.43074,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded initials and included frazione Gello."
+  },
+  "SAN GIULIANO TERME||VIA M.LUTHER KING": {
+    "fixedAddress": "Via Martin Luther King, San Giuliano Terme",
+    "lat": 43.757846,
+    "lon": 10.432993,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded Martin Luther King, removed internal facility text."
+  },
+  "SAN GIULIANO TERME||VIA MARTIN L K CASA DI COMUNITÀ/DISTRETTO": {
+    "fixedAddress": "Via Martin Luther King, San Giuliano Terme",
+    "lat": 43.757846,
+    "lon": 10.432993,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded Martin Luther King."
+  },
+  "SAN GIULIANO TERME||VIA MARTIN L.KING 10 CASA DI COMUNITÀ/DISTRETTO": {
+    "fixedAddress": "Via Martin Luther King, San Giuliano Terme",
+    "lat": 43.757846,
+    "lon": 10.432993,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded Martin Luther King and house number."
+  },
+  "SAN GODENZO||VIA DEL BORGO": {
+    "fixedAddress": "Via del Borgo, Castagno d'Andrea, San Godenzo",
+    "lat": 43.898327,
+    "lon": 11.660223,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted street and frazione."
+  },
+  "SAN MARCELLO PITEGLIO||PITEGLIO": {
+    "fixedAddress": "Piteglio, San Marcello Piteglio",
+    "lat": 44.028231,
+    "lon": 10.765738,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Raw data only specifies the locality/frazione Piteglio."
+  },
+  "SAN MARCELLO PITEGLIO||VIA DELLE SCUOLE 2": {
+    "fixedAddress": "Popiglio, San Marcello Piteglio",
+    "lat": 44.044846,
+    "lon": 10.751842,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Standardized street, house number, frazione, and comune."
+  },
+  "SAN MINIATO||VIA SAMMINIATESE 114/B LOCALITA LA SCALA": {
+    "fixedAddress": "La Scala, San Miniato",
+    "lat": 43.691743,
+    "lon": 10.864743,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Normalized fractional house number and included locality La Scala."
+  },
+  "SAN MINIATO||VIA SAMMINIATESE 116/A LOCALITA LA SCALA": {
+    "fixedAddress": "La Scala, San Miniato",
+    "lat": 43.691743,
+    "lon": 10.864743,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Normalized fractional house number and included locality La Scala."
+  },
+  "SAN VINCENZO||PIAZZA GIOVANNI XXIII DISTRETTO": {
+    "fixedAddress": "Piazza Giovanni XXIII, San Vincenzo",
+    "lat": 43.094239,
+    "lon": 10.54576,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed district label; kept standard piazza name."
+  },
+  "SANSEPOLCRO||CASA DI COMUNITÀ - VIA DEI MONTEFELTRO 1": {
+    "fixedAddress": "Via dei Montefeltro 1, Sansepolcro",
+    "lat": 43.571674,
+    "lon": 12.144732,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed 'Casa di Comunità' prefix for address lookup."
+  },
+  "SANTA LUCE||VIA DEL COMMERCIO SUD 241 POMAIA": {
+    "fixedAddress": "Pomaia, Santa Luce",
+    "lat": 43.43329,
+    "lon": 10.566372,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione Pomaia."
+  },
+  "SCANSANO||VIA DELLA FATTORIA": {
+    "fixedAddress": "Pomonte, Scansano",
+    "lat": 42.634882,
+    "lon": 11.408701,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Removed SNC and ex-asilo note, included locality Pomonte."
+  },
+  "SCANSANO||VIA DELLA STAZIONE": {
+    "fixedAddress": "Baccinello, Scansano",
+    "lat": 42.790657,
+    "lon": 11.364062,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Removed SNC, included locality Baccinello."
+  },
+  "SCANSANO||VIA GARIBALDI": {
+    "fixedAddress": "Murci, Scansano",
+    "lat": 42.733015,
+    "lon": 11.41095,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included locality Murci."
+  },
+  "SCARLINO||VIA AURELIA SUD 22": {
+    "fixedAddress": "Scarlino Scalo, Scarlino",
+    "lat": 42.942394,
+    "lon": 10.8366,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione Scarlino Scalo."
+  },
+  "SCARLINO||VIA AURELIA VECCHIA 20": {
+    "fixedAddress": "Scarlino Scalo, Scarlino",
+    "lat": 42.942394,
+    "lon": 10.8366,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Standardized address with locality Scarlino Scalo"
+  },
+  "SCARPERIA E SAN PIERO||LARGO FRILLI 1": {
+    "fixedAddress": "Vicolo del Lione, Scarperia e San Piero",
+    "lat": 43.963957,
+    "lon": 11.324858,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Primary street Largo Frilli with secondary reference Vicolo del Lione"
+  },
+  "SCARPERIA E SAN PIERO||VIA LIBERTA' 1 LOCALITA SANT'AGATA": {
+    "fixedAddress": "Sant'Agata, Scarperia e San Piero",
+    "lat": 44.02063,
+    "lon": 11.334962,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Includes frazione Sant'Agata"
+  },
+  "SERAVEZZA||C/O CROCE BIANCA QUERCETA": {
+    "fixedAddress": "Querceta, Seravezza",
+    "lat": 43.976594,
+    "lon": 10.20043,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Refers to Croce Bianca in Querceta locality"
+  },
+  "SERAVEZZA||VIA GENERALE DALLA CHIESA 158 QUERC": {
+    "fixedAddress": "Querceta, Seravezza",
+    "lat": 43.976594,
+    "lon": 10.20043,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Includes Querceta locality"
+  },
+  "SERAVEZZA||VIA GENERALE DALLA CHIESA 158 QUERCETA": {
+    "fixedAddress": "Querceta, Seravezza",
+    "lat": 43.976594,
+    "lon": 10.20043,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Includes Querceta locality"
+  },
+  "SERRAVALLE PISTOIESE||PIAZZA S. D'ACQUISTO-CASALGUIDI -DSS A.P.": {
+    "fixedAddress": "Casalguidi, Serravalle Pistoiese",
+    "lat": 43.870258,
+    "lon": 10.918038,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Expanded Salvo D'Acquisto in Casalguidi"
+  },
+  "SESTO FIORENTINO||VIA DI RIMAGGO 1": {
+    "fixedAddress": "Via di Rimaggio 1, Sesto Fiorentino",
+    "lat": 43.829659,
+    "lon": 11.197967,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Standardized Via di Rimaggio"
+  },
+  "SIENA||S.S. 73 PONENTE 89 LOCALITA COSTALPINO": {
+    "fixedAddress": "Costalpino, Siena",
+    "lat": 43.291719,
+    "lon": 11.304443,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Expanded SS 73 and included Costalpino"
+  },
+  "SIENA||VIA CLOMBINI 23": {
+    "fixedAddress": "Via Colombini 23, Siena",
+    "lat": 43.334542,
+    "lon": 11.300985,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Corrected spelling from Clombini to Colombini"
+  },
+  "SIGNA||LARGO MISERICORDIA 8": {
+    "fixedAddress": "San Mauro, Signa",
+    "lat": 43.794235,
+    "lon": 11.129248,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included San Mauro frazione."
+  },
+  "SINALUNGA||BETTOLLE - G. DI VITTORIO": {
+    "fixedAddress": "Via Giuseppe Di Vittorio, Bettolle, Sinalunga",
+    "lat": 43.209136,
+    "lon": 11.803209,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted shopping center context and Bettolle frazione."
+  },
+  "SORANO||VIA MAZZINI 11": {
+    "fixedAddress": "Via Mazzini, 11, Sorano",
+    "lat": 42.667361,
+    "lon": 11.763298,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized address."
+  },
+  "SORANO||VIA MAZZINI 2": {
+    "fixedAddress": "Via Mazzini, 2, Sorano",
+    "lat": 42.667361,
+    "lon": 11.763298,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized address."
+  },
+  "SORANO||VIA SANTA MARIA 17": {
+    "fixedAddress": "Via Santa Maria, 17, Sorano",
+    "lat": 42.73018,
+    "lon": 11.750218,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included Castell'Ottieri frazione."
+  },
+  "SORANO||VIA TRIESTE 7": {
+    "fixedAddress": "San Giovanni delle Contee, Sorano",
+    "lat": 42.753003,
+    "lon": 11.764489,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included San Giovanni delle Contee frazione."
+  },
+  "SOVICILLE||PIAZZA PERUZZI 4": {
+    "fixedAddress": "San Rocco a Pilli, Sovicille",
+    "lat": 43.257287,
+    "lon": 11.285452,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Cleaned duplicate locality naming."
+  },
+  "SOVICILLE||PIAZZA VASCO DE GAMA": {
+    "fixedAddress": "San Rocco a Pilli, Sovicille",
+    "lat": 43.257287,
+    "lon": 11.285452,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "P.ZZA normalized to Piazza, San Rocco mapped to San Rocco a Pilli."
+  },
+  "SOVICILLE||VIA GARIBALDI 1": {
+    "fixedAddress": "Via Garibaldi, 1, Sovicille",
+    "lat": 43.245961,
+    "lon": 11.223875,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included Rosia frazione."
+  },
+  "SUBBIANO||LOCALITA' CHIAVERETTO": {
+    "fixedAddress": "Chiaveretto, Subbiano",
+    "lat": 43.548658,
+    "lon": 11.92744,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Locality-only entry."
+  },
+  "TERRANUOVA BRACCIOLINI||CASA DELLA SALUTE TERRANUOVA B.NI VIA DONIZZETTI T": {
+    "fixedAddress": "Via Donizetti, Terranuova Bracciolini",
+    "lat": 43.551024,
+    "lon": 11.580732,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Fixed truncated street name."
+  },
+  "TERRANUOVA BRACCIOLINI||CASA DELLA SALUTE VIA DONIZETTI 2": {
+    "fixedAddress": "Via Donizetti, 2, Terranuova Bracciolini",
+    "lat": 43.551024,
+    "lon": 11.580732,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed Casa della Salute prefix."
+  },
+  "TERRANUOVA BRACCIOLINI||CDS VIA G. DONIZZETTI 2 TERRANUOVA BR.NI": {
+    "fixedAddress": "Via Gaetano Donizetti 2, Terranuova Bracciolini",
+    "lat": 43.551024,
+    "lon": 11.580732,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded Donizzetti to Donizetti and corrected abbreviation"
+  },
+  "TERRANUOVA BRACCIOLINI||VIA GAETANO DONIZZETTI 2": {
+    "fixedAddress": "Via Gaetano Donizetti 2, Terranuova Bracciolini",
+    "lat": 43.551024,
+    "lon": 11.580732,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized street name with house number"
+  },
+  "TERRICCIOLA||PIAZZA DA MORRONA": {
+    "fixedAddress": "Piazza da Morrona, Morrona, Terricciola",
+    "lat": 43.5323,
+    "lon": 10.661586,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included frazione Morrona"
+  },
+  "TREQUANDA||VIA DELLE SCUOLE": {
+    "fixedAddress": "Castelmuzio, Trequanda",
+    "lat": 43.140919,
+    "lon": 11.664309,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Included frazione Castelmuzio"
+  },
+  "VECCHIANO||P.A. MIGLIARINO PISANO VIA FUCINI 61": {
+    "fixedAddress": "Via Fucini 61, Migliarino Pisano, Vecchiano",
+    "lat": 43.7702,
+    "lon": 10.342872,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Expanded Fucini and included Migliarino Pisano"
+  },
+  "VECCHIANO||VIA FUCINI-MIGLIARINO P.ASS.": {
+    "fixedAddress": "Via Renato Fucini, Migliarino Pisano, Vecchiano",
+    "lat": 43.769225,
+    "lon": 10.343104,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Matched to Migliarino association address"
+  },
+  "VECCHIANO||VIA G.DI VITTORIO 16-MIGLIARIN": {
+    "fixedAddress": "Via Giuseppe Di Vittorio 16, Migliarino Pisano, Vecchiano",
+    "lat": 43.767538,
+    "lon": 10.341119,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded Di Vittorio and Migliarino"
+  },
+  "VERNIO||PIAZZA N. MANDELA 4": {
+    "fixedAddress": "San Quirico, Vernio",
+    "lat": 44.052747,
+    "lon": 11.156726,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Expanded N. Mandela to Nelson Mandela and included San Quirico"
+  },
+  "VICOPISANO||LOCALITA' FOCE MASCHIO LUGNANO 19": {
+    "fixedAddress": "Località Foce Maschio 19, Lugnano, Vicopisano",
+    "lat": 43.688613,
+    "lon": 10.544187,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included locality Foce Maschio and frazione Lugnano"
+  },
+  "VICOPISANO||VIA C. COLOMBO 16 R": {
+    "fixedAddress": "Via Cristoforo Colombo 16 R, Vicopisano",
+    "lat": 43.697934,
+    "lon": 10.516363,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded C. Colombo"
+  },
+  "VICOPISANO||VIA COLOMBO ULIVETO 16 R": {
+    "fixedAddress": "Via Cristoforo Colombo 16 R, Uliveto Terme, Vicopisano",
+    "lat": 43.697934,
+    "lon": 10.516363,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included Uliveto Terme frazione"
+  },
+  "VICOPISANO||VIA DEI MEZZI 12": {
+    "fixedAddress": "Via Dei Mezzi 12, Vicopisano",
+    "lat": 43.693498,
+    "lon": 10.582347,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized Via Dei Mezzi"
+  },
+  "VICOPISANO||VIA GARIBALDI 4": {
+    "fixedAddress": "Via Giuseppe Garibaldi 4, Vicopisano",
+    "lat": 43.68491,
+    "lon": 10.575629,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized Via Garibaldi"
+  },
+  "VICOPISANO||VIA MORICOTTI 12": {
+    "fixedAddress": "Via Moricotti 12, Vicopisano",
+    "lat": 43.700094,
+    "lon": 10.582609,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized Via Moricotti"
+  },
+  "VICOPISANO||VIA XX SETTEMBRE 6": {
+    "fixedAddress": "Via XX Settembre 6, Vicopisano",
+    "lat": 43.695879,
+    "lon": 10.514467,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized standard street format"
+  },
+  "VICOPISANO||VIALE XX SETTEMBRE 6": {
+    "fixedAddress": "Via XX Settembre 6, Vicopisano",
+    "lat": 43.695879,
+    "lon": 10.514467,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Converted uppercase viale to via XX Settembre"
+  },
+  "VILLA BASILICA||LOCALITA' PARIANA": {
+    "fixedAddress": "Pariana, Villa Basilica",
+    "lat": 43.945406,
+    "lon": 10.635841,
+    "precision": "street",
+    "source": "gemini+nominatim_frazione",
+    "note": "Locality/frazione normalization"
+  },
+  "VILLA BASILICA||VIA DEL CASTELLO": {
+    "fixedAddress": "Via del Castello, Botticino, Villa Basilica",
+    "lat": 43.926735,
+    "lon": 10.646841,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted frazione Botticino"
+  },
+  "VILLA BASILICA||VIA DEL CASTELLO 31 BOTTICINO": {
+    "fixedAddress": "Via del Castello 31, Botticino, Villa Basilica",
+    "lat": 43.926735,
+    "lon": 10.646841,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included house number and frazione"
+  },
+  "VILLA BASILICA||VIALE S.S. ANNUNZIATA 14": {
+    "fixedAddress": "Viale Santissima Annunziata 14, Villa Basilica",
+    "lat": 43.926528,
+    "lon": 10.644621,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded S.S. to Santissima Annunziata"
+  },
+  "VOLTERRA||BORGO S. LAZZERO C.D.S.": {
+    "fixedAddress": "Borgo S. Lazzero, Volterra",
+    "lat": 43.398543,
+    "lon": 10.8733,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Corrected typo Lazzero to San Lazzaro"
   }
 }

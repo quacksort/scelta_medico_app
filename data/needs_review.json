@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T14:29:44Z",
-  "count": 377,
+  "generatedAt": "2026-12-23T14:55:30Z",
+  "count": 167,
   "items": [
     {
       "key": "ABETONE CUTIGLIANO||VIA BRENNERO 394",
@@ -259,20 +259,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Claudia+Tulliani+Via+G.+Sacconi%2C+38+Bibbiena+ambulatorio"
     },
     {
-      "key": "BIENTINA||LOCALITA' QUATTRO STRADE VIA DEL MONTE EST 63/11",
-      "comune": "Bientina",
-      "ubicazione": "LOCALITA' QUATTRO STRADE VIA DEL MONTE EST 63/11",
-      "cleanedVariants": [
-        "LOCALITA' QUATTRO STRADE VIA DEL MONTE EST 63/11",
-        "LOCALITA' QUATTRO STRADE VIA DEL MONTE EST 63",
-        "LOCALITA' QUATTRO STRADE VIA DEL MONTE EST"
-      ],
-      "doctors": [
-        "Dott. Francesca Puddu"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Francesca+Puddu+LOCALITA%27+QUATTRO+STRADE+VIA+DEL+MONTE+EST+63%2F11+Bientina+ambulatorio"
-    },
-    {
       "key": "BORGO A MOZZANO||BORGO A MOZZANO VIA SAN FRANCESCO N. 1",
       "comune": "Borgo a Mozzano",
       "ubicazione": "BORGO A MOZZANO VIA SAN FRANCESCO N. 1",
@@ -288,21 +274,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Leonardo+Capponi+BORGO+A+MOZZANO+VIA+SAN+FRANCESCO+N.+1+Borgo+a+Mozzano+ambulatorio"
     },
     {
-      "key": "BORGO A MOZZANO||PIAZZA S. ROCCO 5",
-      "comune": "Borgo a Mozzano",
-      "ubicazione": "PIAZZA S. ROCCO,5 - c/o MISERICORDIA - CORSAGNA",
-      "cleanedVariants": [
-        "PIAZZA S. ROCCO 5",
-        "PIAZZA S. ROCCO",
-        "PIAZZA ROCCO 5",
-        "PIAZZA ROCCO"
-      ],
-      "doctors": [
-        "Dott. Luca Lotti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Luca+Lotti+PIAZZA+S.+ROCCO%2C5+-+c%2Fo+MISERICORDIA+-+CORSAGNA+Borgo+a+Mozzano+ambulatorio"
-    },
-    {
       "key": "BORGO A MOZZANO||VIA ITALIA 19",
       "comune": "Borgo a Mozzano",
       "ubicazione": "VIA ITALIA, 19 - SEDE MED GRUPPO - BORGO A M.NO",
@@ -314,55 +285,6 @@
         "Dott. Marco Pelagalli"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Marco+Pelagalli+VIA+ITALIA%2C+19+-+SEDE+MED+GRUPPO+-+BORGO+A+M.NO+Borgo+a+Mozzano+ambulatorio"
-    },
-    {
-      "key": "BORGO A MOZZANO||VIA VESCOVATO 17",
-      "comune": "Borgo a Mozzano",
-      "ubicazione": "VIA VESCOVATO, 17 - VALDOTTAVO",
-      "cleanedVariants": [
-        "VIA VESCOVATO 17",
-        "VIA VESCOVATO"
-      ],
-      "doctors": [
-        "Dott. Luca Lotti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Luca+Lotti+VIA+VESCOVATO%2C+17+-+VALDOTTAVO+Borgo+a+Mozzano+ambulatorio"
-    },
-    {
-      "key": "BORGO SAN LORENZO||CONTTABILITA' TELEFONICA",
-      "comune": "Borgo San Lorenzo",
-      "ubicazione": "CONTTABILITA' TELEFONICA",
-      "cleanedVariants": [
-        "CONTTABILITA' TELEFONICA"
-      ],
-      "doctors": [
-        "Dott. Federico Rubera"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Federico+Rubera+CONTTABILITA%27+TELEFONICA+Borgo+San+Lorenzo+ambulatorio"
-    },
-    {
-      "key": "BORGO SAN LORENZO||VIA DON MILANI",
-      "comune": "Borgo San Lorenzo",
-      "ubicazione": "VIA DON MILANI - LUCO DI MUGELLO",
-      "cleanedVariants": [
-        "VIA DON MILANI"
-      ],
-      "doctors": [
-        "Dott. Luca Mercatali"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Luca+Mercatali+VIA+DON+MILANI+-+LUCO+DI+MUGELLO+Borgo+San+Lorenzo+ambulatorio"
-    },
-    {
-      "key": "CALCINAIA||VIA TOSCO ROMAGNOLA OVEST131 FORNAC",
-      "comune": "Calcinaia",
-      "ubicazione": "VIA TOSCO ROMAGNOLA OVEST131 FORNAC",
-      "cleanedVariants": [
-        "VIA TOSCO ROMAGNOLA OVEST131 FORNAC"
-      ],
-      "doctors": [
-        "Dott. Fabio Scacciati"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Fabio+Scacciati+VIA+TOSCO+ROMAGNOLA+OVEST131+FORNAC+Calcinaia+ambulatorio"
     },
     {
       "key": "CAMAIORE||PIAZZA RIVELLINO 9",
@@ -431,62 +353,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Amerigo+Mattera+PIAZZA+DEGLI+EROI+1+-+POMONTE+Campo+nell%27Elba+ambulatorio"
     },
     {
-      "key": "CAMPORGIANO||PIAZZA S. MARIA 2",
-      "comune": "Camporgiano",
-      "ubicazione": "PIAZZA S. MARIA, 2 - LOC POGGIO",
-      "cleanedVariants": [
-        "PIAZZA S. MARIA 2",
-        "PIAZZA S. MARIA",
-        "PIAZZA MARIA 2",
-        "PIAZZA MARIA"
-      ],
-      "doctors": [
-        "Dott. Paola Vincenzi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Paola+Vincenzi+PIAZZA+S.+MARIA%2C+2+-+LOC+POGGIO+Camporgiano+ambulatorio"
-    },
-    {
-      "key": "CAPALBIO||PIAZZA ZUCCHI 7/8",
-      "comune": "Capalbio",
-      "ubicazione": "PIAZZA ZUCCHI, 7/8 - CAPALBIO SCALO",
-      "cleanedVariants": [
-        "PIAZZA ZUCCHI 7/8",
-        "PIAZZA ZUCCHI 7",
-        "PIAZZA ZUCCHI"
-      ],
-      "doctors": [
-        "Dott. Jacopo Demurtas"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Jacopo+Demurtas+PIAZZA+ZUCCHI%2C+7%2F8+-+CAPALBIO+SCALO+Capalbio+ambulatorio"
-    },
-    {
-      "key": "CAPALBIO||VIA ZUCCHI 6",
-      "comune": "Capalbio",
-      "ubicazione": "VIA ZUCCHI, 6 - CAPALBIO SCALO",
-      "cleanedVariants": [
-        "VIA ZUCCHI 6",
-        "VIA ZUCCHI"
-      ],
-      "doctors": [
-        "Dott. Domenico Citarella"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Domenico+Citarella+VIA+ZUCCHI%2C+6+-+CAPALBIO+SCALO+Capalbio+ambulatorio"
-    },
-    {
-      "key": "CAPALBIO||VIA ZUCCHI 7/8",
-      "comune": "Capalbio",
-      "ubicazione": "VIA ZUCCHI 7/8 - CAPALBIO SCALO",
-      "cleanedVariants": [
-        "VIA ZUCCHI 7/8",
-        "VIA ZUCCHI 7",
-        "VIA ZUCCHI"
-      ],
-      "doctors": [
-        "Dott. Giovanni Battista Gliozzi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giovanni+Battista+Gliozzi+VIA+ZUCCHI+7%2F8+-+CAPALBIO+SCALO+Capalbio+ambulatorio"
-    },
-    {
       "key": "CAPANNOLI||VIA PACINOTTI 2A SANTO PIETRO IN BELVEDERE",
       "comune": "Capannoli",
       "ubicazione": "Via Pacinotti 2a Santo Pietro in Belvedere",
@@ -513,19 +379,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Lorenzo+Buselli+Via+Pacinotti+n+2+Santo+Pietro+Belvedere+Capannoli+ambulatorio"
     },
     {
-      "key": "CAPANNORI||VIA EUROPA 313- MARLIA",
-      "comune": "Capannori",
-      "ubicazione": "VIA EUROPA 313- MARLIA",
-      "cleanedVariants": [
-        "VIA EUROPA 313- MARLIA",
-        "VIA EUROPA"
-      ],
-      "doctors": [
-        "Dott. Giovanni Torre"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giovanni+Torre+VIA+EUROPA+313-+MARLIA+Capannori+ambulatorio"
-    },
-    {
       "key": "CAPOLIVERI||VIA DEL CAVATORE 1",
       "comune": "Capoliveri",
       "ubicazione": "VIA DEL CAVATORE, 1 C/O DISTRETTO",
@@ -537,18 +390,6 @@
         "Dott. Riccardo Corsi"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Riccardo+Corsi+VIA+DEL+CAVATORE%2C+1+C%2FO+DISTRETTO+Capoliveri+ambulatorio"
-    },
-    {
-      "key": "CAPOLONA||VIA 2 GIUGNO 87 LOCALITA CASTELLUCCIO",
-      "comune": "Capolona",
-      "ubicazione": "VIA 2 GIUGNO, 87 LOC. CASTELLUCCIO",
-      "cleanedVariants": [
-        "VIA 2 GIUGNO 87 LOCALITA CASTELLUCCIO"
-      ],
-      "doctors": [
-        "Dott. Cinzia Chiarion"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Cinzia+Chiarion+VIA+2+GIUGNO%2C+87+LOC.+CASTELLUCCIO+Capolona+ambulatorio"
     },
     {
       "key": "CAPOLONA||VIA DANTE 74/5",
@@ -563,18 +404,6 @@
         "Dott. Cinzia Chiarion"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Cinzia+Chiarion+VIA+DANTE%2C+74%2F5+Capolona+ambulatorio"
-    },
-    {
-      "key": "CAPOLONA||VIA DELLA CHIESA, PIEVE SAN GIOVANNI",
-      "comune": "Capolona",
-      "ubicazione": "VIA DELLA CHIESA, PIEVE SAN GIOVANNI",
-      "cleanedVariants": [
-        "VIA DELLA CHIESA, PIEVE SAN GIOVANNI"
-      ],
-      "doctors": [
-        "Dott. Cinzia Chiarion"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Cinzia+Chiarion+VIA+DELLA+CHIESA%2C+PIEVE+SAN+GIOVANNI+Capolona+ambulatorio"
     },
     {
       "key": "CAPRAIA E LIMITE||VIA MADRE TERESA DI CALCUTTA 8",
@@ -629,82 +458,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Paola+Vincenzi+VIA+DELLA+RIMEMBRANZA+Careggine+ambulatorio"
     },
     {
-      "key": "CARRARA||M.DI CARRARA - VIA C.FIORILLO",
-      "comune": "Carrara",
-      "ubicazione": "M.DI CARRARA - VIA C.FIORILLO C/O FARMACIA COM.LE",
-      "cleanedVariants": [
-        "M.DI CARRARA - VIA C.FIORILLO"
-      ],
-      "doctors": [
-        "Dott. Fiorenzo Buccella"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Fiorenzo+Buccella+M.DI+CARRARA+-+VIA+C.FIORILLO+C%2FO+FARMACIA+COM.LE+Carrara+ambulatorio"
-    },
-    {
-      "key": "CARRARA||M.DI CARRARA - VIA C.FIORILLO 11",
-      "comune": "Carrara",
-      "ubicazione": "M.DI CARRARA - via C.Fiorillo, 11",
-      "cleanedVariants": [
-        "M.DI CARRARA - via C.Fiorillo 11",
-        "M.DI CARRARA - via C.Fiorillo"
-      ],
-      "doctors": [
-        "Dott. Claudio Barattini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Claudio+Barattini+M.DI+CARRARA+-+via+C.Fiorillo%2C+11+Carrara+ambulatorio"
-    },
-    {
-      "key": "CARRARA||RUGA A.MAGGIANI 40",
-      "comune": "Carrara",
-      "ubicazione": "RUGA A.MAGGIANI, 40 - MARINA DI",
-      "cleanedVariants": [
-        "RUGA A.MAGGIANI 40",
-        "RUGA A.MAGGIANI"
-      ],
-      "doctors": [
-        "Dott. Carlo Pio Conti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Carlo+Pio+Conti+RUGA+A.MAGGIANI%2C+40+-+MARINA+DI+Carrara+ambulatorio"
-    },
-    {
-      "key": "CARRARA||VIA CAPITAN FIORILLO 11",
-      "comune": "Carrara",
-      "ubicazione": "VIA CAPITAN FIORILLO, 11",
-      "cleanedVariants": [
-        "VIA CAPITAN FIORILLO 11",
-        "VIA CAPITAN FIORILLO"
-      ],
-      "doctors": [
-        "Dott. Giuli Jamagidze"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giuli+Jamagidze+VIA+CAPITAN+FIORILLO%2C+11+Carrara+ambulatorio"
-    },
-    {
-      "key": "CASCIANA TERME LARI||PIAZZA DEL POPOLO 2 LAVAIANO",
-      "comune": "Casciana Terme Lari",
-      "ubicazione": "Piazza del popolo 2 Lavaiano",
-      "cleanedVariants": [
-        "Piazza del popolo 2 Lavaiano",
-        "Piazza del popolo"
-      ],
-      "doctors": [
-        "Dott. Francesca Anzelmo"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Francesca+Anzelmo+Piazza+del+popolo+2+Lavaiano+Casciana+Terme+Lari+ambulatorio"
-    },
-    {
-      "key": "CASOLE D'ELSA||VIA CAVOUR, MONTEGUIDI",
-      "comune": "Casole d'Elsa",
-      "ubicazione": "VIA CAVOUR, MONTEGUIDI",
-      "cleanedVariants": [
-        "VIA CAVOUR, MONTEGUIDI"
-      ],
-      "doctors": [
-        "Dott. Piero Ciofi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Piero+Ciofi+VIA+CAVOUR%2C+MONTEGUIDI+Casole+d%27Elsa+ambulatorio"
-    },
-    {
       "key": "CASOLE D'ELSA||VIA NICCOLO' ARINGHIERI 5",
       "comune": "Casole d'Elsa",
       "ubicazione": "VIA NICCOLO' ARINGHIERI 5",
@@ -726,18 +479,6 @@
         "Dott. Sara Bela'"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Sara+Bela%27+C%2FO+SEDE+MISERICORDIA+Castagneto+Carducci+ambulatorio"
-    },
-    {
-      "key": "CASTAGNETO CARDUCCI||PIAZZALE EUROPA",
-      "comune": "Castagneto Carducci",
-      "ubicazione": "PIAZZALE EUROPA C/O DISTRETTO ASL DONORATICO",
-      "cleanedVariants": [
-        "PIAZZALE EUROPA"
-      ],
-      "doctors": [
-        "Dott. Sara Bela'"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Sara+Bela%27+PIAZZALE+EUROPA+C%2FO+DISTRETTO+ASL+DONORATICO+Castagneto+Carducci+ambulatorio"
     },
     {
       "key": "CASTEL DEL PIANO||VIA DEL PONTE",
@@ -872,96 +613,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Chiara+Chini+VIA+ALDO+MORO%2C+8%2FA+Cavriglia+ambulatorio"
     },
     {
-      "key": "CAVRIGLIA||VIA DELLA DISPENSA 4, LOCALITA CASTELNUOVO DEI SABBIONI",
-      "comune": "Cavriglia",
-      "ubicazione": "via della Dispensa 4, loc. Castelnuovo dei Sabbioni - c/o Distretto Sanitario",
-      "cleanedVariants": [
-        "via della Dispensa 4, LOCALITA Castelnuovo dei Sabbioni",
-        "via della Dispensa"
-      ],
-      "doctors": [
-        "Dott. Patrizia Tromboni"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Patrizia+Tromboni+via+della+Dispensa+4%2C+loc.+Castelnuovo+dei+Sabbioni+-+c%2Fo+Distretto+Sanitario+Cavriglia+ambulatorio"
-    },
-    {
-      "key": "CAVRIGLIA||VIA DISPENSA 4",
-      "comune": "Cavriglia",
-      "ubicazione": "Via Dispensa, 4 - Castelnuovo dei Sabbioni",
-      "cleanedVariants": [
-        "Via Dispensa 4",
-        "Via Dispensa"
-      ],
-      "doctors": [
-        "Dott. Gaia Rondoni"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Gaia+Rondoni+Via+Dispensa%2C+4+-+Castelnuovo+dei+Sabbioni+Cavriglia+ambulatorio"
-    },
-    {
-      "key": "CECINA||VIA MENTANA EST 15",
-      "comune": "Cecina",
-      "ubicazione": "VIA MENTANA EST 15 - SAN PIETRO IN PALAZZI",
-      "cleanedVariants": [
-        "VIA MENTANA EST 15",
-        "VIA MENTANA EST"
-      ],
-      "doctors": [
-        "Dott. Roberta Franchi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Roberta+Franchi+VIA+MENTANA+EST+15+-+SAN+PIETRO+IN+PALAZZI+Cecina+ambulatorio"
-    },
-    {
-      "key": "CECINA||VIA MENTANA EST 15 SAN PIETRO IN PALAZZI",
-      "comune": "Cecina",
-      "ubicazione": "VIA MENTANA EST 15 SAN PIETRO IN PALAZZI",
-      "cleanedVariants": [
-        "VIA MENTANA EST 15 SAN PIETRO IN PALAZZI",
-        "VIA MENTANA EST"
-      ],
-      "doctors": [
-        "Dott. Maurizio Lani"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Maurizio+Lani+VIA+MENTANA+EST+15+SAN+PIETRO+IN+PALAZZI+Cecina+ambulatorio"
-    },
-    {
-      "key": "CERRETO GUIDI||PIAZZA XXIII AGOSTO LOCALITA STABBIA",
-      "comune": "Cerreto Guidi",
-      "ubicazione": "Piazza XXIII Agosto Loc. Stabbia",
-      "cleanedVariants": [
-        "Piazza XXIII Agosto LOCALITA Stabbia"
-      ],
-      "doctors": [
-        "Dott. Anna Grazia Bianchi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Anna+Grazia+Bianchi+Piazza+XXIII+Agosto+Loc.+Stabbia+Cerreto+Guidi+ambulatorio"
-    },
-    {
-      "key": "CERTALDO||VIALE DE GASPERI 3 FIANO",
-      "comune": "Certaldo",
-      "ubicazione": "Viale De Gasperi 3 Fiano",
-      "cleanedVariants": [
-        "Viale De Gasperi 3 Fiano",
-        "Viale De Gasperi"
-      ],
-      "doctors": [
-        "Dott. Maria Adele Mezzenzana"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Maria+Adele+Mezzenzana+Viale+De+Gasperi+3+Fiano+Certaldo+ambulatorio"
-    },
-    {
-      "key": "CERTALDO||VIALE DE GASPERI 3 LOCALITA FIANO",
-      "comune": "Certaldo",
-      "ubicazione": "Viale De Gasperi, 3 Loc. Fiano",
-      "cleanedVariants": [
-        "Viale De Gasperi 3 LOCALITA Fiano",
-        "Viale De Gasperi"
-      ],
-      "doctors": [
-        "Dott. Flavio Viti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Flavio+Viti+Viale+De+Gasperi%2C+3+Loc.+Fiano+Certaldo+ambulatorio"
-    },
-    {
       "key": "CETONA||VIA PROVINCIALE",
       "comune": "Cetona",
       "ubicazione": "VIA PROVINCIALE - Loclità Le Piazze",
@@ -986,19 +637,6 @@
         "Dott. Marco Mallardi"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Marco+Mallardi+PIAZZA+CAPITANO+BRUCHI+1+Cinigiano+ambulatorio"
-    },
-    {
-      "key": "COLLE DI VAL D'ELSA||VIA LARGO DELLA MISERICORDIA 1",
-      "comune": "Colle di Val d'Elsa",
-      "ubicazione": "Via Largo della Misericordia, 1 - loc. Le Grazie",
-      "cleanedVariants": [
-        "Via Largo della Misericordia 1",
-        "Via Largo della Misericordia"
-      ],
-      "doctors": [
-        "Dott. Paola Zani"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Paola+Zani+Via+Largo+della+Misericordia%2C+1+-+loc.+Le+Grazie+Colle+di+Val+d%27Elsa+ambulatorio"
     },
     {
       "key": "COLLE DI VAL D'ELSA||VIA M. POLO 25",
@@ -1028,45 +666,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Benedetta+Berti+VIA+CARLO+MARX+C%2FO+CASA+DELLA+SALUTE+Collesalvetti+ambulatorio"
     },
     {
-      "key": "COLLESALVETTI||VIA CARLO MARX 47",
-      "comune": "Collesalvetti",
-      "ubicazione": "VIA CARLO MARX,47 - STAGNO",
-      "cleanedVariants": [
-        "VIA CARLO MARX 47",
-        "VIA CARLO MARX"
-      ],
-      "doctors": [
-        "Dott. Egidio Campana"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Egidio+Campana+VIA+CARLO+MARX%2C47+-+STAGNO+Collesalvetti+ambulatorio"
-    },
-    {
-      "key": "COLLESALVETTI||VIA STURZO 15 GUASTICCE",
-      "comune": "Collesalvetti",
-      "ubicazione": "VIA STURZO 15 GUASTICCE",
-      "cleanedVariants": [
-        "VIA STURZO 15 GUASTICCE",
-        "VIA STURZO"
-      ],
-      "doctors": [
-        "Dott. Jacopo Orofino"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Jacopo+Orofino+VIA+STURZO+15+GUASTICCE+Collesalvetti+ambulatorio"
-    },
-    {
-      "key": "COREGLIA ANTELMINELLI||PIAZZA DELLE BOTTEGHE 17",
-      "comune": "Coreglia Antelminelli",
-      "ubicazione": "PIAZZA DELLE BOTTEGHE, 17 - P.NO DI COREGLIA",
-      "cleanedVariants": [
-        "PIAZZA DELLE BOTTEGHE 17",
-        "PIAZZA DELLE BOTTEGHE"
-      ],
-      "doctors": [
-        "Dott. Giuseppe Antonio Leonetto Mastellini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giuseppe+Antonio+Leonetto+Mastellini+PIAZZA+DELLE+BOTTEGHE%2C+17+-+P.NO+DI+COREGLIA+Coreglia+Antelminelli+ambulatorio"
-    },
-    {
       "key": "CORTONA||C.S. BURCINELLA 229",
       "comune": "Cortona",
       "ubicazione": "C.S. BURCINELLA 229",
@@ -1082,21 +681,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giuseppe+Cianti+C.S.+BURCINELLA+229+Cortona+ambulatorio"
     },
     {
-      "key": "CORTONA||C.S. BURCINELLA 229 FRATTA",
-      "comune": "Cortona",
-      "ubicazione": "C.S. BURCINELLA 229 FRATTA",
-      "cleanedVariants": [
-        "C.S. BURCINELLA 229 FRATTA",
-        "C.S. BURCINELLA",
-        "C.BURCINELLA 229 FRATTA",
-        "C.BURCINELLA"
-      ],
-      "doctors": [
-        "Dott. Anna Melacci"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Anna+Melacci+C.S.+BURCINELLA+229+FRATTA+Cortona+ambulatorio"
-    },
-    {
       "key": "CORTONA||SAN PIETRO A DAME",
       "comune": "Cortona",
       "ubicazione": "SAN PIETRO A DAME",
@@ -1107,18 +691,6 @@
         "Dott. Sabrina Roggi"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Sabrina+Roggi+SAN+PIETRO+A+DAME+Cortona+ambulatorio"
-    },
-    {
-      "key": "CORTONA||VIA COL DI MORRO TEVERINA",
-      "comune": "Cortona",
-      "ubicazione": "VIA COL DI MORRO FRAZ. TEVERINA",
-      "cleanedVariants": [
-        "VIA COL DI MORRO TEVERINA"
-      ],
-      "doctors": [
-        "Dott. Veronica Lovari"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Veronica+Lovari+VIA+COL+DI+MORRO+FRAZ.+TEVERINA+Cortona+ambulatorio"
     },
     {
       "key": "DICOMANO||VIA VITTORIO VENETO 37",
@@ -1177,43 +749,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giada+Ceccatelli+Via+Vald%27Elsa+23+Empoli+ambulatorio"
     },
     {
-      "key": "FABBRICHE DI VERGEMOLI||C/O MUNICIPIO - FABBR. DI VALLICO",
-      "comune": "Fabbriche di Vergemoli",
-      "ubicazione": "C/O MUNICIPIO - FABBR. DI VALLICO",
-      "cleanedVariants": [],
-      "doctors": [
-        "Dott. Luca Lotti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Luca+Lotti+C%2FO+MUNICIPIO+-+FABBR.+DI+VALLICO+Fabbriche+di+Vergemoli+ambulatorio"
-    },
-    {
-      "key": "FABBRICHE DI VERGEMOLI||FABBRICHE DI VERGEMOLI LOCALITA CAMPACCIO",
-      "comune": "Fabbriche di Vergemoli",
-      "ubicazione": "FABBRICHE DI VERGEMOLI LOC.CAMPACCIO - AMBULATORI DELLA MISERICORDIA",
-      "cleanedVariants": [
-        "FABBRICHE DI VERGEMOLI LOCALITA CAMPACCIO"
-      ],
-      "doctors": [
-        "Dott. Leonardo Capponi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Leonardo+Capponi+FABBRICHE+DI+VERGEMOLI+LOC.CAMPACCIO+-+AMBULATORI+DELLA+MISERICORDIA+Fabbriche+di+Vergemoli+ambulatorio"
-    },
-    {
-      "key": "FIESOLE||PIAN DI S. BARTOLO VIA CIPRESSINI 21",
-      "comune": "Fiesole",
-      "ubicazione": "PIAN DI S. BARTOLO VIA CIPRESSINI, 21",
-      "cleanedVariants": [
-        "PIAN DI S. BARTOLO VIA CIPRESSINI 21",
-        "PIAN DI S. BARTOLO VIA CIPRESSINI",
-        "PIAN DI BARTOLO VIA CIPRESSINI 21",
-        "PIAN DI BARTOLO VIA CIPRESSINI"
-      ],
-      "doctors": [
-        "Dott. Giovanni Sancesario"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giovanni+Sancesario+PIAN+DI+S.+BARTOLO+VIA+CIPRESSINI%2C+21+Fiesole+ambulatorio"
-    },
-    {
       "key": "FIESOLE||PIAZZA DON FORMELLI 7- PIAN DEL MUGNONE",
       "comune": "Fiesole",
       "ubicazione": "PIAZZA DON FORMELLI, 7- PIAN DEL MUGNONE",
@@ -1225,19 +760,6 @@
         "Dott. Francesco Manzini"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Francesco+Manzini+PIAZZA+DON+FORMELLI%2C+7-+PIAN+DEL+MUGNONE+Fiesole+ambulatorio"
-    },
-    {
-      "key": "FILATTIERA||SCORCETOLI - VIA NAZIONALE 53",
-      "comune": "Filattiera",
-      "ubicazione": "SCORCETOLI - VIA NAZIONALE, 53",
-      "cleanedVariants": [
-        "SCORCETOLI - VIA NAZIONALE 53",
-        "SCORCETOLI - VIA NAZIONALE"
-      ],
-      "doctors": [
-        "Dott. Santino Del Freo"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Santino+Del+Freo+SCORCETOLI+-+VIA+NAZIONALE%2C+53+Filattiera+ambulatorio"
     },
     {
       "key": "FIRENZE||LUNGARNO SANTAROSA 13",
@@ -1307,31 +829,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Gerlando+Russo+Introito+VIA+VINCENZIO+BORGHINI+1+Firenze+ambulatorio"
     },
     {
-      "key": "FIVIZZANO||GRAGNOLA - VIA AULELLA 2",
-      "comune": "Fivizzano",
-      "ubicazione": "GRAGNOLA - VIA AULELLA, 2",
-      "cleanedVariants": [
-        "GRAGNOLA - VIA AULELLA 2",
-        "GRAGNOLA - VIA AULELLA"
-      ],
-      "doctors": [
-        "Dott. Simone Donati"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Simone+Donati+GRAGNOLA+-+VIA+AULELLA%2C+2+Fivizzano+ambulatorio"
-    },
-    {
-      "key": "FIVIZZANO||MONZONE - VIA PROVINCIALE PER VINCA",
-      "comune": "Fivizzano",
-      "ubicazione": "MONZONE - VIA PROVINCIALE PER VINCA",
-      "cleanedVariants": [
-        "MONZONE - VIA PROVINCIALE PER VINCA"
-      ],
-      "doctors": [
-        "Dott. Elisa Furia"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Elisa+Furia+MONZONE+-+VIA+PROVINCIALE+PER+VINCA+Fivizzano+ambulatorio"
-    },
-    {
       "key": "FIVIZZANO||SALITA SAN FRANCESCO",
       "comune": "Fivizzano",
       "ubicazione": "SALITA SAN FRANCESCO",
@@ -1342,157 +839,6 @@
         "Dott. Tatiana Onesti"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Tatiana+Onesti+SALITA+SAN+FRANCESCO+Fivizzano+ambulatorio"
-    },
-    {
-      "key": "FIVIZZANO||SOLIERA - VIA ALPI APUANE 3",
-      "comune": "Fivizzano",
-      "ubicazione": "SOLIERA - VIA ALPI APUANE, 3",
-      "cleanedVariants": [
-        "SOLIERA - VIA ALPI APUANE 3",
-        "SOLIERA - VIA ALPI APUANE"
-      ],
-      "doctors": [
-        "Dott. Simone Donati"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Simone+Donati+SOLIERA+-+VIA+ALPI+APUANE%2C+3+Fivizzano+ambulatorio"
-    },
-    {
-      "key": "FIVIZZANO||VIA ALPI APUANE 3",
-      "comune": "Fivizzano",
-      "ubicazione": "VIA ALPI APUANE, 3 - SOLIERA",
-      "cleanedVariants": [
-        "VIA ALPI APUANE 3",
-        "VIA ALPI APUANE"
-      ],
-      "doctors": [
-        "Dott. Elisa Furia"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Elisa+Furia+VIA+ALPI+APUANE%2C+3+-+SOLIERA+Fivizzano+ambulatorio"
-    },
-    {
-      "key": "FOIANO DELLA CHIANA||CASA DELLA SALUTE",
-      "comune": "Foiano della Chiana",
-      "ubicazione": "CASA DELLA SALUTE",
-      "cleanedVariants": [
-        "CASA DELLA SALUTE"
-      ],
-      "doctors": [
-        "Dott. Claudio Botarelli",
-        "Dott. Valentina Fortini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Claudio+Botarelli+CASA+DELLA+SALUTE+Foiano+della+Chiana+ambulatorio"
-    },
-    {
-      "key": "FOIANO DELLA CHIANA||CASA DELLA SALUTE DI FOIANO",
-      "comune": "Foiano della Chiana",
-      "ubicazione": "Casa della salute di Foiano",
-      "cleanedVariants": [
-        "Casa della salute di Foiano"
-      ],
-      "doctors": [
-        "Dott. Eleonora Pasquetti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Eleonora+Pasquetti+Casa+della+salute+di+Foiano+Foiano+della+Chiana+ambulatorio"
-    },
-    {
-      "key": "FOIANO DELLA CHIANA||CASA DELLA SALUTE FOIANO",
-      "comune": "Foiano della Chiana",
-      "ubicazione": "Casa della Salute Foiano",
-      "cleanedVariants": [
-        "Casa della Salute Foiano"
-      ],
-      "doctors": [
-        "Dott. Lucia Felici"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Lucia+Felici+Casa+della+Salute+Foiano+Foiano+della+Chiana+ambulatorio"
-    },
-    {
-      "key": "FOIANO DELLA CHIANA||CASA DELLA SALUTE VIALE UMBERTO I",
-      "comune": "Foiano della Chiana",
-      "ubicazione": "CASA DELLA SALUTE VIALE UMBERTO I",
-      "cleanedVariants": [
-        "CASA DELLA SALUTE VIALE UMBERTO I"
-      ],
-      "doctors": [
-        "Dott. Monica Mencacci"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Monica+Mencacci+CASA+DELLA+SALUTE+VIALE+UMBERTO+I+Foiano+della+Chiana+ambulatorio"
-    },
-    {
-      "key": "FOIANO DELLA CHIANA||CASA SALUTE FOIANO DELLA CHIANA FOIANO DELLA CHIAN",
-      "comune": "Foiano della Chiana",
-      "ubicazione": "CASA SALUTE FOIANO DELLA CHIANA FOIANO DELLA CHIAN",
-      "cleanedVariants": [
-        "CASA SALUTE FOIANO DELLA CHIANA FOIANO DELLA CHIAN"
-      ],
-      "doctors": [
-        "Dott. Franco Ginetti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Franco+Ginetti+CASA+SALUTE+FOIANO+DELLA+CHIANA+FOIANO+DELLA+CHIAN+Foiano+della+Chiana+ambulatorio"
-    },
-    {
-      "key": "FOIANO DELLA CHIANA||VIALE UMBERTO I, CASA DELLA SALUTE",
-      "comune": "Foiano della Chiana",
-      "ubicazione": "Viale Umberto I, casa della salute",
-      "cleanedVariants": [
-        "Viale Umberto I, casa della salute"
-      ],
-      "doctors": [
-        "Dott. Lucia Berneschi",
-        "Dott. Lucia Romanelli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Lucia+Berneschi+Viale+Umberto+I%2C+casa+della+salute+Foiano+della+Chiana+ambulatorio"
-    },
-    {
-      "key": "FOSCIANDORA||VIA ROMA 4",
-      "comune": "Fosciandora",
-      "ubicazione": "VIA ROMA, 4 - MIGLIANO",
-      "cleanedVariants": [
-        "VIA ROMA 4",
-        "VIA ROMA"
-      ],
-      "doctors": [
-        "Dott. Donatella Verdigi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Donatella+Verdigi+VIA+ROMA%2C+4+-+MIGLIANO+Fosciandora+ambulatorio"
-    },
-    {
-      "key": "FOSDINOVO||CANIPAROLA",
-      "comune": "Fosdinovo",
-      "ubicazione": "Caniparola - c/o distretto Viale Malaspina",
-      "cleanedVariants": [
-        "Caniparola"
-      ],
-      "doctors": [
-        "Dott. Armando Delle Donne",
-        "Dott. Alessandra Marchini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Armando+Delle+Donne+Caniparola+-+c%2Fo+distretto+Viale+Malaspina+Fosdinovo+ambulatorio"
-    },
-    {
-      "key": "FOSDINOVO||VIA A.COCCHI",
-      "comune": "Fosdinovo",
-      "ubicazione": "VIA A.COCCHI - CANIPAROLA",
-      "cleanedVariants": [
-        "VIA A.COCCHI"
-      ],
-      "doctors": [
-        "Dott. Caterina Quiligotti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Caterina+Quiligotti+VIA+A.COCCHI+-+CANIPAROLA+Fosdinovo+ambulatorio"
-    },
-    {
-      "key": "FUCECCHIO||CASA DI COMUNITÀ PIAZZA SPARTACO LAVAGNINI 5",
-      "comune": "Fucecchio",
-      "ubicazione": "Casa di Comunità Piazza Spartaco Lavagnini 5",
-      "cleanedVariants": [
-        "Casa di Comunità Piazza Spartaco Lavagnini 5",
-        "Casa di Comunità Piazza Spartaco Lavagnini"
-      ],
-      "doctors": [
-        "Dott. Sibeone Forzati"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Sibeone+Forzati+Casa+di+Comunit%C3%A0+Piazza+Spartaco+Lavagnini+5+Fucecchio+ambulatorio"
     },
     {
       "key": "FUCECCHIO||CORSO MATTEOTTI 63",
@@ -1521,55 +867,6 @@
         "Dott. Stefano Avella"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Stefano+Avella+per+prenotare+appuntamenti+Fucecchio+ambulatorio"
-    },
-    {
-      "key": "FUCECCHIO||VIA C.BATTISTI 87",
-      "comune": "Fucecchio",
-      "ubicazione": "VIA C.BATTISTI, 87 C/O CENTRO HELIOS",
-      "cleanedVariants": [
-        "VIA C.BATTISTI 87",
-        "VIA C.BATTISTI"
-      ],
-      "doctors": [
-        "Dott. Giulia Bini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giulia+Bini+VIA+C.BATTISTI%2C+87+C%2FO+CENTRO+HELIOS+Fucecchio+ambulatorio"
-    },
-    {
-      "key": "GAIOLE IN CHIANTI||LECCHI IN CHIANTI",
-      "comune": "Gaiole in Chianti",
-      "ubicazione": "Lecchi in Chianti",
-      "cleanedVariants": [
-        "Lecchi in Chianti"
-      ],
-      "doctors": [
-        "Dott. Paolo Trucco"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Paolo+Trucco+Lecchi+in+Chianti+Gaiole+in+Chianti+ambulatorio"
-    },
-    {
-      "key": "GAIOLE IN CHIANTI||MONTI",
-      "comune": "Gaiole in Chianti",
-      "ubicazione": "Monti",
-      "cleanedVariants": [
-        "Monti"
-      ],
-      "doctors": [
-        "Dott. Antonia Caramia"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Antonia+Caramia+Monti+Gaiole+in+Chianti+ambulatorio"
-    },
-    {
-      "key": "GAIOLE IN CHIANTI||MONTI IN CHIANTI",
-      "comune": "Gaiole in Chianti",
-      "ubicazione": "Monti in Chianti c/o Distretto",
-      "cleanedVariants": [
-        "Monti in Chianti"
-      ],
-      "doctors": [
-        "Dott. Paolo Trucco"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Paolo+Trucco+Monti+in+Chianti+c%2Fo+Distretto+Gaiole+in+Chianti+ambulatorio"
     },
     {
       "key": "GAIOLE IN CHIANTI||VIA T. GRADI 1",
@@ -1614,71 +911,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Amerigo+Chiesa+Via+Tito+Grandi%2C+1+Gaiole+in+Chianti+ambulatorio"
     },
     {
-      "key": "GAVORRANO||VIA DELL'ASILO 1",
-      "comune": "Gavorrano",
-      "ubicazione": "VIA DELL'ASILO 1 - CALDANA",
-      "cleanedVariants": [
-        "VIA DELL'ASILO 1",
-        "VIA DELL'ASILO"
-      ],
-      "doctors": [
-        "Dott. Anna Gaetana Fantozzi",
-        "Dott. Laura Tredici"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Anna+Gaetana+Fantozzi+VIA+DELL%27ASILO+1+-+CALDANA+Gavorrano+ambulatorio"
-    },
-    {
-      "key": "GAVORRANO||VIA DELL'ASILO 8",
-      "comune": "Gavorrano",
-      "ubicazione": "VIA DELL'ASILO 8 - CALDANA",
-      "cleanedVariants": [
-        "VIA DELL'ASILO 8",
-        "VIA DELL'ASILO"
-      ],
-      "doctors": [
-        "Dott. Marta Bacciarini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Marta+Bacciarini+VIA+DELL%27ASILO+8+-+CALDANA+Gavorrano+ambulatorio"
-    },
-    {
-      "key": "GAVORRANO||VIA DELLA COOPERAZIONE",
-      "comune": "Gavorrano",
-      "ubicazione": "VIA DELLA COOPERAZIONE - GIUNCARICO",
-      "cleanedVariants": [
-        "VIA DELLA COOPERAZIONE"
-      ],
-      "doctors": [
-        "Dott. Simone Pasquini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Simone+Pasquini+VIA+DELLA+COOPERAZIONE+-+GIUNCARICO+Gavorrano+ambulatorio"
-    },
-    {
-      "key": "GAVORRANO||VIA TOGLIATTI 1",
-      "comune": "Gavorrano",
-      "ubicazione": "VIA TOGLIATTI, 1 - BAGNO DI",
-      "cleanedVariants": [
-        "VIA TOGLIATTI 1",
-        "VIA TOGLIATTI"
-      ],
-      "doctors": [
-        "Dott. Giulia Guerrini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giulia+Guerrini+VIA+TOGLIATTI%2C+1+-+BAGNO+DI+Gavorrano+ambulatorio"
-    },
-    {
-      "key": "GREVE IN CHIANTI||PIAZZA NATALE ANICHINI 1 LUCOLENA",
-      "comune": "Greve in Chianti",
-      "ubicazione": "PIAZZA NATALE ANICHINI, 1 Lucolena - LUCOLENA",
-      "cleanedVariants": [
-        "PIAZZA NATALE ANICHINI 1 Lucolena",
-        "PIAZZA NATALE ANICHINI"
-      ],
-      "doctors": [
-        "Dott. Andrea Aristippo"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Andrea+Aristippo+PIAZZA+NATALE+ANICHINI%2C+1+Lucolena+-+LUCOLENA+Greve+in+Chianti+ambulatorio"
-    },
-    {
       "key": "GROSSETO||PIAZZA A.PONCHIELLI 1",
       "comune": "Grosseto",
       "ubicazione": "PIAZZA A.PONCHIELLI 1",
@@ -1690,33 +922,6 @@
         "Dott. Benedetta Zullo"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Benedetta+Zullo+PIAZZA+A.PONCHIELLI+1+Grosseto+ambulatorio"
-    },
-    {
-      "key": "GROSSETO||PIAZZA PIONIERI DI MAREMMA 3",
-      "comune": "Grosseto",
-      "ubicazione": "PIAZZA PIONIERI DI MAREMMA 3 - LOC. RISPESCIA",
-      "cleanedVariants": [
-        "PIAZZA PIONIERI DI MAREMMA 3",
-        "PIAZZA PIONIERI DI MAREMMA"
-      ],
-      "doctors": [
-        "Dott. Gloria Lolli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Gloria+Lolli+PIAZZA+PIONIERI+DI+MAREMMA+3+-+LOC.+RISPESCIA+Grosseto+ambulatorio"
-    },
-    {
-      "key": "GROSSETO||VIA DEL COMBATTENTE 17",
-      "comune": "Grosseto",
-      "ubicazione": "VIA DEL COMBATTENTE, 17 - LOC. ALBERESE",
-      "cleanedVariants": [
-        "VIA DEL COMBATTENTE 17",
-        "VIA DEL COMBATTENTE"
-      ],
-      "doctors": [
-        "Dott. Alex Nicosia",
-        "Dott. Benedetta Zullo"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Alex+Nicosia+VIA+DEL+COMBATTENTE%2C+17+-+LOC.+ALBERESE+Grosseto+ambulatorio"
     },
     {
       "key": "GROSSETO||VIA DELLA PREFETTURA 1",
@@ -1747,84 +952,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Catia+Gonnelli+VIA+FOSSOMBRONI%2C+14+Grosseto+ambulatorio"
     },
     {
-      "key": "GROSSETO||VIA PAPA GIOVANNI XXII 1",
-      "comune": "Grosseto",
-      "ubicazione": "VIA PAPA GIOVANNI XXII, 1",
-      "cleanedVariants": [
-        "VIA PAPA GIOVANNI XXII 1",
-        "VIA PAPA GIOVANNI XXII"
-      ],
-      "doctors": [
-        "Dott. Giorgio Serinelli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giorgio+Serinelli+VIA+PAPA+GIOVANNI+XXII%2C+1+Grosseto+ambulatorio"
-    },
-    {
-      "key": "GUARDISTALLO||VIA SALAIOLA 19 LOCALITA CASINO DI TERRA",
-      "comune": "Guardistallo",
-      "ubicazione": "VIA SALAIOLA 19 LOC. CASINO DI TERRA",
-      "cleanedVariants": [
-        "VIA SALAIOLA 19 LOCALITA CASINO DI TERRA",
-        "VIA SALAIOLA"
-      ],
-      "doctors": [
-        "Dott. Tommaso Casciano"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Tommaso+Casciano+VIA+SALAIOLA+19+LOC.+CASINO+DI+TERRA+Guardistallo+ambulatorio"
-    },
-    {
-      "key": "LARCIANO||VIA GIUSTI 2",
-      "comune": "Larciano",
-      "ubicazione": "VIA GIUSTI, 2",
-      "cleanedVariants": [
-        "VIA GIUSTI 2",
-        "VIA GIUSTI"
-      ],
-      "doctors": [
-        "Dott. Andrea Pieraccini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Andrea+Pieraccini+VIA+GIUSTI%2C+2+Larciano+ambulatorio"
-    },
-    {
-      "key": "LIVORNO||VIA ANTONIO ROSMINI SERBATI 3",
-      "comune": "Livorno",
-      "ubicazione": "VIA ANTONIO ROSMINI SERBATI 3",
-      "cleanedVariants": [
-        "VIA ANTONIO ROSMINI SERBATI 3",
-        "VIA ANTONIO ROSMINI SERBATI"
-      ],
-      "doctors": [
-        "Dott. Leonardo Fissi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Leonardo+Fissi+VIA+ANTONIO+ROSMINI+SERBATI+3+Livorno+ambulatorio"
-    },
-    {
-      "key": "LIVORNO||VIA DEL LITORALE 475",
-      "comune": "Livorno",
-      "ubicazione": "VIA DEL LITORALE 475 - QUERCIANELLA",
-      "cleanedVariants": [
-        "VIA DEL LITORALE 475",
-        "VIA DEL LITORALE"
-      ],
-      "doctors": [
-        "Dott. Cinzia Ceriani"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Cinzia+Ceriani+VIA+DEL+LITORALE+475+-+QUERCIANELLA+Livorno+ambulatorio"
-    },
-    {
-      "key": "LIVORNO||VIA ROSMIMI SERBATI 3",
-      "comune": "Livorno",
-      "ubicazione": "VIA ROSMIMI SERBATI 3",
-      "cleanedVariants": [
-        "VIA ROSMIMI SERBATI 3",
-        "VIA ROSMIMI SERBATI"
-      ],
-      "doctors": [
-        "Dott. Armando Scarfi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Armando+Scarfi+VIA+ROSMIMI+SERBATI+3+Livorno+ambulatorio"
-    },
-    {
       "key": "LIVORNO||VIALE PANNOCCHIA 6",
       "comune": "Livorno",
       "ubicazione": "VIALE PANNOCCHIA 6",
@@ -1836,19 +963,6 @@
         "Dott. Ljiljana Tomasevic"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Ljiljana+Tomasevic+VIALE+PANNOCCHIA+6+Livorno+ambulatorio"
-    },
-    {
-      "key": "LUCCA||PONTE DEL GIGLIO 1",
-      "comune": "Lucca",
-      "ubicazione": "PONTE DEL GIGLIO, 1 - LUCCA - LOC. ARSINA",
-      "cleanedVariants": [
-        "PONTE DEL GIGLIO 1",
-        "PONTE DEL GIGLIO"
-      ],
-      "doctors": [
-        "Dott. Stefano Ciardella"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Stefano+Ciardella+PONTE+DEL+GIGLIO%2C+1+-+LUCCA+-+LOC.+ARSINA+Lucca+ambulatorio"
     },
     {
       "key": "LUCCA||VIA AGOSTINO MARTI 13",
@@ -1890,127 +1004,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Clara+Spinelli+VIA+CORTE+DELL%27ANGELO+15+Lucca+ambulatorio"
     },
     {
-      "key": "LUCCA||VIA MARTI 43 LUCCA",
-      "comune": "Lucca",
-      "ubicazione": "VIA MARTI 43 LUCCA - LOC.S.MARCO",
-      "cleanedVariants": [
-        "VIA MARTI 43 LUCCA",
-        "VIA MARTI"
-      ],
-      "doctors": [
-        "Dott. Filippo Del Carlo"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Filippo+Del+Carlo+VIA+MARTI+43+LUCCA+-+LOC.S.MARCO+Lucca+ambulatorio"
-    },
-    {
-      "key": "LUCCA||VIA PISANA VECCHIA 948",
-      "comune": "Lucca",
-      "ubicazione": "VIA PISANA VECCHIA, 948 - LUCCA - LOC.S. ANNA",
-      "cleanedVariants": [
-        "VIA PISANA VECCHIA 948",
-        "VIA PISANA VECCHIA"
-      ],
-      "doctors": [
-        "Dott. Alberto Borelli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Alberto+Borelli+VIA+PISANA+VECCHIA%2C+948+-+LUCCA+-+LOC.S.+ANNA+Lucca+ambulatorio"
-    },
-    {
-      "key": "LUCCA||VIA PISANA VECCHIA 948 S. ANNA FARMACIA MARTINELLI",
-      "comune": "Lucca",
-      "ubicazione": "VIA PISANA VECCHIA,948 S. ANNA Farmacia Martinelli",
-      "cleanedVariants": [
-        "VIA PISANA VECCHIA 948 S. ANNA Farmacia Martinelli",
-        "VIA PISANA VECCHIA",
-        "VIA PISANA VECCHIA 948 ANNA Farmacia Martinelli"
-      ],
-      "doctors": [
-        "Dott. Michele Petrone"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Michele+Petrone+VIA+PISANA+VECCHIA%2C948+S.+ANNA+Farmacia+Martinelli+Lucca+ambulatorio"
-    },
-    {
-      "key": "LUCCA||VIA PISANA VECCHIA 948/966",
-      "comune": "Lucca",
-      "ubicazione": "VIA PISANA VECCHIA, 948/966 - LUCCA - LOC. S. ANNA",
-      "cleanedVariants": [
-        "VIA PISANA VECCHIA 948/966",
-        "VIA PISANA VECCHIA 948",
-        "VIA PISANA VECCHIA"
-      ],
-      "doctors": [
-        "Dott. Monia Matacera",
-        "Dott. Paola Modena",
-        "Dott. Massimo Salani"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Monia+Matacera+VIA+PISANA+VECCHIA%2C+948%2F966+-+LUCCA+-+LOC.+S.+ANNA+Lucca+ambulatorio"
-    },
-    {
-      "key": "LUCCA||VIA PISANA VECCHIA 966/948",
-      "comune": "Lucca",
-      "ubicazione": "VIA PISANA VECCHIA, 966/948 - S. ANNA",
-      "cleanedVariants": [
-        "VIA PISANA VECCHIA 966/948",
-        "VIA PISANA VECCHIA 966",
-        "VIA PISANA VECCHIA"
-      ],
-      "doctors": [
-        "Dott. Silvia Bandini",
-        "Dott. Fabio Garibaldi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Silvia+Bandini+VIA+PISANA+VECCHIA%2C+966%2F948+-+S.+ANNA+Lucca+ambulatorio"
-    },
-    {
-      "key": "MANCIANO||P. DELLA CHIESA S.MARTINO FIOR",
-      "comune": "Manciano",
-      "ubicazione": "P. DELLA CHIESA S.MARTINO FIOR",
-      "cleanedVariants": [
-        "P. DELLA CHIESA S.MARTINO FIOR",
-        "DELLA CHIESA S.MARTINO FIOR"
-      ],
-      "doctors": [
-        "Dott. Tosca Corti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Tosca+Corti+P.+DELLA+CHIESA+S.MARTINO+FIOR+Manciano+ambulatorio"
-    },
-    {
-      "key": "MANCIANO||VIA CALETRA MARSILIANA",
-      "comune": "Manciano",
-      "ubicazione": "VIA CALETRA MARSILIANA",
-      "cleanedVariants": [
-        "VIA CALETRA MARSILIANA"
-      ],
-      "doctors": [
-        "Dott. Patrizia Tonini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Patrizia+Tonini+VIA+CALETRA+MARSILIANA+Manciano+ambulatorio"
-    },
-    {
-      "key": "MANCIANO||VIA FERMI 6 MONTEMERANO",
-      "comune": "Manciano",
-      "ubicazione": "VIA FERMI 6 MONTEMERANO",
-      "cleanedVariants": [
-        "VIA FERMI 6 MONTEMERANO",
-        "VIA FERMI"
-      ],
-      "doctors": [
-        "Dott. Tosca Corti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Tosca+Corti+VIA+FERMI+6+MONTEMERANO+Manciano+ambulatorio"
-    },
-    {
-      "key": "MARCIANA MARINA||PROCCHIO - VIA DI VIALE GRANDE",
-      "comune": "Marciana Marina",
-      "ubicazione": "PROCCHIO - VIA DI VIALE GRANDE C/O AMB COMUNALE",
-      "cleanedVariants": [
-        "PROCCHIO - VIA DI VIALE GRANDE"
-      ],
-      "doctors": [
-        "Dott. Elena Decet"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Elena+Decet+PROCCHIO+-+VIA+DI+VIALE+GRANDE+C%2FO+AMB+COMUNALE+Marciana+Marina+ambulatorio"
-    },
-    {
       "key": "MARCIANA MARINA||VIALE REGINA MAGHERITA 40",
       "comune": "Marciana Marina",
       "ubicazione": "viale regina magherita,40 c/o DISTRETTO SANITARIO",
@@ -2037,18 +1030,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Guglielmo+d%27Este+Viale+Regina+Margherita%2C+40+Marciana+Marina+ambulatorio"
     },
     {
-      "key": "MARCIANA||LOCALITA POMONTE VIA DEL PASSATOIO",
-      "comune": "Marciana",
-      "ubicazione": "Loc. Pomonte Via del Passatoio",
-      "cleanedVariants": [
-        "LOCALITA Pomonte Via del Passatoio"
-      ],
-      "doctors": [
-        "Dott. Guglielmo d'Este"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Guglielmo+d%27Este+Loc.+Pomonte+Via+del+Passatoio+Marciana+ambulatorio"
-    },
-    {
       "key": "MARCIANA||PIAZZA FOR DI PORTA 12",
       "comune": "Marciana",
       "ubicazione": "PIAZZA FOR DI PORTA 12",
@@ -2060,19 +1041,6 @@
         "Dott. Guglielmo d'Este"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Guglielmo+d%27Este+PIAZZA+FOR+DI+PORTA+12+Marciana+ambulatorio"
-    },
-    {
-      "key": "MARCIANA||VIA VALLE GRANDE 1 LOCALITA PROCCHIO",
-      "comune": "Marciana",
-      "ubicazione": "Via Valle Grande, 1 LOC. PROCCHIO",
-      "cleanedVariants": [
-        "Via Valle Grande 1 LOCALITA PROCCHIO",
-        "Via Valle Grande"
-      ],
-      "doctors": [
-        "Dott. Guglielmo d'Este"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Guglielmo+d%27Este+Via+Valle+Grande%2C+1+LOC.+PROCCHIO+Marciana+ambulatorio"
     },
     {
       "key": "MARLIANA||CASORE DEL MONTE -I E III GIOVEDÌ DEL MESE",
@@ -2087,32 +1055,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Francesca+Covani+Frigieri+Casore+del+Monte+-I+e+III+gioved%C3%AC+del+mese+Marliana+ambulatorio"
     },
     {
-      "key": "MARLIANA||VIA CASTELLANA EX SCUOLA",
-      "comune": "Marliana",
-      "ubicazione": "VIA CASTELLANA EX SCUOLA - LOCALITA' CASORE DEL MONTE",
-      "cleanedVariants": [
-        "VIA CASTELLANA EX SCUOLA"
-      ],
-      "doctors": [
-        "Dott. Patrizia Michelozzi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Patrizia+Michelozzi+VIA+CASTELLANA+EX+SCUOLA+-+LOCALITA%27+CASORE+DEL+MONTE+Marliana+ambulatorio"
-    },
-    {
-      "key": "MARRADI||VIA DINO CAMPANA 12/A",
-      "comune": "Marradi",
-      "ubicazione": "VIA DINO CAMPANA 12/A 2° e 4° mercoledì del mese",
-      "cleanedVariants": [
-        "VIA DINO CAMPANA 12/A",
-        "VIA DINO CAMPANA 12",
-        "VIA DINO CAMPANA"
-      ],
-      "doctors": [
-        "Dott. Fiamma Abrami"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Fiamma+Abrami+VIA+DINO+CAMPANA+12%2FA+2%C2%B0+e+4%C2%B0+mercoled%C3%AC+del+mese+Marradi+ambulatorio"
-    },
-    {
       "key": "MARRADI||VIA TINTORIA 1",
       "comune": "Marradi",
       "ubicazione": "VIA TINTORIA, 1",
@@ -2124,16 +1066,6 @@
         "Dott. Luca Ravagli"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Luca+Ravagli+VIA+TINTORIA%2C+1+Marradi+ambulatorio"
-    },
-    {
-      "key": "MASSA MARITTIMA||C/O FARMACIA PANNI VALPIANA",
-      "comune": "Massa Marittima",
-      "ubicazione": "C/O FARMACIA PANNI VALPIANA",
-      "cleanedVariants": [],
-      "doctors": [
-        "Dott. Linda Pinzuti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Linda+Pinzuti+C%2FO+FARMACIA+PANNI+VALPIANA+Massa+Marittima+ambulatorio"
     },
     {
       "key": "MASSA MARITTIMA||VIA DON LUIGI ROSSI 15",
@@ -2161,19 +1093,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Linda+Pinzuti+VIA+RISORGIMENTO+CASA+SALUTE+Massa+Marittima+ambulatorio"
     },
     {
-      "key": "MASSA MARITTIMA||VIE DEL CANCELLONE 2",
-      "comune": "Massa Marittima",
-      "ubicazione": "VIE DEL CANCELLONE, 2 - LOC. VALPIANA",
-      "cleanedVariants": [
-        "VIE DEL CANCELLONE 2",
-        "VIE DEL CANCELLONE"
-      ],
-      "doctors": [
-        "Dott. Andrea Miccoli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Andrea+Miccoli+VIE+DEL+CANCELLONE%2C+2+-+LOC.+VALPIANA+Massa+Marittima+ambulatorio"
-    },
-    {
       "key": "MASSAROSA||PIAZZA CAV.PIETRO LUNARDINI",
       "comune": "Massarosa",
       "ubicazione": "PIAZZA CAV.PIETRO LUNARDINI",
@@ -2184,54 +1103,6 @@
         "Dott. Lisabetta Bonamici"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Lisabetta+Bonamici+PIAZZA+CAV.PIETRO+LUNARDINI+Massarosa+ambulatorio"
-    },
-    {
-      "key": "MASSAROSA||PIAZZA DELLA CHIESA -BOZZANO",
-      "comune": "Massarosa",
-      "ubicazione": "PIAZZA DELLA CHIESA -BOZZANO",
-      "cleanedVariants": [
-        "PIAZZA DELLA CHIESA -BOZZANO"
-      ],
-      "doctors": [
-        "Dott. Stefania Crotti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Stefania+Crotti+PIAZZA+DELLA+CHIESA+-BOZZANO+Massarosa+ambulatorio"
-    },
-    {
-      "key": "MASSAROSA||STIAVA",
-      "comune": "Massarosa",
-      "ubicazione": "STIAVA",
-      "cleanedVariants": [
-        "STIAVA"
-      ],
-      "doctors": [
-        "Dott. Riccardo Sarti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Riccardo+Sarti+STIAVA+Massarosa+ambulatorio"
-    },
-    {
-      "key": "MASSAROSA||VIA SARZANESE PIANO DI MOMMIO",
-      "comune": "Massarosa",
-      "ubicazione": "VIA SARZANESE PIANO DI MOMMIO - C/O FARMACIA CIUCCI",
-      "cleanedVariants": [
-        "VIA SARZANESE PIANO DI MOMMIO"
-      ],
-      "doctors": [
-        "Dott. Paolo Grotti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Paolo+Grotti+VIA+SARZANESE+PIANO+DI+MOMMIO+-+C%2FO+FARMACIA+CIUCCI+Massarosa+ambulatorio"
-    },
-    {
-      "key": "MASSAROSA||VIA VITTORIO MANZONI / P.SSO MISERICORDIA",
-      "comune": "Massarosa",
-      "ubicazione": "via vittorio manzoni / p.sso misericordia",
-      "cleanedVariants": [
-        "via vittorio manzoni / p.sso misericordia"
-      ],
-      "doctors": [
-        "Dott. Maria Abate"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Maria+Abate+via+vittorio+manzoni+%2F+p.sso+misericordia+Massarosa+ambulatorio"
     },
     {
       "key": "MASSA||VIA AURELIA SUD 173",
@@ -2259,55 +1130,6 @@
         "Dott. Ciro Marco Raggi"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Umberto+Piemontino+VIA+POMEZIA+2+Massa+ambulatorio"
-    },
-    {
-      "key": "MINUCCIANO||GORFIGLIANO VIA DEL BAGNO N. 5",
-      "comune": "Minucciano",
-      "ubicazione": "Gorfigliano Via del Bagno n. 5",
-      "cleanedVariants": [
-        "Gorfigliano Via del Bagno n. 5",
-        "Gorfigliano Via del Bagno n."
-      ],
-      "doctors": [
-        "Dott. Niccolo' Gori"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Niccolo%27+Gori+Gorfigliano+Via+del+Bagno+n.+5+Minucciano+ambulatorio"
-    },
-    {
-      "key": "MINUCCIANO||GRAMOLAZZO VIA PRIMO TONINI",
-      "comune": "Minucciano",
-      "ubicazione": "Gramolazzo Via Primo Tonini - Minucciano Gramolazzo",
-      "cleanedVariants": [
-        "Gramolazzo Via Primo Tonini"
-      ],
-      "doctors": [
-        "Dott. Niccolo' Gori"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Niccolo%27+Gori+Gramolazzo+Via+Primo+Tonini+-+Minucciano+Gramolazzo+Minucciano+ambulatorio"
-    },
-    {
-      "key": "MINUCCIANO||MINUCCIANO VIA IV NOVEMBRE PIEVE SAN LORENZO",
-      "comune": "Minucciano",
-      "ubicazione": "MINUCCIANO VIA IV NOVEMBRE PIEVE SAN LORENZO",
-      "cleanedVariants": [
-        "MINUCCIANO VIA IV NOVEMBRE PIEVE SAN LORENZO"
-      ],
-      "doctors": [
-        "Dott. Niccolo' Gori"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Niccolo%27+Gori+MINUCCIANO+VIA+IV+NOVEMBRE+PIEVE+SAN+LORENZO+Minucciano+ambulatorio"
-    },
-    {
-      "key": "MINUCCIANO||VIA BAGNO",
-      "comune": "Minucciano",
-      "ubicazione": "VIA BAGNO, snc - c/o la Misericordia-GORFIGLIANO",
-      "cleanedVariants": [
-        "VIA BAGNO"
-      ],
-      "doctors": [
-        "Dott. Anna Freggia"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Anna+Freggia+VIA+BAGNO%2C+snc+-+c%2Fo+la+Misericordia-GORFIGLIANO+Minucciano+ambulatorio"
     },
     {
       "key": "MONTAIONE||VIALE DA FILICAIA 18",
@@ -2350,70 +1172,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Marina+Domenici+Viale+da+Filicaia%2C+18+CdS+Montaione+A.P.+Montaione+ambulatorio"
     },
     {
-      "key": "MONTALCINO||VIA UMBERTO I, LOCALITA MONTISI DISTRETTO USL",
-      "comune": "Montalcino",
-      "ubicazione": "Via Umberto I, Loc. Montisi Distretto Usl",
-      "cleanedVariants": [
-        "Via Umberto I, LOCALITA Montisi Distretto Usl"
-      ],
-      "doctors": [
-        "Dott. Fazio Anselmi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Fazio+Anselmi+Via+Umberto+I%2C+Loc.+Montisi+Distretto+Usl+Montalcino+ambulatorio"
-    },
-    {
-      "key": "MONTALCINO||VIA XX SETTEMBRE LOCALITA' SAN GIOVANNI D'ASSO 15",
-      "comune": "Montalcino",
-      "ubicazione": "VIA XX SETTEMBRE LOCALITA' SAN GIOVANNI D'ASSO 15",
-      "cleanedVariants": [
-        "VIA XX SETTEMBRE LOCALITA' SAN GIOVANNI D'ASSO 15",
-        "VIA XX SETTEMBRE LOCALITA' SAN GIOVANNI D'ASSO"
-      ],
-      "doctors": [
-        "Dott. Samuele Carmine Maria De Luca"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Samuele+Carmine+Maria+De+Luca+VIA+XX+SETTEMBRE+LOCALITA%27+SAN+GIOVANNI+D%27ASSO+15+Montalcino+ambulatorio"
-    },
-    {
-      "key": "MONTALE||VIA DEL PIANO CARICATORE 8",
-      "comune": "Montale",
-      "ubicazione": "VIA DEL PIANO CARICATORE 8 - STAZIONE",
-      "cleanedVariants": [
-        "VIA DEL PIANO CARICATORE 8",
-        "VIA DEL PIANO CARICATORE"
-      ],
-      "doctors": [
-        "Dott. Alessandro Spighi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Alessandro+Spighi+VIA+DEL+PIANO+CARICATORE+8+-+STAZIONE+Montale+ambulatorio"
-    },
-    {
-      "key": "MONTECARLO||PIAZZA NENNI 1 LOCALITA TURCHETTO",
-      "comune": "Montecarlo",
-      "ubicazione": "Piazza Nenni 1 Loc.TURCHETTO (MONTECARLO) - DISTRETTO TURCHETTO",
-      "cleanedVariants": [
-        "Piazza Nenni 1 LOCALITA TURCHETTO",
-        "Piazza Nenni"
-      ],
-      "doctors": [
-        "Dott. Liudmila Tasoyti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Liudmila+Tasoyti+Piazza+Nenni+1+Loc.TURCHETTO+%28MONTECARLO%29+-+DISTRETTO+TURCHETTO+Montecarlo+ambulatorio"
-    },
-    {
-      "key": "MONTECARLO||PIAZZA PIETRO NENNI 1",
-      "comune": "Montecarlo",
-      "ubicazione": "PIAZZA PIETRO NENNI 1 - LOCALITA' TURCHETTO",
-      "cleanedVariants": [
-        "PIAZZA PIETRO NENNI 1",
-        "PIAZZA PIETRO NENNI"
-      ],
-      "doctors": [
-        "Dott. Ester Spahiu"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Ester+Spahiu+PIAZZA+PIETRO+NENNI+1+-+LOCALITA%27+TURCHETTO+Montecarlo+ambulatorio"
-    },
-    {
       "key": "MONTEMURLO||VIA M.P. CONTARDI 13",
       "comune": "Montemurlo",
       "ubicazione": "VIA M.P. CONTARDI 13",
@@ -2446,36 +1204,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Alessandro+Fantoni+VIA+MONSIGNOR+PAOLO+CONTARDI+13+Montemurlo+ambulatorio"
     },
     {
-      "key": "MONTEMURLO||VIA R. SCARPETTINI 370/2",
-      "comune": "Montemurlo",
-      "ubicazione": "VIA R. SCARPETTINI 370/2 - OSTE",
-      "cleanedVariants": [
-        "VIA R. SCARPETTINI 370/2",
-        "VIA R. SCARPETTINI 370",
-        "VIA R. SCARPETTINI",
-        "VIA SCARPETTINI 370",
-        "VIA SCARPETTINI"
-      ],
-      "doctors": [
-        "Dott. Claudio Stefano Cioni",
-        "Dott. Natale Lavia"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Claudio+Stefano+Cioni+VIA+R.+SCARPETTINI+370%2F2+-+OSTE+Montemurlo+ambulatorio"
-    },
-    {
-      "key": "MONTEPULCIANO||VIALE F.LLI BRASCHI 45",
-      "comune": "Montepulciano",
-      "ubicazione": "V.LE F.LLI BRASCHI, 45 - Acquaviva",
-      "cleanedVariants": [
-        "VIALE F.LLI BRASCHI 45",
-        "VIALE F.LLI BRASCHI"
-      ],
-      "doctors": [
-        "Dott. Marcello Giardi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Marcello+Giardi+V.LE+F.LLI+BRASCHI%2C+45+-+Acquaviva+Montepulciano+ambulatorio"
-    },
-    {
       "key": "MONTERCHI||VIA DEL MATTATOIO 8",
       "comune": "Monterchi",
       "ubicazione": "VIA DEL MATTATOIO 8 - c/o Casa della Salute",
@@ -2490,74 +1218,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Eliana+Avellino+VIA+DEL+MATTATOIO+8+-+c%2Fo+Casa+della+Salute+Monterchi+ambulatorio"
     },
     {
-      "key": "MONTERIGGIONI||VIA ACHILLE GRANDI 9",
-      "comune": "Monteriggioni",
-      "ubicazione": "VIA ACHILLE GRANDI 9 c/o Misericordia di Castellina Scalo",
-      "cleanedVariants": [
-        "VIA ACHILLE GRANDI 9",
-        "VIA ACHILLE GRANDI"
-      ],
-      "doctors": [
-        "Dott. Angela Riccucci"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Angela+Riccucci+VIA+ACHILLE+GRANDI+9+c%2Fo+Misericordia+di+Castellina+Scalo+Monteriggioni+ambulatorio"
-    },
-    {
-      "key": "MONTERIGGIONI||VIA BERRETTINI 10",
-      "comune": "Monteriggioni",
-      "ubicazione": "VIA BERRETTINI, 10 - CASTELLINA SCALO",
-      "cleanedVariants": [
-        "VIA BERRETTINI 10",
-        "VIA BERRETTINI"
-      ],
-      "doctors": [
-        "Dott. Antonella Ciancio"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Antonella+Ciancio+VIA+BERRETTINI%2C+10+-+CASTELLINA+SCALO+Monteriggioni+ambulatorio"
-    },
-    {
-      "key": "MONTERIGGIONI||VIA BERRETTINI 10 LOCALITA CASTELLINA SCALO",
-      "comune": "Monteriggioni",
-      "ubicazione": "VIA BERRETTINI, 10 Loc. Castellina Scalo",
-      "cleanedVariants": [
-        "VIA BERRETTINI 10 LOCALITA Castellina Scalo",
-        "VIA BERRETTINI"
-      ],
-      "doctors": [
-        "Dott. Domitilla Ordini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Domitilla+Ordini+VIA+BERRETTINI%2C+10+Loc.+Castellina+Scalo+Monteriggioni+ambulatorio"
-    },
-    {
-      "key": "MONTERIGGIONI||VIA E. BERRETTINI 10 CASTELLINA SCALO",
-      "comune": "Monteriggioni",
-      "ubicazione": "Via E. Berrettini, 10 Castellina Scalo",
-      "cleanedVariants": [
-        "Via E. Berrettini 10 Castellina Scalo",
-        "Via E. Berrettini",
-        "Via Berrettini 10 Castellina Scalo",
-        "Via Berrettini"
-      ],
-      "doctors": [
-        "Dott. Cosimina Cerrone"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Cosimina+Cerrone+Via+E.+Berrettini%2C+10+Castellina+Scalo+Monteriggioni+ambulatorio"
-    },
-    {
-      "key": "MONTERIGGIONI||VIA MOTARIOSO 9/A",
-      "comune": "Monteriggioni",
-      "ubicazione": "Via Motarioso, 9/A - Loc. Montarioso - I e III mercoledì del mese",
-      "cleanedVariants": [
-        "Via Motarioso 9/A",
-        "Via Motarioso 9",
-        "Via Motarioso"
-      ],
-      "doctors": [
-        "Dott. Francesca Tappa Brocci"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Francesca+Tappa+Brocci+Via+Motarioso%2C+9%2FA+-+Loc.+Montarioso+-+I+e+III+mercoled%C3%AC+del+mese+Monteriggioni+ambulatorio"
-    },
-    {
       "key": "MONTERONI D'ARBIA||VESCOVADO DI MURLO - VIA DELLE RIMEMBRANZE 11",
       "comune": "Monteroni d'Arbia",
       "ubicazione": "VESCOVADO DI MURLO - Via delle Rimembranze, 11",
@@ -2569,30 +1229,6 @@
         "Dott. Pietro Maria Barazzoni"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Pietro+Maria+Barazzoni+VESCOVADO+DI+MURLO+-+Via+delle+Rimembranze%2C+11+Monteroni+d%27Arbia+ambulatorio"
-    },
-    {
-      "key": "MONTEROTONDO MARITTIMO||LOCALITA' FRASSINE",
-      "comune": "Monterotondo Marittimo",
-      "ubicazione": "LOCALITA' FRASSINE",
-      "cleanedVariants": [
-        "LOCALITA' FRASSINE"
-      ],
-      "doctors": [
-        "Dott. Andrea Miccoli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Andrea+Miccoli+LOCALITA%27+FRASSINE+Monterotondo+Marittimo+ambulatorio"
-    },
-    {
-      "key": "MONTEROTONDO MARITTIMO||LOCALITA' LAGO BORACIFERO",
-      "comune": "Monterotondo Marittimo",
-      "ubicazione": "LOCALITA' LAGO BORACIFERO",
-      "cleanedVariants": [
-        "LOCALITA' LAGO BORACIFERO"
-      ],
-      "doctors": [
-        "Dott. Andrea Miccoli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Andrea+Miccoli+LOCALITA%27+LAGO+BORACIFERO+Monterotondo+Marittimo+ambulatorio"
     },
     {
       "key": "MONTEROTONDO MARITTIMO||VIA MATTEOTTI",
@@ -2618,20 +1254,6 @@
         "Dott. Annalisa Mannucci"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Annalisa+Mannucci+LA+CALIFORNIA+VIA+2+GIUGNO+BIBBONA+Montescudaio+ambulatorio"
-    },
-    {
-      "key": "MONTESPERTOLI||VIA 2 AGOSTO 20/22 MARTIGNANA",
-      "comune": "Montespertoli",
-      "ubicazione": "VIA 2 AGOSTO, 20/22 MARTIGNANA",
-      "cleanedVariants": [
-        "VIA 2 AGOSTO 20/22 MARTIGNANA",
-        "VIA 2 AGOSTO 20 MARTIGNANA"
-      ],
-      "doctors": [
-        "Dott. Pierluigi Iannotti",
-        "Dott. Livia Rocchi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Pierluigi+Iannotti+VIA+2+AGOSTO%2C+20%2F22+MARTIGNANA+Montespertoli+ambulatorio"
     },
     {
       "key": "MONTESPERTOLI||VIA DOTT. V. PIAZZINI 7",
@@ -2681,19 +1303,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Stefano+Cavalieri+Via+dottor+Valerio+Piazzini+7+Montespertoli+ambulatorio"
     },
     {
-      "key": "MONTEVARCHI||MONTEVARCHI VIA ROMA N. 156",
-      "comune": "Montevarchi",
-      "ubicazione": "MONTEVARCHI Via Roma n. 156",
-      "cleanedVariants": [
-        "MONTEVARCHI Via Roma n. 156",
-        "MONTEVARCHI Via Roma n."
-      ],
-      "doctors": [
-        "Dott. Silvia Sansoni"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Silvia+Sansoni+MONTEVARCHI+Via+Roma+n.+156+Montevarchi+ambulatorio"
-    },
-    {
       "key": "MONTEVARCHI||VIA FRANCESCO MOCHI 14",
       "comune": "Montevarchi",
       "ubicazione": "via Francesco Mochi 14",
@@ -2717,57 +1326,6 @@
         "Dott. Patrizia Cardini"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Patrizia+Cardini+VIA+PROVINCIALE+Ortignano+Raggiolo+ambulatorio"
-    },
-    {
-      "key": "PALAIA||P-ZZA GREGORIO SOLDANI FORCOLI",
-      "comune": "Palaia",
-      "ubicazione": "P-ZZA GREGORIO SOLDANI FORCOLI",
-      "cleanedVariants": [
-        "P-ZZA GREGORIO SOLDANI FORCOLI"
-      ],
-      "doctors": [
-        "Dott. Marco Puccinelli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Marco+Puccinelli+P-ZZA+GREGORIO+SOLDANI+FORCOLI+Palaia+ambulatorio"
-    },
-    {
-      "key": "PALAIA||VIA XXX NOVEMBRE 2",
-      "comune": "Palaia",
-      "ubicazione": "VIA XXX NOVEMBRE 2 - FORCOLI",
-      "cleanedVariants": [
-        "VIA XXX NOVEMBRE 2",
-        "VIA XXX NOVEMBRE"
-      ],
-      "doctors": [
-        "Dott. Samuele Cocchiola"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Samuele+Cocchiola+VIA+XXX+NOVEMBRE+2+-+FORCOLI+Palaia+ambulatorio"
-    },
-    {
-      "key": "PALAIA||VIA XXX NOVEMBRE 2 FORCOLI",
-      "comune": "Palaia",
-      "ubicazione": "VIA XXX NOVEMBRE 2 FORCOLI - FORCOLI",
-      "cleanedVariants": [
-        "VIA XXX NOVEMBRE 2 FORCOLI",
-        "VIA XXX NOVEMBRE"
-      ],
-      "doctors": [
-        "Dott. Andrea Todisco"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Andrea+Todisco+VIA+XXX+NOVEMBRE+2+FORCOLI+-+FORCOLI+Palaia+ambulatorio"
-    },
-    {
-      "key": "PALAIA||VIA XXX NOVEMBRE FORCOLI N. 2",
-      "comune": "Palaia",
-      "ubicazione": "Via XXX Novembre Forcoli n. 2",
-      "cleanedVariants": [
-        "Via XXX Novembre Forcoli n. 2",
-        "Via XXX Novembre Forcoli n."
-      ],
-      "doctors": [
-        "Dott. Francesca Pagni"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Francesca+Pagni+Via+XXX+Novembre+Forcoli+n.+2+Palaia+ambulatorio"
     },
     {
       "key": "PISA||VIA GIOVANBATTISTA PICOTTI 18",
@@ -2794,59 +1352,6 @@
         "Dott. Vanna Manetti"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Vanna+Manetti+VIALE+MICHELANGELO+60+Pisa+ambulatorio"
-    },
-    {
-      "key": "PISTOIA||PIAZZA BEGLIOMINI 5",
-      "comune": "Pistoia",
-      "ubicazione": "PIAZZA BEGLIOMINI, 5 -LOC. PITECCIO",
-      "cleanedVariants": [
-        "PIAZZA BEGLIOMINI 5",
-        "PIAZZA BEGLIOMINI"
-      ],
-      "doctors": [
-        "Dott. Daniele La Porta"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Daniele+La+Porta+PIAZZA+BEGLIOMINI%2C+5+-LOC.+PITECCIO+Pistoia+ambulatorio"
-    },
-    {
-      "key": "PISTOIA||VIA PROV. LUCCHESE 88",
-      "comune": "Pistoia",
-      "ubicazione": "VIA PROV. LUCCHESE 88 - PONTELUNGO",
-      "cleanedVariants": [
-        "VIA PROV. LUCCHESE 88",
-        "VIA PROV. LUCCHESE"
-      ],
-      "doctors": [
-        "Dott. Arianna Comparini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Arianna+Comparini+VIA+PROV.+LUCCHESE+88+-+PONTELUNGO+Pistoia+ambulatorio"
-    },
-    {
-      "key": "PISTOIA||VIA PROV.LE PRATESE 316",
-      "comune": "Pistoia",
-      "ubicazione": "VIA PROV.LE PRATESE, 316 - NESPOLO",
-      "cleanedVariants": [
-        "VIA PROV.LE PRATESE 316",
-        "VIA PROV.LE PRATESE"
-      ],
-      "doctors": [
-        "Dott. Tiziana Pastorini",
-        "Dott. Lara Romagnani"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Tiziana+Pastorini+VIA+PROV.LE+PRATESE%2C+316+-+NESPOLO+Pistoia+ambulatorio"
-    },
-    {
-      "key": "PISTOIA||VIA STATALE FIORENTINA 571",
-      "comune": "Pistoia",
-      "ubicazione": "VIA STATALE FIORENTINA, 571 - BOTTEGONE",
-      "cleanedVariants": [
-        "VIA STATALE FIORENTINA 571",
-        "VIA STATALE FIORENTINA"
-      ],
-      "doctors": [
-        "Dott. Irene Fato"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Irene+Fato+VIA+STATALE+FIORENTINA%2C+571+-+BOTTEGONE+Pistoia+ambulatorio"
     },
     {
       "key": "PITIGLIANO||VIA CIACCI NICOLA 426",
@@ -2876,68 +1381,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Laura+Luzi+VIA+NICOLA+CIACCI+426+Pitigliano+ambulatorio"
     },
     {
-      "key": "POMARANCE||DISTRETTO VIA ROMA",
-      "comune": "Pomarance",
-      "ubicazione": "Distretto Via Roma",
-      "cleanedVariants": [
-        "Distretto Via Roma"
-      ],
-      "doctors": [
-        "Dott. Laura Rivieri"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Laura+Rivieri+Distretto+Via+Roma+Pomarance+ambulatorio"
-    },
-    {
-      "key": "POMARANCE||SERRAZZANO VIA CASTELLO",
-      "comune": "Pomarance",
-      "ubicazione": "SERRAZZANO via Castello",
-      "cleanedVariants": [
-        "SERRAZZANO via Castello"
-      ],
-      "doctors": [
-        "Dott. Maria Catena Amarillide Accorinti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Maria+Catena+Amarillide+Accorinti+SERRAZZANO+via+Castello+Pomarance+ambulatorio"
-    },
-    {
-      "key": "POMARANCE||VIA LEONE XIII",
-      "comune": "Pomarance",
-      "ubicazione": "VIA LEONE XIII - LARDERELLO",
-      "cleanedVariants": [
-        "VIA LEONE XIII"
-      ],
-      "doctors": [
-        "Dott. Elena Fillini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Elena+Fillini+VIA+LEONE+XIII+-+LARDERELLO+Pomarance+ambulatorio"
-    },
-    {
-      "key": "POMARANCE||VIA LEONE XIII 8 LARDERELLO",
-      "comune": "Pomarance",
-      "ubicazione": "VIA LEONE XIII 8 LARDERELLO (ATP)",
-      "cleanedVariants": [
-        "VIA LEONE XIII 8 LARDERELLO",
-        "VIA LEONE XIII"
-      ],
-      "doctors": [
-        "Dott. Silvia Caprai"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Silvia+Caprai+VIA+LEONE+XIII+8+LARDERELLO+%28ATP%29+Pomarance+ambulatorio"
-    },
-    {
-      "key": "PONSACCO||STUDI MEDICI GALILEO VIA DI GELLO 95",
-      "comune": "Ponsacco",
-      "ubicazione": "STUDI MEDICI GALILEO VIA DI GELLO 95",
-      "cleanedVariants": [
-        "STUDI MEDICI GALILEO VIA DI GELLO 95",
-        "STUDI MEDICI GALILEO VIA DI GELLO"
-      ],
-      "doctors": [
-        "Dott. Marzia Gentile"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Marzia+Gentile+STUDI+MEDICI+GALILEO+VIA+DI+GELLO+95+Ponsacco+ambulatorio"
-    },
-    {
       "key": "PONSACCO||VIA A.VANNI 40",
       "comune": "Ponsacco",
       "ubicazione": "VIA A.VANNI,40",
@@ -2949,35 +1392,6 @@
         "Dott. Stefano Orsini"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Stefano+Orsini+VIA+A.VANNI%2C40+Ponsacco+ambulatorio"
-    },
-    {
-      "key": "PONSACCO||VIA G. CARDUCCI 55/E",
-      "comune": "Ponsacco",
-      "ubicazione": "Via G. Carducci 55/E",
-      "cleanedVariants": [
-        "Via G. Carducci 55/E",
-        "Via G. Carducci 55",
-        "Via G. Carducci",
-        "Via Carducci 55",
-        "Via Carducci"
-      ],
-      "doctors": [
-        "Dott. Lara Anichini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Lara+Anichini+Via+G.+Carducci+55%2FE+Ponsacco+ambulatorio"
-    },
-    {
-      "key": "PONSACCO||VIA VALDERA C N 62",
-      "comune": "Ponsacco",
-      "ubicazione": "Via Valdera c n 62",
-      "cleanedVariants": [
-        "Via Valdera c n 62",
-        "Via Valdera c n"
-      ],
-      "doctors": [
-        "Dott. Chiara Carnesecchi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Chiara+Carnesecchi+Via+Valdera+c+n+62+Ponsacco+ambulatorio"
     },
     {
       "key": "PONTASSIEVE||PIAZZA DEGLI ALBIZI 4",
@@ -2993,82 +1407,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Elena+Franchini+PIAZZA+DEGLI+ALBIZI+4+Pontassieve+ambulatorio"
     },
     {
-      "key": "PONTEDERA||PIAZZA DELLA CASA BIANCA",
-      "comune": "Pontedera",
-      "ubicazione": "Piazza della casa bianca - fabbri - Treggiaia",
-      "cleanedVariants": [
-        "Piazza della casa bianca"
-      ],
-      "doctors": [
-        "Dott. Valentina Cervi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Valentina+Cervi+Piazza+della+casa+bianca+-+fabbri+-+Treggiaia+Pontedera+ambulatorio"
-    },
-    {
-      "key": "PONTEDERA||PIAZZA DELLA CASA BIANCA 1/A",
-      "comune": "Pontedera",
-      "ubicazione": "PIAZZA DELLA CASA BIANCA 1/A",
-      "cleanedVariants": [
-        "PIAZZA DELLA CASA BIANCA 1/A",
-        "PIAZZA DELLA CASA BIANCA 1",
-        "PIAZZA DELLA CASA BIANCA"
-      ],
-      "doctors": [
-        "Dott. Lorenzo Montomoli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Lorenzo+Montomoli+PIAZZA+DELLA+CASA+BIANCA+1%2FA+Pontedera+ambulatorio"
-    },
-    {
-      "key": "PONTEDERA||PIAZZA DELLA CASA BIANCA N 1 TREGGIAIA",
-      "comune": "Pontedera",
-      "ubicazione": "PIAZZA DELLA CASA BIANCA N 1 TREGGIAIA",
-      "cleanedVariants": [
-        "PIAZZA DELLA CASA BIANCA N 1 TREGGIAIA",
-        "PIAZZA DELLA CASA BIANCA N"
-      ],
-      "doctors": [
-        "Dott. Nicola Tavella"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Nicola+Tavella+PIAZZA+DELLA+CASA+BIANCA+N+1+TREGGIAIA+Pontedera+ambulatorio"
-    },
-    {
-      "key": "PONTEDERA||PIAZZA DELLA CASA BIANCA TREGGIAIA 4",
-      "comune": "Pontedera",
-      "ubicazione": "Piazza della casa bianca Treggiaia 4",
-      "cleanedVariants": [
-        "Piazza della casa bianca Treggiaia 4",
-        "Piazza della casa bianca Treggiaia"
-      ],
-      "doctors": [
-        "Dott. Sara Rossi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Sara+Rossi+Piazza+della+casa+bianca+Treggiaia+4+Pontedera+ambulatorio"
-    },
-    {
-      "key": "PONTEDERA||VIA BELLINCIONI",
-      "comune": "Pontedera",
-      "ubicazione": "VIA BELLINCIONI - ROMITO",
-      "cleanedVariants": [
-        "VIA BELLINCIONI"
-      ],
-      "doctors": [
-        "Dott. Alessio Lambardi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Alessio+Lambardi+VIA+BELLINCIONI+-+ROMITO+Pontedera+ambulatorio"
-    },
-    {
-      "key": "PONTEDERA||VIA BELLINCIONI ROMITO",
-      "comune": "Pontedera",
-      "ubicazione": "Via Bellincioni Romito",
-      "cleanedVariants": [
-        "Via Bellincioni Romito"
-      ],
-      "doctors": [
-        "Dott. Francesco Monardo"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Francesco+Monardo+Via+Bellincioni+Romito+Pontedera+ambulatorio"
-    },
-    {
       "key": "PONTREMOLI||VIA CABRINI 4",
       "comune": "Pontremoli",
       "ubicazione": "VIA CABRINI, 4",
@@ -3080,64 +1418,6 @@
         "Dott. Caterina Quiligotti"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Caterina+Quiligotti+VIA+CABRINI%2C+4+Pontremoli+ambulatorio"
-    },
-    {
-      "key": "POPPI||CASA DELLA SALUTE VIA N. SAURO 8 PONTE A",
-      "comune": "Poppi",
-      "ubicazione": "Casa della Salute via N. Sauro, 8 Ponte a",
-      "cleanedVariants": [
-        "Casa della Salute via N. Sauro 8 Ponte a",
-        "Casa della Salute via N. Sauro",
-        "Casa della Salute via Sauro 8 Ponte a",
-        "Casa della Salute via Sauro"
-      ],
-      "doctors": [
-        "Dott. Francesca Marri",
-        "Dott. Elisabetta Torelli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Francesca+Marri+Casa+della+Salute+via+N.+Sauro%2C+8+Ponte+a+Poppi+ambulatorio"
-    },
-    {
-      "key": "POPPI||VIA NAZARIO SAURO 8",
-      "comune": "Poppi",
-      "ubicazione": "VIA NAZARIO SAURO 8 - PONTE A",
-      "cleanedVariants": [
-        "VIA NAZARIO SAURO 8",
-        "VIA NAZARIO SAURO"
-      ],
-      "doctors": [
-        "Dott. Patrizia Cardini",
-        "Dott. Marco Fognani",
-        "Dott. Lucia Graziotti",
-        "Dott. Marta Meoni"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Patrizia+Cardini+VIA+NAZARIO+SAURO+8+-+PONTE+A+Poppi+ambulatorio"
-    },
-    {
-      "key": "POPPI||VIA NAZARIO SAURO 8 CASA DELLA SALUTE",
-      "comune": "Poppi",
-      "ubicazione": "Via Nazario Sauro, 8 Casa della Salute",
-      "cleanedVariants": [
-        "Via Nazario Sauro 8 Casa della Salute",
-        "Via Nazario Sauro"
-      ],
-      "doctors": [
-        "Dott. Francesca Vignoli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Francesca+Vignoli+Via+Nazario+Sauro%2C+8+Casa+della+Salute+Poppi+ambulatorio"
-    },
-    {
-      "key": "POPPI||VIA NAZARIO SAURO 8 PONTE A",
-      "comune": "Poppi",
-      "ubicazione": "VIA NAZARIO SAURO, 8 PONTE A",
-      "cleanedVariants": [
-        "VIA NAZARIO SAURO 8 PONTE A",
-        "VIA NAZARIO SAURO"
-      ],
-      "doctors": [
-        "Dott. Andrea Matini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Andrea+Matini+VIA+NAZARIO+SAURO%2C+8+PONTE+A+Poppi+ambulatorio"
     },
     {
       "key": "PORTO AZZURRO||C/O DISTRETTO ASL",
@@ -3186,20 +1466,6 @@
         "Dott. Carlo Burchielli"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Carlo+Burchielli+LOC.CARPANI+66+Portoferraio+ambulatorio"
-    },
-    {
-      "key": "PRATOVECCHIO STIA||VIALE ROMA 5",
-      "comune": "Pratovecchio Stia",
-      "ubicazione": "VIALE ROMA 5 - LOC. PRATOVECCHIO",
-      "cleanedVariants": [
-        "VIALE ROMA 5",
-        "VIALE ROMA"
-      ],
-      "doctors": [
-        "Dott. Eleonora Bartolini",
-        "Dott. Diletta Risorti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Eleonora+Bartolini+VIALE+ROMA+5+-+LOC.+PRATOVECCHIO+Pratovecchio+Stia+ambulatorio"
     },
     {
       "key": "QUARRATA||VIA MONTALBANO 12",
@@ -3260,19 +1526,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Gianna+Biancolini+Viale+XI+Febbraio%2C+4+Radda+in+Chianti+ambulatorio"
     },
     {
-      "key": "RAPOLANO TERME||STRADA E. MONTALE SERRE DI RAPOLANO",
-      "comune": "Rapolano Terme",
-      "ubicazione": "Strada E. Montale SERRE di RAPOLANO",
-      "cleanedVariants": [
-        "Strada E. Montale SERRE di RAPOLANO",
-        "Strada Montale SERRE di RAPOLANO"
-      ],
-      "doctors": [
-        "Dott. Chiara Mastroianni"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Chiara+Mastroianni+Strada+E.+Montale+SERRE+di+RAPOLANO+Rapolano+Terme+ambulatorio"
-    },
-    {
       "key": "REGGELLO||PIAZZA DELLA LIBERTA' 47/A",
       "comune": "Reggello",
       "ubicazione": "PIAZZA DELLA LIBERTA', 47/A",
@@ -3287,21 +1540,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giovanni+Lauretta+PIAZZA+DELLA+LIBERTA%27%2C+47%2FA+Reggello+ambulatorio"
     },
     {
-      "key": "REGGELLO||VIA T. TASSO 14",
-      "comune": "Reggello",
-      "ubicazione": "VIA T. TASSO, 14 - VAGGIO",
-      "cleanedVariants": [
-        "VIA T. TASSO 14",
-        "VIA T. TASSO",
-        "VIA TASSO 14",
-        "VIA TASSO"
-      ],
-      "doctors": [
-        "Dott. Giovanni Lauretta"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giovanni+Lauretta+VIA+T.+TASSO%2C+14+-+VAGGIO+Reggello+ambulatorio"
-    },
-    {
       "key": "REGGELLO||VIA TASSO 14",
       "comune": "Reggello",
       "ubicazione": "VIA TASSO, 14",
@@ -3313,33 +1551,6 @@
         "Dott. Marta Milani"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Marta+Milani+VIA+TASSO%2C+14+Reggello+ambulatorio"
-    },
-    {
-      "key": "RIGNANO SULL'ARNO||PIAZZA SANDRO PERTINI 1- TORRI",
-      "comune": "Rignano sull'Arno",
-      "ubicazione": "PIAZZA SANDRO PERTINI, 1- TORRI",
-      "cleanedVariants": [
-        "PIAZZA SANDRO PERTINI 1- TORRI",
-        "PIAZZA SANDRO PERTINI"
-      ],
-      "doctors": [
-        "Dott. Concetta Marseglia"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Concetta+Marseglia+PIAZZA+SANDRO+PERTINI%2C+1-+TORRI+Rignano+sull%27Arno+ambulatorio"
-    },
-    {
-      "key": "RIGNANO SULL'ARNO||VIA LA PIRA 38",
-      "comune": "Rignano sull'Arno",
-      "ubicazione": "VIA LA PIRA, 38 - LOC. ROSANO - FRAZ. ROSANO",
-      "cleanedVariants": [
-        "VIA LA PIRA 38",
-        "VIA LA PIRA"
-      ],
-      "doctors": [
-        "Dott. Andrea Ammannati",
-        "Dott. Maria Savina Tarallo"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Andrea+Ammannati+VIA+LA+PIRA%2C+38+-+LOC.+ROSANO+-+FRAZ.+ROSANO+Rignano+sull%27Arno+ambulatorio"
     },
     {
       "key": "RIO||C/O DISTRETTO ASL VIA DELLE RIMEMBRANZE 4/2",
@@ -3378,69 +1589,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Michele+Luigi+Daniele+De+Rosa+VIA+DELLE+RIMEMBRANZE+2+C%2FO+CASA+DELLA+SALUTE+Rio+ambulatorio"
     },
     {
-      "key": "ROCCASTRADA||VIA FIUME",
-      "comune": "Roccastrada",
-      "ubicazione": "VIA FIUME - LOC. RIBOLLA",
-      "cleanedVariants": [
-        "VIA FIUME"
-      ],
-      "doctors": [
-        "Dott. Silvia Santi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Silvia+Santi+VIA+FIUME+-+LOC.+RIBOLLA+Roccastrada+ambulatorio"
-    },
-    {
-      "key": "ROCCASTRADA||VIA FIUME 0",
-      "comune": "Roccastrada",
-      "ubicazione": "VIA FIUME 0 - RIBOLLA - LOC. RIBOLLA",
-      "cleanedVariants": [
-        "VIA FIUME 0",
-        "VIA FIUME"
-      ],
-      "doctors": [
-        "Dott. Irene Carli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Irene+Carli+VIA+FIUME+0+-+RIBOLLA+-+LOC.+RIBOLLA+Roccastrada+ambulatorio"
-    },
-    {
-      "key": "ROCCASTRADA||VIA FIUME 2",
-      "comune": "Roccastrada",
-      "ubicazione": "VIA FIUME 2 - Ribolla - 4° venerdì del mese (16,30 - 19,00)",
-      "cleanedVariants": [
-        "VIA FIUME 2",
-        "VIA FIUME"
-      ],
-      "doctors": [
-        "Dott. Gennaro Troncone"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Gennaro+Troncone+VIA+FIUME+2+-+Ribolla+-+4%C2%B0+venerd%C3%AC+del+mese+%2816%2C30+-+19%2C00%29+Roccastrada+ambulatorio"
-    },
-    {
-      "key": "ROCCASTRADA||VIA GIUSEPPE GARIBALDI 0",
-      "comune": "Roccastrada",
-      "ubicazione": "VIA GIUSEPPE GARIBALDI 0 - SASSOFORTINO",
-      "cleanedVariants": [
-        "VIA GIUSEPPE GARIBALDI 0",
-        "VIA GIUSEPPE GARIBALDI"
-      ],
-      "doctors": [
-        "Dott. Gennaro Troncone"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Gennaro+Troncone+VIA+GIUSEPPE+GARIBALDI+0+-+SASSOFORTINO+Roccastrada+ambulatorio"
-    },
-    {
-      "key": "ROCCASTRADA||VIA VECCHIA",
-      "comune": "Roccastrada",
-      "ubicazione": "Via Vecchia - Sticciano - 2°3°4° Giovedì del mese (17,30 - 20,00) - 1° Venerdì del mese (16,30 - 19,00)",
-      "cleanedVariants": [
-        "Via Vecchia"
-      ],
-      "doctors": [
-        "Dott. Francesca Cirillo"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Francesca+Cirillo+Via+Vecchia+-+Sticciano+-+2%C2%B03%C2%B04%C2%B0+Gioved%C3%AC+del+mese+%2817%2C30+-+20%2C00%29+-+1%C2%B0+Venerd%C3%AC+del+mese+%2816%2C30+-+19%2C00%29+Roccastrada+ambulatorio"
-    },
-    {
       "key": "ROSIGNANO MARITTIMO||C/O CENTRO SOCIO SANITARIO PIAZZA ALDO MORO 1",
       "comune": "Rosignano Marittimo",
       "ubicazione": "C/O CENTRO SOCIO SANITARIO PIAZZA ALDO MORO 1",
@@ -3449,19 +1597,6 @@
         "Dott. Gino Becuzzi"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Gino+Becuzzi+C%2FO+CENTRO+SOCIO+SANITARIO+PIAZZA+ALDO+MORO+1+Rosignano+Marittimo+ambulatorio"
-    },
-    {
-      "key": "ROSIGNANO MARITTIMO||PIAZZA GRAMSCI 7 CASTELNUOVO DELLA MISERICORDIA",
-      "comune": "Rosignano Marittimo",
-      "ubicazione": "PIAZZA GRAMSCI 7 CASTELNUOVO DELLA MISERICORDIA",
-      "cleanedVariants": [
-        "PIAZZA GRAMSCI 7 CASTELNUOVO DELLA MISERICORDIA",
-        "PIAZZA GRAMSCI"
-      ],
-      "doctors": [
-        "Dott. Martina Violi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Martina+Violi+PIAZZA+GRAMSCI+7+CASTELNUOVO+DELLA+MISERICORDIA+Rosignano+Marittimo+ambulatorio"
     },
     {
       "key": "RUFINA||VIA A. BARDUCCI 5",
@@ -3477,69 +1612,6 @@
         "Dott. Rachele Taiti"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Rachele+Taiti+VIA+A.+BARDUCCI+5+Rufina+ambulatorio"
-    },
-    {
-      "key": "SAN CASCIANO DEI BAGNI||VIA DEL POGGIO 6",
-      "comune": "San Casciano dei Bagni",
-      "ubicazione": "VIA DEL POGGIO, 6 - CELLE SUL RIGO",
-      "cleanedVariants": [
-        "VIA DEL POGGIO 6",
-        "VIA DEL POGGIO"
-      ],
-      "doctors": [
-        "Dott. Stefania Gori"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Stefania+Gori+VIA+DEL+POGGIO%2C+6+-+CELLE+SUL+RIGO+San+Casciano+dei+Bagni+ambulatorio"
-    },
-    {
-      "key": "SAN CASCIANO DEI BAGNI||VIA MAZZINI 20",
-      "comune": "San Casciano dei Bagni",
-      "ubicazione": "VIA MAZZINI, 20 - PALAZZONE",
-      "cleanedVariants": [
-        "VIA MAZZINI 20",
-        "VIA MAZZINI"
-      ],
-      "doctors": [
-        "Dott. Stefania Gori"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Stefania+Gori+VIA+MAZZINI%2C+20+-+PALAZZONE+San+Casciano+dei+Bagni+ambulatorio"
-    },
-    {
-      "key": "SAN GIMIGNANO||PARCO DELLA RIMEMBRANZA - ULIGNANO",
-      "comune": "San Gimignano",
-      "ubicazione": "Parco della rimembranza - Ulignano",
-      "cleanedVariants": [
-        "Parco della rimembranza - Ulignano"
-      ],
-      "doctors": [
-        "Dott. Paola Zani"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Paola+Zani+Parco+della+rimembranza+-+Ulignano+San+Gimignano+ambulatorio"
-    },
-    {
-      "key": "SAN GIMIGNANO||PIAZZA DELLA RIMEMBRANZA 1, ULIGNANO",
-      "comune": "San Gimignano",
-      "ubicazione": "PIAZZA DELLA RIMEMBRANZA 1, ULIGNANO",
-      "cleanedVariants": [
-        "PIAZZA DELLA RIMEMBRANZA 1, ULIGNANO",
-        "PIAZZA DELLA RIMEMBRANZA"
-      ],
-      "doctors": [
-        "Dott. Giulia Santini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giulia+Santini+PIAZZA+DELLA+RIMEMBRANZA+1%2C+ULIGNANO+San+Gimignano+ambulatorio"
-    },
-    {
-      "key": "SAN GIMIGNANO||ULIGNANO",
-      "comune": "San Gimignano",
-      "ubicazione": "Ulignano",
-      "cleanedVariants": [
-        "Ulignano"
-      ],
-      "doctors": [
-        "Dott. Angela Polidoro"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Angela+Polidoro+Ulignano+San+Gimignano+ambulatorio"
     },
     {
       "key": "SAN GIOVANNI VALDARNO||CASA DELLA COMUNITÀ - VIA VILLINI ILVA 19",
@@ -3559,32 +1631,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Martina+Benelli+Casa+della+Comunit%C3%A0+-+Via+Villini+Ilva%2C+19+San+Giovanni+Valdarno+ambulatorio"
     },
     {
-      "key": "SAN GIOVANNI VALDARNO||S.GIOVANNI V.NO VIA NAPOLI 21",
-      "comune": "San Giovanni Valdarno",
-      "ubicazione": "S.GIOVANNI V.NO Via Napoli, 21 (sopra Coop)",
-      "cleanedVariants": [
-        "S.GIOVANNI V.NO Via Napoli 21",
-        "S.GIOVANNI V.NO Via Napoli"
-      ],
-      "doctors": [
-        "Dott. Patrizia Tromboni"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Patrizia+Tromboni+S.GIOVANNI+V.NO+Via+Napoli%2C+21+%28sopra+Coop%29+San+Giovanni+Valdarno+ambulatorio"
-    },
-    {
-      "key": "SAN GIOVANNI VALDARNO||VIA 24 LUGLIO N.4",
-      "comune": "San Giovanni Valdarno",
-      "ubicazione": "VIA 24 LUGLIO N.4",
-      "cleanedVariants": [
-        "VIA 24 LUGLIO N.4"
-      ],
-      "doctors": [
-        "Dott. Antonello Arrighi",
-        "Dott. Riccardo Fiorini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Antonello+Arrighi+VIA+24+LUGLIO+N.4+San+Giovanni+Valdarno+ambulatorio"
-    },
-    {
       "key": "SAN GIOVANNI VALDARNO||VIA VILLINI ILVA 19",
       "comune": "San Giovanni Valdarno",
       "ubicazione": "Via Villini Ilva 19",
@@ -3600,95 +1646,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Eugenia+Cecconi+Via+Villini+Ilva+19+San+Giovanni+Valdarno+ambulatorio"
     },
     {
-      "key": "SAN GIULIANO TERME||VIA G. MATTEOTTI 83 P.A GELLO",
-      "comune": "San Giuliano Terme",
-      "ubicazione": "VIA G. MATTEOTTI 83 P.A GELLO",
-      "cleanedVariants": [
-        "VIA G. MATTEOTTI 83 P.A GELLO",
-        "VIA G. MATTEOTTI",
-        "VIA MATTEOTTI 83 P.A GELLO",
-        "VIA MATTEOTTI"
-      ],
-      "doctors": [
-        "Dott. Marcello Scibona"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Marcello+Scibona+VIA+G.+MATTEOTTI+83+P.A+GELLO+San+Giuliano+Terme+ambulatorio"
-    },
-    {
-      "key": "SAN GIULIANO TERME||VIA M.LUTHER KING",
-      "comune": "San Giuliano Terme",
-      "ubicazione": "VIA M.LUTHER KING C/O DISTRETT CASA DI COMUNITA'",
-      "cleanedVariants": [
-        "VIA M.LUTHER KING"
-      ],
-      "doctors": [
-        "Dott. Marcella Pompilia Rucco"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Marcella+Pompilia+Rucco+VIA+M.LUTHER+KING+C%2FO+DISTRETT+CASA+DI+COMUNITA%27+San+Giuliano+Terme+ambulatorio"
-    },
-    {
-      "key": "SAN GIULIANO TERME||VIA MARTIN L K CASA DI COMUNITÀ/DISTRETTO",
-      "comune": "San Giuliano Terme",
-      "ubicazione": "VIA Martin L K Casa di Comunità/distretto",
-      "cleanedVariants": [
-        "VIA Martin L K Casa di Comunità/distretto"
-      ],
-      "doctors": [
-        "Dott. Roberto Braca"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Roberto+Braca+VIA+Martin+L+K+Casa+di+Comunit%C3%A0%2Fdistretto+San+Giuliano+Terme+ambulatorio"
-    },
-    {
-      "key": "SAN GIULIANO TERME||VIA MARTIN L.KING 10 CASA DI COMUNITÀ/DISTRETTO",
-      "comune": "San Giuliano Terme",
-      "ubicazione": "VIA Martin L.King 10 Casa di Comunità/distretto",
-      "cleanedVariants": [
-        "VIA Martin L.King 10 Casa di Comunità/distretto",
-        "VIA Martin L.King"
-      ],
-      "doctors": [
-        "Dott. Stefano Calafa'"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Stefano+Calafa%27+VIA+Martin+L.King+10+Casa+di+Comunit%C3%A0%2Fdistretto+San+Giuliano+Terme+ambulatorio"
-    },
-    {
-      "key": "SAN GODENZO||VIA DEL BORGO",
-      "comune": "San Godenzo",
-      "ubicazione": "VIA DEL BORGO - FRAZ. CASTAGNO D'ANDREA",
-      "cleanedVariants": [
-        "VIA DEL BORGO"
-      ],
-      "doctors": [
-        "Dott. Ghodratollah Aslani"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Ghodratollah+Aslani+VIA+DEL+BORGO+-+FRAZ.+CASTAGNO+D%27ANDREA+San+Godenzo+ambulatorio"
-    },
-    {
-      "key": "SAN MARCELLO PITEGLIO||PITEGLIO",
-      "comune": "San Marcello Piteglio",
-      "ubicazione": "Piteglio",
-      "cleanedVariants": [
-        "Piteglio"
-      ],
-      "doctors": [
-        "Dott. Francesca Covani Frigieri"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Francesca+Covani+Frigieri+Piteglio+San+Marcello+Piteglio+ambulatorio"
-    },
-    {
-      "key": "SAN MARCELLO PITEGLIO||VIA DELLE SCUOLE 2",
-      "comune": "San Marcello Piteglio",
-      "ubicazione": "VIA DELLE SCUOLE 2 - Popiglio - POPIGLIO",
-      "cleanedVariants": [
-        "VIA DELLE SCUOLE 2",
-        "VIA DELLE SCUOLE"
-      ],
-      "doctors": [
-        "Dott. Tommaso Geri"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Tommaso+Geri+VIA+DELLE+SCUOLE+2+-+Popiglio+-+POPIGLIO+San+Marcello+Piteglio+ambulatorio"
-    },
-    {
       "key": "SAN MARCELLO PITEGLIO||VIALE MARCONI 160",
       "comune": "San Marcello Piteglio",
       "ubicazione": "VIALE MARCONI 160, C/O PIOT SAN MARCELLO A.P.",
@@ -3702,46 +1659,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Alice+Iori+VIALE+MARCONI+160%2C+C%2FO+PIOT+SAN+MARCELLO+A.P.+San+Marcello+Piteglio+ambulatorio"
     },
     {
-      "key": "SAN MINIATO||VIA SAMMINIATESE 114/B LOCALITA LA SCALA",
-      "comune": "San Miniato",
-      "ubicazione": "Via Samminiatese, 114/B Loc. La Scala",
-      "cleanedVariants": [
-        "Via Samminiatese 114/B LOCALITA La Scala",
-        "Via Samminiatese 114 LOCALITA La Scala",
-        "Via Samminiatese"
-      ],
-      "doctors": [
-        "Dott. Genoveffa Alfiero"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Genoveffa+Alfiero+Via+Samminiatese%2C+114%2FB+Loc.+La+Scala+San+Miniato+ambulatorio"
-    },
-    {
-      "key": "SAN MINIATO||VIA SAMMINIATESE 116/A LOCALITA LA SCALA",
-      "comune": "San Miniato",
-      "ubicazione": "Via Samminiatese, 116/A Loc. La Scala",
-      "cleanedVariants": [
-        "Via Samminiatese 116/A LOCALITA La Scala",
-        "Via Samminiatese 116 LOCALITA La Scala",
-        "Via Samminiatese"
-      ],
-      "doctors": [
-        "Dott. Paola Petralli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Paola+Petralli+Via+Samminiatese%2C+116%2FA+Loc.+La+Scala+San+Miniato+ambulatorio"
-    },
-    {
-      "key": "SAN VINCENZO||PIAZZA GIOVANNI XXIII DISTRETTO",
-      "comune": "San Vincenzo",
-      "ubicazione": "Piazza Giovanni XXIII DISTRETTO",
-      "cleanedVariants": [
-        "Piazza Giovanni XXIII DISTRETTO"
-      ],
-      "doctors": [
-        "Dott. Maria Caternolo"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Maria+Caternolo+Piazza+Giovanni+XXIII+DISTRETTO+San+Vincenzo+ambulatorio"
-    },
-    {
       "key": "SANSEPOLCRO||CASA DELLA COMUNITÀ - VIA AMINTORE FANFANI 101",
       "comune": "Sansepolcro",
       "ubicazione": "Casa della Comunità - Via Amintore Fanfani 101 - Casa di Comunità",
@@ -3753,23 +1670,6 @@
         "Dott. Milva Milli"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Milva+Milli+Casa+della+Comunit%C3%A0+-+Via+Amintore+Fanfani+101+-+Casa+di+Comunit%C3%A0+Sansepolcro+ambulatorio"
-    },
-    {
-      "key": "SANSEPOLCRO||CASA DI COMUNITÀ - VIA DEI MONTEFELTRO 1",
-      "comune": "Sansepolcro",
-      "ubicazione": "Casa di Comunità - via dei Montefeltro 1",
-      "cleanedVariants": [
-        "Casa di Comunità - via dei Montefeltro 1",
-        "Casa di Comunità - via dei Montefeltro"
-      ],
-      "doctors": [
-        "Dott. Loana Bagattini",
-        "Dott. Alessandra Butteri",
-        "Dott. Giuliana Mariani",
-        "Dott. Angela Pellicano'",
-        "Dott. Roberto Salvini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Loana+Bagattini+Casa+di+Comunit%C3%A0+-+via+dei+Montefeltro+1+Sansepolcro+ambulatorio"
     },
     {
       "key": "SANSEPOLCRO||VIA AMINTORE FANFANI 101",
@@ -3839,19 +1739,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Silvia+Lazzeri+VIA+AZZARESE+SNC+Santa+Fiora+ambulatorio"
     },
     {
-      "key": "SANTA LUCE||VIA DEL COMMERCIO SUD 241 POMAIA",
-      "comune": "Santa Luce",
-      "ubicazione": "VIA DEL COMMERCIO SUD 241 FRAZ. POMAIA",
-      "cleanedVariants": [
-        "VIA DEL COMMERCIO SUD 241 POMAIA",
-        "VIA DEL COMMERCIO SUD"
-      ],
-      "doctors": [
-        "Dott. Alessandra Manzone"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Alessandra+Manzone+VIA+DEL+COMMERCIO+SUD+241+FRAZ.+POMAIA+Santa+Luce+ambulatorio"
-    },
-    {
       "key": "SANTA MARIA A MONTE||VIA G. CARDUCCI 81/85",
       "comune": "Santa Maria a Monte",
       "ubicazione": "Via G. Carducci 81/85",
@@ -3868,42 +1755,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Rita+Viglialoro+Via+G.+Carducci+81%2F85+Santa+Maria+a+Monte+ambulatorio"
     },
     {
-      "key": "SCANSANO||VIA DELLA FATTORIA",
-      "comune": "Scansano",
-      "ubicazione": "VIA DELLA FATTORIA SNC - POMONTE (EX ASILO)",
-      "cleanedVariants": [
-        "VIA DELLA FATTORIA"
-      ],
-      "doctors": [
-        "Dott. Benito Danieli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Benito+Danieli+VIA+DELLA+FATTORIA+SNC+-+POMONTE+%28EX+ASILO%29+Scansano+ambulatorio"
-    },
-    {
-      "key": "SCANSANO||VIA DELLA STAZIONE",
-      "comune": "Scansano",
-      "ubicazione": "VIA DELLA STAZIONE SNC - LOC. BACCINELLO",
-      "cleanedVariants": [
-        "VIA DELLA STAZIONE"
-      ],
-      "doctors": [
-        "Dott. Lisa Scarselli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Lisa+Scarselli+VIA+DELLA+STAZIONE+SNC+-+LOC.+BACCINELLO+Scansano+ambulatorio"
-    },
-    {
-      "key": "SCANSANO||VIA GARIBALDI",
-      "comune": "Scansano",
-      "ubicazione": "VIA GARIBALDI - LOCALITA' MURCI",
-      "cleanedVariants": [
-        "VIA GARIBALDI"
-      ],
-      "doctors": [
-        "Dott. Lorenzo Sorrentini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Lorenzo+Sorrentini+VIA+GARIBALDI+-+LOCALITA%27+MURCI+Scansano+ambulatorio"
-    },
-    {
       "key": "SCANSANO||VIA XX SETTEMBRE 11",
       "comune": "Scansano",
       "ubicazione": "VIA XX SETTEMBRE 11",
@@ -3915,45 +1766,6 @@
         "Dott. Benito Danieli"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Benito+Danieli+VIA+XX+SETTEMBRE+11+Scansano+ambulatorio"
-    },
-    {
-      "key": "SCARLINO||VIA AURELIA SUD 22",
-      "comune": "Scarlino",
-      "ubicazione": "VIA AURELIA SUD, 22 - SCARLINO SCALO",
-      "cleanedVariants": [
-        "VIA AURELIA SUD 22",
-        "VIA AURELIA SUD"
-      ],
-      "doctors": [
-        "Dott. Sergio Tognarini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Sergio+Tognarini+VIA+AURELIA+SUD%2C+22+-+SCARLINO+SCALO+Scarlino+ambulatorio"
-    },
-    {
-      "key": "SCARLINO||VIA AURELIA VECCHIA 20",
-      "comune": "Scarlino",
-      "ubicazione": "VIA AURELIA VECCHIA 20 - LOC. SCARLINO SCALO",
-      "cleanedVariants": [
-        "VIA AURELIA VECCHIA 20",
-        "VIA AURELIA VECCHIA"
-      ],
-      "doctors": [
-        "Dott. Cristina Cellini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Cristina+Cellini+VIA+AURELIA+VECCHIA+20+-+LOC.+SCARLINO+SCALO+Scarlino+ambulatorio"
-    },
-    {
-      "key": "SCARPERIA E SAN PIERO||LARGO FRILLI 1",
-      "comune": "Scarperia e San Piero",
-      "ubicazione": "LARGO FRILLI 1 - VICOLO DEL LIONE",
-      "cleanedVariants": [
-        "LARGO FRILLI 1",
-        "LARGO FRILLI"
-      ],
-      "doctors": [
-        "Dott. Tiziana Malavolti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Tiziana+Malavolti+LARGO+FRILLI+1+-+VICOLO+DEL+LIONE+Scarperia+e+San+Piero+ambulatorio"
     },
     {
       "key": "SCARPERIA E SAN PIERO||PIAZZA DEI VICARI 1",
@@ -3969,19 +1781,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Carmela+Alessi+PIAZZA+DEI+VICARI%2C+1+Scarperia+e+San+Piero+ambulatorio"
     },
     {
-      "key": "SCARPERIA E SAN PIERO||VIA LIBERTA' 1 LOCALITA SANT'AGATA",
-      "comune": "Scarperia e San Piero",
-      "ubicazione": "VIA LIBERTA', 1 loc. Sant'Agata",
-      "cleanedVariants": [
-        "VIA LIBERTA' 1 LOCALITA Sant'Agata",
-        "VIA LIBERTA'"
-      ],
-      "doctors": [
-        "Dott. Andrea Giusti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Andrea+Giusti+VIA+LIBERTA%27%2C+1+loc.+Sant%27Agata+Scarperia+e+San+Piero+ambulatorio"
-    },
-    {
       "key": "SEGGIANO||VIA SANTA CATERINA N. 24",
       "comune": "Seggiano",
       "ubicazione": "VIA SANTA CATERINA N. 24",
@@ -3995,16 +1794,6 @@
         "Dott. Marco Farmeschi"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Marco+Farmeschi+VIA+SANTA+CATERINA+N.+24+Seggiano+ambulatorio"
-    },
-    {
-      "key": "SERAVEZZA||C/O CROCE BIANCA QUERCETA",
-      "comune": "Seravezza",
-      "ubicazione": "C/O CROCE BIANCA QUERCETA",
-      "cleanedVariants": [],
-      "doctors": [
-        "Dott. Renato Magri"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Renato+Magri+C%2FO+CROCE+BIANCA+QUERCETA+Seravezza+ambulatorio"
     },
     {
       "key": "SERAVEZZA||CASA DELLA SALUTE",
@@ -4062,62 +1851,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Rossella+Dal+Porto+VIA+GENERALE+DALLA+CHIESA%2C+158+Seravezza+ambulatorio"
     },
     {
-      "key": "SERAVEZZA||VIA GENERALE DALLA CHIESA 158 QUERC",
-      "comune": "Seravezza",
-      "ubicazione": "VIA GENERALE DALLA CHIESA 158 QUERC",
-      "cleanedVariants": [
-        "VIA GENERALE DALLA CHIESA 158 QUERC",
-        "VIA GENERALE DALLA CHIESA"
-      ],
-      "doctors": [
-        "Dott. Lucia Ulivi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Lucia+Ulivi+VIA+GENERALE+DALLA+CHIESA+158+QUERC+Seravezza+ambulatorio"
-    },
-    {
-      "key": "SERAVEZZA||VIA GENERALE DALLA CHIESA 158 QUERCETA",
-      "comune": "Seravezza",
-      "ubicazione": "VIA GENERALE DALLA CHIESA 158 QUERCETA",
-      "cleanedVariants": [
-        "VIA GENERALE DALLA CHIESA 158 QUERCETA",
-        "VIA GENERALE DALLA CHIESA"
-      ],
-      "doctors": [
-        "Dott. Gianluca Babici"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Gianluca+Babici+VIA+GENERALE+DALLA+CHIESA+158+QUERCETA+Seravezza+ambulatorio"
-    },
-    {
-      "key": "SERRAVALLE PISTOIESE||PIAZZA S. D'ACQUISTO-CASALGUIDI -DSS A.P.",
-      "comune": "Serravalle Pistoiese",
-      "ubicazione": "PIAZZA S. D'ACQUISTO-CASALGUIDI -DSS A.P.",
-      "cleanedVariants": [
-        "PIAZZA S. D'ACQUISTO-CASALGUIDI -DSS A.P.",
-        "PIAZZA D'ACQUISTO-CASALGUIDI -DSS A.P."
-      ],
-      "doctors": [
-        "Dott. Matteo Bartolini",
-        "Dott. Antonino Caputo",
-        "Dott. Anna Maria Fedi",
-        "Dott. Michela Fioriti",
-        "Dott. Siliana Lucchesi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Matteo+Bartolini+PIAZZA+S.+D%27ACQUISTO-CASALGUIDI+-DSS+A.P.+Serravalle+Pistoiese+ambulatorio"
-    },
-    {
-      "key": "SESTO FIORENTINO||VIA DI RIMAGGO 1",
-      "comune": "Sesto Fiorentino",
-      "ubicazione": "VIA DI RIMAGGO, 1",
-      "cleanedVariants": [
-        "VIA DI RIMAGGO 1",
-        "VIA DI RIMAGGO"
-      ],
-      "doctors": [
-        "Dott. Donatella Materassi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Donatella+Materassi+VIA+DI+RIMAGGO%2C+1+Sesto+Fiorentino+ambulatorio"
-    },
-    {
       "key": "SESTO FIORENTINO||VIA I MAGGIO 324",
       "comune": "Sesto Fiorentino",
       "ubicazione": "VIA I MAGGIO, 324",
@@ -4141,32 +1874,6 @@
         "Dott. Stefania Paganelli"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Stefania+Paganelli+VISITE+E+VACCINI+Sesto+Fiorentino+ambulatorio"
-    },
-    {
-      "key": "SIENA||S.S. 73 PONENTE 89 LOCALITA COSTALPINO",
-      "comune": "Siena",
-      "ubicazione": "S.S. 73 PONENTE, 89 Loc. Costalpino",
-      "cleanedVariants": [
-        "S.S. 73 PONENTE 89 LOCALITA Costalpino",
-        "S.73 PONENTE 89 LOCALITA Costalpino"
-      ],
-      "doctors": [
-        "Dott. Luisa Piccini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Luisa+Piccini+S.S.+73+PONENTE%2C+89+Loc.+Costalpino+Siena+ambulatorio"
-    },
-    {
-      "key": "SIENA||VIA CLOMBINI 23",
-      "comune": "Siena",
-      "ubicazione": "VIA CLOMBINI, 23",
-      "cleanedVariants": [
-        "VIA CLOMBINI 23",
-        "VIA CLOMBINI"
-      ],
-      "doctors": [
-        "Dott. Mauro Ventura"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Mauro+Ventura+VIA+CLOMBINI%2C+23+Siena+ambulatorio"
     },
     {
       "key": "SIENA||VIA LIPPO MEMMI 25",
@@ -4209,128 +1916,6 @@
         "Dott. Paolo Guerrazzi"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Raffaele+Bertini+L.GO+MISERICORDIA%2C+1+Signa+ambulatorio"
-    },
-    {
-      "key": "SIGNA||LARGO MISERICORDIA 8",
-      "comune": "Signa",
-      "ubicazione": "L.GO MISERICORDIA, 8 - S. MAURO",
-      "cleanedVariants": [
-        "LARGO MISERICORDIA 8",
-        "LARGO MISERICORDIA"
-      ],
-      "doctors": [
-        "Dott. Sabrina Fabrizio",
-        "Dott. Paolo Quaglierini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Sabrina+Fabrizio+L.GO+MISERICORDIA%2C+8+-+S.+MAURO+Signa+ambulatorio"
-    },
-    {
-      "key": "SINALUNGA||BETTOLLE - G. DI VITTORIO",
-      "comune": "Sinalunga",
-      "ubicazione": "BETTOLLE - G. DI VITTORIO -CENTRO COMMERCIALE LE ROTONDE",
-      "cleanedVariants": [
-        "BETTOLLE - G. DI VITTORIO",
-        "BETTOLLE - DI VITTORIO"
-      ],
-      "doctors": [
-        "Dott. Pasquale Notaristefano"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Pasquale+Notaristefano+BETTOLLE+-+G.+DI+VITTORIO+-CENTRO+COMMERCIALE+LE+ROTONDE+Sinalunga+ambulatorio"
-    },
-    {
-      "key": "SORANO||VIA MAZZINI 11",
-      "comune": "Sorano",
-      "ubicazione": "VIA MAZZINI 11",
-      "cleanedVariants": [
-        "VIA MAZZINI 11",
-        "VIA MAZZINI"
-      ],
-      "doctors": [
-        "Dott. Irene Paradisi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Irene+Paradisi+VIA+MAZZINI+11+Sorano+ambulatorio"
-    },
-    {
-      "key": "SORANO||VIA MAZZINI 2",
-      "comune": "Sorano",
-      "ubicazione": "VIA MAZZINI 2",
-      "cleanedVariants": [
-        "VIA MAZZINI 2",
-        "VIA MAZZINI"
-      ],
-      "doctors": [
-        "Dott. Alessandra Bartolini",
-        "Dott. Patrizia Tonini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Alessandra+Bartolini+VIA+MAZZINI+2+Sorano+ambulatorio"
-    },
-    {
-      "key": "SORANO||VIA SANTA MARIA 17",
-      "comune": "Sorano",
-      "ubicazione": "VIA SANTA MARIA 17 - CASTELL'OTTIERI",
-      "cleanedVariants": [
-        "VIA SANTA MARIA 17",
-        "VIA SANTA MARIA"
-      ],
-      "doctors": [
-        "Dott. Alessandra Bartolini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Alessandra+Bartolini+VIA+SANTA+MARIA+17+-+CASTELL%27OTTIERI+Sorano+ambulatorio"
-    },
-    {
-      "key": "SORANO||VIA TRIESTE 7",
-      "comune": "Sorano",
-      "ubicazione": "VIA TRIESTE 7 - SAN GIOVANNI DELLE CONTEE",
-      "cleanedVariants": [
-        "VIA TRIESTE 7",
-        "VIA TRIESTE"
-      ],
-      "doctors": [
-        "Dott. Irene Paradisi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Irene+Paradisi+VIA+TRIESTE+7+-+SAN+GIOVANNI+DELLE+CONTEE+Sorano+ambulatorio"
-    },
-    {
-      "key": "SOVICILLE||PIAZZA PERUZZI 4",
-      "comune": "Sovicille",
-      "ubicazione": "PIAZZA PERUZZI, 4 - SAN ROCCO A PILLI - SAN ROCCO A PILLI",
-      "cleanedVariants": [
-        "PIAZZA PERUZZI 4",
-        "PIAZZA PERUZZI"
-      ],
-      "doctors": [
-        "Dott. Giuseppe Oreste Bibbo'",
-        "Dott. Sergio Guglielmucci",
-        "Dott. Gianna Massari",
-        "Dott. Carmelo Morena"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giuseppe+Oreste+Bibbo%27+PIAZZA+PERUZZI%2C+4+-+SAN+ROCCO+A+PILLI+-+SAN+ROCCO+A+PILLI+Sovicille+ambulatorio"
-    },
-    {
-      "key": "SOVICILLE||PIAZZA VASCO DE GAMA",
-      "comune": "Sovicille",
-      "ubicazione": "P.ZZA VASCO DE GAMA - San Rocco",
-      "cleanedVariants": [
-        "PIAZZA VASCO DE GAMA"
-      ],
-      "doctors": [
-        "Dott. Pamela Liuzzo Lasagna"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Pamela+Liuzzo+Lasagna+P.ZZA+VASCO+DE+GAMA+-+San+Rocco+Sovicille+ambulatorio"
-    },
-    {
-      "key": "SOVICILLE||VIA GARIBALDI 1",
-      "comune": "Sovicille",
-      "ubicazione": "VIA GARIBALDI, 1 - Rosia",
-      "cleanedVariants": [
-        "VIA GARIBALDI 1",
-        "VIA GARIBALDI"
-      ],
-      "doctors": [
-        "Dott. Carmelo Morena",
-        "Dott. Lidia Valenti"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Carmelo+Morena+VIA+GARIBALDI%2C+1+-+Rosia+Sovicille+ambulatorio"
     },
     {
       "key": "SOVICILLE||VIA MAZZINI 16",
@@ -4387,18 +1972,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Mirella+Ricci+Casa+Salute+Subbiano-Via+G.Matteotti+n.27+Subbiano+ambulatorio"
     },
     {
-      "key": "SUBBIANO||LOCALITA' CHIAVERETTO",
-      "comune": "Subbiano",
-      "ubicazione": "LOCALITA' CHIAVERETTO",
-      "cleanedVariants": [
-        "LOCALITA' CHIAVERETTO"
-      ],
-      "doctors": [
-        "Dott. Fabrizio Nocciolini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Fabrizio+Nocciolini+LOCALITA%27+CHIAVERETTO+Subbiano+ambulatorio"
-    },
-    {
       "key": "SUBBIANO||VIA MATTEOTTI 27",
       "comune": "Subbiano",
       "ubicazione": "VIA MATTEOTTI 27",
@@ -4428,18 +2001,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Rina+Rago+SEDE+C.R.I.+VIA+CADUTI+DEL+LAVORO%2C+31+Suvereto+ambulatorio"
     },
     {
-      "key": "TERRANUOVA BRACCIOLINI||CASA DELLA SALUTE TERRANUOVA B.NI VIA DONIZZETTI T",
-      "comune": "Terranuova Bracciolini",
-      "ubicazione": "CASA DELLA SALUTE Terranuova B.ni Via Donizzetti T",
-      "cleanedVariants": [
-        "CASA DELLA SALUTE Terranuova B.ni Via Donizzetti T"
-      ],
-      "doctors": [
-        "Dott. Antonino Napoli"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Antonino+Napoli+CASA+DELLA+SALUTE+Terranuova+B.ni+Via+Donizzetti+T+Terranuova+Bracciolini+ambulatorio"
-    },
-    {
       "key": "TERRANUOVA BRACCIOLINI||CASA DELLA SALUTE TERRANUOVA BRACCIOLINI TERRANUOV",
       "comune": "Terranuova Bracciolini",
       "ubicazione": "CASA DELLA SALUTE TERRANUOVA BRACCIOLINI TERRANUOV",
@@ -4452,59 +2013,6 @@
         "Dott. Stefano Ottanelli"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Stefano+Gonnelli+CASA+DELLA+SALUTE+TERRANUOVA+BRACCIOLINI+TERRANUOV+Terranuova+Bracciolini+ambulatorio"
-    },
-    {
-      "key": "TERRANUOVA BRACCIOLINI||CASA DELLA SALUTE VIA DONIZETTI 2",
-      "comune": "Terranuova Bracciolini",
-      "ubicazione": "CASA DELLA SALUTE VIA DONIZETTI, 2",
-      "cleanedVariants": [
-        "CASA DELLA SALUTE VIA DONIZETTI 2",
-        "CASA DELLA SALUTE VIA DONIZETTI"
-      ],
-      "doctors": [
-        "Dott. Marcello Vitulano"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Marcello+Vitulano+CASA+DELLA+SALUTE+VIA+DONIZETTI%2C+2+Terranuova+Bracciolini+ambulatorio"
-    },
-    {
-      "key": "TERRANUOVA BRACCIOLINI||CDS VIA G. DONIZZETTI 2 TERRANUOVA BR.NI",
-      "comune": "Terranuova Bracciolini",
-      "ubicazione": "CdS Via G. Donizzetti, 2 Terranuova Br.ni",
-      "cleanedVariants": [
-        "CdS Via G. Donizzetti 2 Terranuova Br.ni",
-        "CdS Via G. Donizzetti",
-        "CdS Via Donizzetti 2 Terranuova Br.ni",
-        "CdS Via Donizzetti"
-      ],
-      "doctors": [
-        "Dott. Patrizia Alunno"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Patrizia+Alunno+CdS+Via+G.+Donizzetti%2C+2+Terranuova+Br.ni+Terranuova+Bracciolini+ambulatorio"
-    },
-    {
-      "key": "TERRANUOVA BRACCIOLINI||VIA GAETANO DONIZZETTI 2",
-      "comune": "Terranuova Bracciolini",
-      "ubicazione": "VIA GAETANO DONIZZETTI 2 - CASA DELLA SALUTE",
-      "cleanedVariants": [
-        "VIA GAETANO DONIZZETTI 2",
-        "VIA GAETANO DONIZZETTI"
-      ],
-      "doctors": [
-        "Dott. Tommaso Calcinai"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Tommaso+Calcinai+VIA+GAETANO+DONIZZETTI+2+-+CASA+DELLA+SALUTE+Terranuova+Bracciolini+ambulatorio"
-    },
-    {
-      "key": "TERRICCIOLA||PIAZZA DA MORRONA",
-      "comune": "Terricciola",
-      "ubicazione": "Piazza da Morrona - Morrona",
-      "cleanedVariants": [
-        "Piazza da Morrona"
-      ],
-      "doctors": [
-        "Dott. Lorenza Melosini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Lorenza+Melosini+Piazza+da+Morrona+-+Morrona+Terricciola+ambulatorio"
     },
     {
       "key": "TERRICCIOLA||PIAZZA XXV LUGLIO 19",
@@ -4533,33 +2041,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Silvia+Moretti+via+giovanni+falcone%2C+7+Torrita+di+Siena+ambulatorio"
     },
     {
-      "key": "TREQUANDA||VIA DELLE SCUOLE",
-      "comune": "Trequanda",
-      "ubicazione": "VIA DELLE SCUOLE - CASTELMUZIO",
-      "cleanedVariants": [
-        "VIA DELLE SCUOLE"
-      ],
-      "doctors": [
-        "Dott. Pasquale Notaristefano"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Pasquale+Notaristefano+VIA+DELLE+SCUOLE+-+CASTELMUZIO+Trequanda+ambulatorio"
-    },
-    {
-      "key": "VECCHIANO||P.A. MIGLIARINO PISANO VIA FUCINI 61",
-      "comune": "Vecchiano",
-      "ubicazione": "P.A. Migliarino Pisano Via Fucini 61",
-      "cleanedVariants": [
-        "P.A. Migliarino Pisano Via Fucini 61",
-        "P.A. Migliarino Pisano Via Fucini",
-        "P.Migliarino Pisano Via Fucini 61",
-        "P.Migliarino Pisano Via Fucini"
-      ],
-      "doctors": [
-        "Dott. Federica Morteo"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Federica+Morteo+P.A.+Migliarino+Pisano+Via+Fucini+61+Vecchiano+ambulatorio"
-    },
-    {
       "key": "VECCHIANO||VIA CADUTI PER LA LIBERTÀ 47",
       "comune": "Vecchiano",
       "ubicazione": "Via caduti per la Libertà 47",
@@ -4571,46 +2052,6 @@
         "Dott. Alessandra Pellegrini"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Alessandra+Pellegrini+Via+caduti+per+la+Libert%C3%A0+47+Vecchiano+ambulatorio"
-    },
-    {
-      "key": "VECCHIANO||VIA FUCINI-MIGLIARINO P.ASS.",
-      "comune": "Vecchiano",
-      "ubicazione": "VIA FUCINI-MIGLIARINO P.ASS.",
-      "cleanedVariants": [
-        "VIA FUCINI-MIGLIARINO P.ASS."
-      ],
-      "doctors": [
-        "Dott. Carmelo Richiusa"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Carmelo+Richiusa+VIA+FUCINI-MIGLIARINO+P.ASS.+Vecchiano+ambulatorio"
-    },
-    {
-      "key": "VECCHIANO||VIA G.DI VITTORIO 16-MIGLIARIN",
-      "comune": "Vecchiano",
-      "ubicazione": "VIA G.DI VITTORIO,16-MIGLIARIN",
-      "cleanedVariants": [
-        "VIA G.DI VITTORIO 16-MIGLIARIN",
-        "VIA G.DI VITTORIO"
-      ],
-      "doctors": [
-        "Dott. Carmelo Richiusa"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Carmelo+Richiusa+VIA+G.DI+VITTORIO%2C16-MIGLIARIN+Vecchiano+ambulatorio"
-    },
-    {
-      "key": "VERNIO||PIAZZA N. MANDELA 4",
-      "comune": "Vernio",
-      "ubicazione": "PIAZZA N. MANDELA 4 - SAN QUIRICO",
-      "cleanedVariants": [
-        "PIAZZA N. MANDELA 4",
-        "PIAZZA N. MANDELA",
-        "PIAZZA MANDELA 4",
-        "PIAZZA MANDELA"
-      ],
-      "doctors": [
-        "Dott. Remo Mensurati"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Remo+Mensurati+PIAZZA+N.+MANDELA+4+-+SAN+QUIRICO+Vernio+ambulatorio"
     },
     {
       "key": "VERNIO||PIAZZA NELSON MANDELA 4",
@@ -4657,152 +2098,6 @@
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Andrea+Gattai+VIA+MONTECAVALLO+6%2FB+Viareggio+ambulatorio"
     },
     {
-      "key": "VICOPISANO||LOCALITA' FOCE MASCHIO LUGNANO 19",
-      "comune": "Vicopisano",
-      "ubicazione": "Localita' Foce Maschio Lugnano 19",
-      "cleanedVariants": [
-        "Localita' Foce Maschio Lugnano 19",
-        "Localita' Foce Maschio Lugnano"
-      ],
-      "doctors": [
-        "Dott. Simona Vestri"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Simona+Vestri+Localita%27+Foce+Maschio+Lugnano+19+Vicopisano+ambulatorio"
-    },
-    {
-      "key": "VICOPISANO||VIA C. COLOMBO 16 R",
-      "comune": "Vicopisano",
-      "ubicazione": "Via C. Colombo 16 R",
-      "cleanedVariants": [
-        "Via C. Colombo 16 R",
-        "Via C. Colombo 16",
-        "Via C. Colombo",
-        "Via Colombo 16",
-        "Via Colombo"
-      ],
-      "doctors": [
-        "Dott. Chiara Di Lieto"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Chiara+Di+Lieto+Via+C.+Colombo+16+R+Vicopisano+ambulatorio"
-    },
-    {
-      "key": "VICOPISANO||VIA COLOMBO ULIVETO 16 R",
-      "comune": "Vicopisano",
-      "ubicazione": "VIA COLOMBO ULIVETO 16 R",
-      "cleanedVariants": [
-        "VIA COLOMBO ULIVETO 16 R",
-        "VIA COLOMBO ULIVETO 16",
-        "VIA COLOMBO ULIVETO"
-      ],
-      "doctors": [
-        "Dott. Maria Franca Damiana Solito"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Maria+Franca+Damiana+Solito+VIA+COLOMBO+ULIVETO+16+R+Vicopisano+ambulatorio"
-    },
-    {
-      "key": "VICOPISANO||VIA DEI MEZZI 12",
-      "comune": "Vicopisano",
-      "ubicazione": "Via Dei Mezzi 12 - C/O DISTRETTO",
-      "cleanedVariants": [
-        "Via Dei Mezzi 12",
-        "Via Dei Mezzi"
-      ],
-      "doctors": [
-        "Dott. Simona Vestri"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Simona+Vestri+Via+Dei+Mezzi+12+-+C%2FO+DISTRETTO+Vicopisano+ambulatorio"
-    },
-    {
-      "key": "VICOPISANO||VIA GARIBALDI 4",
-      "comune": "Vicopisano",
-      "ubicazione": "VIA GARIBALDI 4",
-      "cleanedVariants": [
-        "VIA GARIBALDI 4",
-        "VIA GARIBALDI"
-      ],
-      "doctors": [
-        "Dott. Luigi Casarosa",
-        "Dott. Maria Franca Damiana Solito"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Luigi+Casarosa+VIA+GARIBALDI+4+Vicopisano+ambulatorio"
-    },
-    {
-      "key": "VICOPISANO||VIA MORICOTTI 12",
-      "comune": "Vicopisano",
-      "ubicazione": "VIA MORICOTTI 12",
-      "cleanedVariants": [
-        "VIA MORICOTTI 12",
-        "VIA MORICOTTI"
-      ],
-      "doctors": [
-        "Dott. Luigi Casarosa"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Luigi+Casarosa+VIA+MORICOTTI+12+Vicopisano+ambulatorio"
-    },
-    {
-      "key": "VICOPISANO||VIA XX SETTEMBRE 6",
-      "comune": "Vicopisano",
-      "ubicazione": "Via XX Settembre 6",
-      "cleanedVariants": [
-        "Via XX Settembre 6",
-        "Via XX Settembre"
-      ],
-      "doctors": [
-        "Dott. Chiara Di Lieto"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Chiara+Di+Lieto+Via+XX+Settembre+6+Vicopisano+ambulatorio"
-    },
-    {
-      "key": "VICOPISANO||VIALE XX SETTEMBRE 6",
-      "comune": "Vicopisano",
-      "ubicazione": "VIALE XX SETTEMBRE 6",
-      "cleanedVariants": [
-        "VIALE XX SETTEMBRE 6",
-        "VIALE XX SETTEMBRE"
-      ],
-      "doctors": [
-        "Dott. Giovanna Latini"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giovanna+Latini+VIALE+XX+SETTEMBRE+6+Vicopisano+ambulatorio"
-    },
-    {
-      "key": "VILLA BASILICA||LOCALITA' PARIANA",
-      "comune": "Villa Basilica",
-      "ubicazione": "LOCALITA' PARIANA",
-      "cleanedVariants": [
-        "LOCALITA' PARIANA"
-      ],
-      "doctors": [
-        "Dott. Luigi Perna"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Luigi+Perna+LOCALITA%27+PARIANA+Villa+Basilica+ambulatorio"
-    },
-    {
-      "key": "VILLA BASILICA||VIA DEL CASTELLO",
-      "comune": "Villa Basilica",
-      "ubicazione": "Via del Castello (Loc.Botticino)",
-      "cleanedVariants": [
-        "Via del Castello"
-      ],
-      "doctors": [
-        "Dott. Lisa Bastiani"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Lisa+Bastiani+Via+del+Castello+%28Loc.Botticino%29+Villa+Basilica+ambulatorio"
-    },
-    {
-      "key": "VILLA BASILICA||VIA DEL CASTELLO 31 BOTTICINO",
-      "comune": "Villa Basilica",
-      "ubicazione": "VIA DEL CASTELLO 31 BOTTICINO",
-      "cleanedVariants": [
-        "VIA DEL CASTELLO 31 BOTTICINO",
-        "VIA DEL CASTELLO"
-      ],
-      "doctors": [
-        "Dott. Luigi Perna"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Luigi+Perna+VIA+DEL+CASTELLO+31+BOTTICINO+Villa+Basilica+ambulatorio"
-    },
-    {
       "key": "VILLA BASILICA||VIA SS ANNUNZIATA",
       "comune": "Villa Basilica",
       "ubicazione": "Via SS ANNUNZIATA (presso Casa della Salute)",
@@ -4813,21 +2108,6 @@
         "Dott. Lisa Bastiani"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Lisa+Bastiani+Via+SS+ANNUNZIATA+%28presso+Casa+della+Salute%29+Villa+Basilica+ambulatorio"
-    },
-    {
-      "key": "VILLA BASILICA||VIALE S.S. ANNUNZIATA 14",
-      "comune": "Villa Basilica",
-      "ubicazione": "VIALE S.S. ANNUNZIATA, 14",
-      "cleanedVariants": [
-        "VIALE S.S. ANNUNZIATA 14",
-        "VIALE S.S. ANNUNZIATA",
-        "VIALE S.ANNUNZIATA 14",
-        "VIALE S.ANNUNZIATA"
-      ],
-      "doctors": [
-        "Dott. Nara Nardi"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Nara+Nardi+VIALE+S.S.+ANNUNZIATA%2C+14+Villa+Basilica+ambulatorio"
     },
     {
       "key": "VILLAFRANCA IN LUNIGIANA||VIA BARACCHINI",
@@ -4854,19 +2134,6 @@
         "Dott. Simone Ravera"
       ],
       "googleSearchUrl": "https://www.google.com/search?q=Dott.+Michele+Giannarelli+VIA+BARACCHINI%2C+53+C%2FO+CASA+DELLA+SALUTE+Villafranca+in+Lunigiana+ambulatorio"
-    },
-    {
-      "key": "VOLTERRA||BORGO S. LAZZERO C.D.S.",
-      "comune": "Volterra",
-      "ubicazione": "BORGO S. LAZZERO C.D.S.",
-      "cleanedVariants": [
-        "BORGO S. LAZZERO C.D.S.",
-        "BORGO LAZZERO C.D.S."
-      ],
-      "doctors": [
-        "Dott. Maria Antonietta Speltra"
-      ],
-      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Maria+Antonietta+Speltra+BORGO+S.+LAZZERO+C.D.S.+Volterra+ambulatorio"
     },
     {
       "key": "VOLTERRA||BORGO SAN LAZZARO 5",
