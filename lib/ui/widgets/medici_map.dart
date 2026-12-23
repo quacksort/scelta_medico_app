@@ -131,8 +131,9 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
         ),
     ];
 
-    return Stack(
-      children: [
+    return SelectionContainer.disabled(
+      child: Stack(
+        children: [
         FlutterMap(
           mapController: widget.mapController,
           options: MapOptions(
@@ -227,6 +228,7 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
           ),
         ),
       ],
+    ),
     );
   }
 

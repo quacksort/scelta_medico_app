@@ -20,7 +20,7 @@ class ClinicDetailSheet extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
-      builder: (_) => ClinicDetailSheet(clinic: clinic),
+      builder: (_) => SelectionArea(child: ClinicDetailSheet(clinic: clinic)),
     );
   }
 

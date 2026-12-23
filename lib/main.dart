@@ -45,7 +45,9 @@ class SceltaMedicoApp extends StatelessWidget {
         title: 'Scelta Medico Toscana',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.build(),
-        home: HomeScreen(geocodingService: geo),
+        home: SelectionArea(
+          child: HomeScreen(geocodingService: geo),
+        ),
       ),
     );
   }
