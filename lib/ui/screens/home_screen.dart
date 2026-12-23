@@ -29,6 +29,7 @@ class _HomeScreenState extends State<HomeScreen>
     with TickerProviderStateMixin {
   final MapController _mapController = MapController();
   late final SmoothMapMover _mapMover;
+  double _mobileSheetExtent = 0.30;
 
   @override
   void initState() {
@@ -404,7 +405,12 @@ class _HomeScreenState extends State<HomeScreen>
 
   Widget _buildMobileLayout(BuildContext context, MediciState state) {
     final cubit = context.read<MediciCubit>();
-    final topPadding = MediaQuery.of(context).padding.top;
+    final mq = MediaQuery.of(context);
+    final topPadding = mq.padding.top;
+    final screenHeight = mq.size.height;
+    final mapBottomPadding =
+        (screenHeight * _mobileSheetExtent.clamp(0.14, 0.50)) + 10;
+    final showMapControls = _mobileSheetExtent <= 0.52;
 
     return Scaffold(
       body: Stack(
@@ -419,7 +425,8 @@ class _HomeScreenState extends State<HomeScreen>
               selectedUsl: state.filter.usl,
               onSelectClinic: (c) => _onMapPinTapped(context, c),
               onLongPressMap: (pt) => _onMapLongPressed(context, pt),
-              bottomControlPadding: 170,
+              bottomControlPadding: mapBottomPadding,
+              showBottomControls: showMapControls,
             ),
           ),
           Positioned(
@@ -473,50 +480,59 @@ class _HomeScreenState extends State<HomeScreen>
               ],
             ),
           ),
-          DraggableScrollableSheet(
-            initialChildSize: 0.30,
-            minChildSize: 0.14,
-            maxChildSize: 0.86,
-            snap: true,
-            snapSizes: const [0.14, 0.34, 0.84],
-            builder: (context, scrollController) {
-              return Container(
-                decoration: const BoxDecoration(
-                  color: AppTheme.surfaceBg,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Color(0x280F172A),
-                      blurRadius: 16,
-                      offset: Offset(0, -4),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  children: [
-                    const SizedBox(height: 10),
-                    Container(
-                      width: 40,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFCBD5E1),
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    _ResultsSummaryStrip(state: state),
-                    Expanded(
-                      child: _OfficesListView(
-                        state: state,
-                        scrollController: scrollController,
-                        onTapEntry: (e) =>
-                            _onOfficeCardTapped(context, state, e),
-                      ),
-                    ),
-                  ],
-                ),
-              );
+          NotificationListener<DraggableScrollableNotification>(
+            onNotification: (notification) {
+              if ((notification.extent - _mobileSheetExtent).abs() >= 0.005) {
+                setState(() => _mobileSheetExtent = notification.extent);
+              }
+              return false;
             },
+            child: DraggableScrollableSheet(
+              initialChildSize: 0.30,
+              minChildSize: 0.14,
+              maxChildSize: 0.86,
+              snap: true,
+              snapSizes: const [0.14, 0.34, 0.84],
+              builder: (context, scrollController) {
+                return Container(
+                  decoration: const BoxDecoration(
+                    color: AppTheme.surfaceBg,
+                    borderRadius:
+                        BorderRadius.vertical(top: Radius.circular(22)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Color(0x280F172A),
+                        blurRadius: 16,
+                        offset: Offset(0, -4),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 10),
+                      Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFCBD5E1),
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      _ResultsSummaryStrip(state: state),
+                      Expanded(
+                        child: _OfficesListView(
+                          state: state,
+                          scrollController: scrollController,
+                          onTapEntry: (e) =>
+                              _onOfficeCardTapped(context, state, e),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
           ),
         ],
       ),

@@ -25,6 +25,7 @@ class MediciMap extends StatefulWidget {
     this.selectedUsl,
     this.onLongPressMap,
     this.bottomControlPadding = 16,
+    this.showBottomControls = true,
   });
 
   final MapController mapController;
@@ -36,6 +37,7 @@ class MediciMap extends StatefulWidget {
   final UslArea? selectedUsl;
   final ValueChanged<LatLng>? onLongPressMap;
   final double bottomControlPadding;
+  final bool showBottomControls;
 
   @override
   State<MediciMap> createState() => _MediciMapState();
@@ -207,71 +209,88 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
         ),
         Positioned(
           left: 10,
+          right: 68,
           bottom: widget.bottomControlPadding,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const _MapLegendPill(),
-              const SizedBox(height: 6),
-              Material(
-                color: Colors.white.withValues(alpha: 0.88),
-                borderRadius: BorderRadius.circular(6),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(6),
-                  onTap: () => launchUrl(
-                    Uri.parse('https://www.openstreetmap.org/copyright'),
-                    mode: LaunchMode.externalApplication,
-                  ),
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                    child: Text(
-                      '© OpenStreetMap contributors',
-                      style: TextStyle(fontSize: 11, color: Color(0xFF334155)),
+          child: IgnorePointer(
+            ignoring: !widget.showBottomControls,
+            child: AnimatedOpacity(
+              opacity: widget.showBottomControls ? 1.0 : 0.0,
+              duration: const Duration(milliseconds: 160),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const _MapLegendPill(),
+                  const SizedBox(height: 6),
+                  Material(
+                    color: Colors.white.withValues(alpha: 0.88),
+                    borderRadius: BorderRadius.circular(6),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(6),
+                      onTap: () => launchUrl(
+                        Uri.parse('https://www.openstreetmap.org/copyright'),
+                        mode: LaunchMode.externalApplication,
+                      ),
+                      child: const Padding(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                        child: Text(
+                          '© OpenStreetMap contributors',
+                          style:
+                              TextStyle(fontSize: 11, color: Color(0xFF334155)),
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
         Positioned(
           right: 12,
           bottom: widget.bottomControlPadding,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (widget.userLocation != null) ...[
-                _MapControlButton(
-                  tooltip: s.mapCenterTooltip,
-                  icon: Icons.center_focus_strong_rounded,
-                  onTap: () => _mover.animateTo(
-                    widget.userLocation!.point,
-                    _zoomForRadius(widget.radiusKm),
+          child: IgnorePointer(
+            ignoring: !widget.showBottomControls,
+            child: AnimatedOpacity(
+              opacity: widget.showBottomControls ? 1.0 : 0.0,
+              duration: const Duration(milliseconds: 160),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (widget.userLocation != null) ...[
+                    _MapControlButton(
+                      tooltip: s.mapCenterTooltip,
+                      icon: Icons.center_focus_strong_rounded,
+                      onTap: () => _mover.animateTo(
+                        widget.userLocation!.point,
+                        _zoomForRadius(widget.radiusKm),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                  _MapControlButton(
+                    tooltip: s.mapZoomInTooltip,
+                    icon: Icons.add_rounded,
+                    onTap: () => _mover.animateTo(
+                      widget.mapController.camera.center,
+                      math.min(widget.mapController.camera.zoom + 1.2, 18.0),
+                      duration: const Duration(milliseconds: 260),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-              ],
-              _MapControlButton(
-                tooltip: s.mapZoomInTooltip,
-                icon: Icons.add_rounded,
-                onTap: () => _mover.animateTo(
-                  widget.mapController.camera.center,
-                  math.min(widget.mapController.camera.zoom + 1.2, 18.0),
-                  duration: const Duration(milliseconds: 260),
-                ),
+                  const SizedBox(height: 6),
+                  _MapControlButton(
+                    tooltip: s.mapZoomOutTooltip,
+                    icon: Icons.remove_rounded,
+                    onTap: () => _mover.animateTo(
+                      widget.mapController.camera.center,
+                      math.max(widget.mapController.camera.zoom - 1.2, 7.0),
+                      duration: const Duration(milliseconds: 260),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 6),
-              _MapControlButton(
-                tooltip: s.mapZoomOutTooltip,
-                icon: Icons.remove_rounded,
-                onTap: () => _mover.animateTo(
-                  widget.mapController.camera.center,
-                  math.max(widget.mapController.camera.zoom - 1.2, 7.0),
-                  duration: const Duration(milliseconds: 260),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ],
