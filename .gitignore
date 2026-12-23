@@ -4,6 +4,10 @@
 *.pyc
 *.swp
 .DS_Store
+.env
+.env.*
+!.env.example
+data/estar_raw_cache.json
 .atom/
 .buildlog/
 .history

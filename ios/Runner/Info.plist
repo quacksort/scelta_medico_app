@@ -5,7 +5,9 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Scelta Medico App</string>
+	<string>Scelta Medico Toscana</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Usiamo la tua posizione per ordinare gli ambulatori medici più vicini a te.</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

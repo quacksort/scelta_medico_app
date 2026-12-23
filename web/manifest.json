@@ -1,11 +1,11 @@
 {
-    "name": "scelta_medico_app",
-    "short_name": "scelta_medico_app",
+    "name": "Scelta Medico Toscana",
+    "short_name": "Scelta Medico",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F8FAFC",
+    "theme_color": "#0F766E",
+    "description": "Trova il medico di famiglia o pediatra più vicino in Toscana con mappa, disponibilità e filtro entro N km.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

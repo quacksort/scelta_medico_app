@@ -1,42 +1,51 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:scelta_medico_app/logic/cubit/data_cubit.dart';
-import 'package:scelta_medico_app/logic/cubit/location_cubit.dart';
-import 'package:scelta_medico_app/logic/service/locator.dart';
-import 'package:scelta_medico_app/presentation/router/app_router.dart';
+import 'package:scelta_medico_app/cubit/medici_cubit.dart';
+import 'package:scelta_medico_app/services/dataset_repository.dart';
+import 'package:scelta_medico_app/services/geocoding_service.dart';
+import 'package:scelta_medico_app/services/location_service.dart';
+import 'package:scelta_medico_app/ui/screens/home_screen.dart';
+import 'package:scelta_medico_app/ui/theme.dart';
 
 void main() {
-  setupLocator();
-  runApp(MyApp(
-    appRouter: AppRouter(),
-  ));
+  WidgetsFlutterBinding.ensureInitialized();
+  if (kIsWeb) {
+    SemanticsBinding.instance.ensureSemantics();
+  }
+  runApp(const SceltaMedicoApp());
 }
 
-class MyApp extends StatelessWidget {
-  final AppRouter appRouter;
+class SceltaMedicoApp extends StatelessWidget {
+  const SceltaMedicoApp({
+    super.key,
+    this.repository,
+    this.geocodingService,
+    this.locationService,
+  });
 
-  const MyApp({
-    required this.appRouter,
-  }) : super();
+  final DatasetRepository? repository;
+  final GeocodingService? geocodingService;
+  final LocationService? locationService;
 
   @override
-  Widget build(BuildContext myAppContext) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(
-          create: (context) => DataCubit(),
-        ),
-        BlocProvider(
-          create: (context) => LocationCubit(),
-        ),
-      ],
+  Widget build(BuildContext context) {
+    final repo = repository ?? DatasetRepository();
+    final geo = geocodingService ?? GeocodingService();
+    final loc = locationService ?? LocationService();
+
+    return BlocProvider(
+      create: (_) => MediciCubit(
+        repository: repo,
+        geocodingService: geo,
+        locationService: loc,
+      )..loadData(),
       child: MaterialApp(
-        title: 'Ricerca Medico',
-        theme: ThemeData(
-          primarySwatch: Colors.blue,
-          visualDensity: VisualDensity.adaptivePlatformDensity,
-        ),
-        onGenerateRoute: appRouter.onGenerateRoute,
+        title: 'Scelta Medico Toscana',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.build(),
+        home: HomeScreen(geocodingService: geo),
       ),
     );
   }

@@ -1,0 +1,418 @@
+import 'package:flutter/material.dart';
+import 'package:scelta_medico_app/models/medico.dart';
+import 'package:scelta_medico_app/ui/theme.dart';
+import 'package:scelta_medico_app/ui/utils/external_actions.dart';
+
+class ClinicDetailSheet extends StatelessWidget {
+  const ClinicDetailSheet({
+    super.key,
+    required this.clinic,
+  });
+
+  final ClinicGroup clinic;
+
+  static Future<void> show(BuildContext context, ClinicGroup clinic) {
+    return showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      ),
+      builder: (_) => ClinicDetailSheet(clinic: clinic),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final fullAddress = '${clinic.ubicazione}, ${clinic.comune}';
+
+    return DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: clinic.entries.length > 1 ? 0.72 : 0.62,
+      maxChildSize: 0.92,
+      minChildSize: 0.35,
+      builder: (context, scrollController) {
+        return ListView(
+          controller: scrollController,
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          clinic.ubicazione,
+                          style: const TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w700,
+                            color: AppTheme.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          clinic.comune,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: AppTheme.textSecondary,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                if (clinic.distanceKm != null)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppTheme.primaryLight,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      ExternalActions.formatDistance(clinic.distanceKm),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.primaryTeal,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            if (clinic.geoPrecision == GeoPrecision.comune) ...[
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppTheme.lowBg,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Row(
+                  children: [
+                    Icon(Icons.info_outline_rounded,
+                        size: 16, color: AppTheme.lowAmber),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Indirizzo non trovato esattamente su OpenStreetMap: il pin è posizionato sul centro del comune.',
+                        style:
+                            TextStyle(fontSize: 12.5, color: AppTheme.lowAmber),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => ExternalActions.openGoogleMaps(
+                      lat: clinic.point.latitude,
+                      lon: clinic.point.longitude,
+                      address: fullAddress,
+                    ),
+                    icon: const Icon(Icons.directions_rounded, size: 18),
+                    label: const Text('Apri su Google Maps'),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: ExternalActions.openCambioMedico,
+                    icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                    label: const Text('Cambio Medico'),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 18),
+            Semantics(
+              header: true,
+              child: Text(
+                clinic.entries.length == 1
+                    ? 'Medico in questo ambulatorio'
+                    : '${clinic.entries.length} medici in questo ambulatorio',
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.textSecondary,
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            for (final entry in clinic.entries) ...[
+              _DoctorDetailBlock(entry: entry),
+              const SizedBox(height: 12),
+            ],
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _DoctorDetailBlock extends StatelessWidget {
+  const _DoctorDetailBlock({required this.entry});
+  final OfficeEntry entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = entry.medico;
+    final a = entry.ambulatorio;
+
+    final byDay = <Weekday, List<FasciaOraria>>{};
+    for (final f in a.fasce) {
+      byDay.putIfAbsent(f.giorno, () => []).add(f);
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppTheme.surfaceBg,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  m.displayTitle,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF0F172A),
+                  ),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                decoration: BoxDecoration(
+                  color: m.isAvailable ? AppTheme.availableBg : AppTheme.fullBg,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  m.isAvailable
+                      ? '${m.scelteDisponibili} posti liberi'
+                      : 'Completo',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: m.isAvailable
+                        ? AppTheme.availableGreen
+                        : AppTheme.fullSlate,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              _InfoChip(
+                icon: Icons.badge_outlined,
+                text: m.tipologia.label,
+              ),
+              _InfoChip(
+                icon: Icons.account_balance_outlined,
+                text: m.usl.label,
+              ),
+              if (m.ambito.isNotEmpty)
+                _InfoChip(
+                  icon: Icons.map_outlined,
+                  text: 'Ambito: ${m.ambito}',
+                ),
+              if (m.aft != null && m.aft!.isNotEmpty)
+                _InfoChip(
+                  icon: Icons.groups_outlined,
+                  text: 'AFT: ${m.aft!}',
+                ),
+              if (a.principale)
+                const _InfoChip(
+                  icon: Icons.star_outline_rounded,
+                  text: 'Ambulatorio principale',
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          const Text(
+            'Orari di ricevimento',
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF334155),
+            ),
+          ),
+          const SizedBox(height: 6),
+          if (byDay.isNotEmpty)
+            Column(
+              children: [
+                for (final day in Weekday.values)
+                  if (byDay[day] != null)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 3),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            width: 82,
+                            child: Text(
+                              day.fullLabel,
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF334155),
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Wrap(
+                              spacing: 6,
+                              runSpacing: 4,
+                              children: [
+                                for (final slot in byDay[day]!)
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 3,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(6),
+                                      border: Border.all(
+                                        color: const Color(0xFFCBD5E1),
+                                      ),
+                                    ),
+                                    child: Text(
+                                      '${slot.start}–${slot.end}${slot.appuntamento ? " · App." : " · Libero"}',
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        color: Color(0xFF1E293B),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+              ],
+            )
+          else
+            Text(
+              a.orarioRaw.isEmpty ? 'Orari non comunicati' : a.orarioRaw,
+              style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+            ),
+          if (a.telefono != null ||
+              a.segreteria != null ||
+              m.cellulare != null) ...[
+            const SizedBox(height: 12),
+            const Text(
+              'Contatti',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF334155),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (a.telefono != null && a.telefono!.isNotEmpty)
+                  _PhoneChip(label: 'Studio', raw: a.telefono!),
+                if (a.segreteria != null && a.segreteria!.isNotEmpty)
+                  _PhoneChip(label: 'Segreteria', raw: a.segreteria!),
+                if (m.cellulare != null &&
+                    m.cellulare!.isNotEmpty &&
+                    m.cellulare != a.telefono)
+                  _PhoneChip(label: 'Contattabilità', raw: m.cellulare!),
+              ],
+            ),
+          ],
+          if (m.noteContatti.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            for (final note in m.noteContatti)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  '• $note',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: Color(0xFF64748B),
+                  ),
+                ),
+              ),
+          ],
+          if (m.codiceRegionale.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Codice regionale: ${m.codiceRegionale}',
+              style: const TextStyle(fontSize: 12, color: AppTheme.textMuted),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _InfoChip extends StatelessWidget {
+  const _InfoChip({required this.icon, required this.text});
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 14, color: const Color(0xFF64748B)),
+        const SizedBox(width: 4),
+        Flexible(
+          child: Text(
+            text,
+            style: const TextStyle(fontSize: 12.5, color: Color(0xFF475569)),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PhoneChip extends StatelessWidget {
+  const _PhoneChip({required this.label, required this.raw});
+  final String label;
+  final String raw;
+
+  @override
+  Widget build(BuildContext context) {
+    final dialable = ExternalActions.extractDialablePhone(raw);
+    return ActionChip(
+      avatar: const Icon(Icons.call_rounded, size: 16, color: AppTheme.primaryTeal),
+      backgroundColor: Colors.white,
+      label: Text(
+        '$label: $raw',
+        style: const TextStyle(fontSize: 12.5),
+      ),
+      onPressed: dialable == null ? null : () => ExternalActions.callPhone(raw),
+    );
+  }
+}

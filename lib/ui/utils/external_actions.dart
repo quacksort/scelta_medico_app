@@ -1,0 +1,114 @@
+import 'package:scelta_medico_app/models/medico.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+class ExternalActions {
+  static const String cambioMedicoUrl =
+      'https://cambiomedico.sanita.toscana.it/portale/scrivania';
+
+  /// Builds a safe HTTPS Google Maps search URI with validated coordinates
+  /// (rejecting NaN, Infinity, or out-of-range coordinates).
+  static Uri buildGoogleMapsUri({
+    required double? lat,
+    required double? lon,
+    required String address,
+  }) {
+    final validCoords = lat != null &&
+        lon != null &&
+        lat.isFinite &&
+        lon.isFinite &&
+        lat >= -90 &&
+        lat <= 90 &&
+        lon >= -180 &&
+        lon <= 180;
+
+    final query = validCoords
+        ? '${lat.toStringAsFixed(6)},${lon.toStringAsFixed(6)}'
+        : address.trim();
+
+    return Uri.https('www.google.com', '/maps/search/', {
+      'api': '1',
+      'query': query,
+    });
+  }
+
+  static Future<void> openGoogleMaps({
+    required double? lat,
+    required double? lon,
+    required String address,
+  }) async {
+    final uri = buildGoogleMapsUri(lat: lat, lon: lon, address: address);
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
+  static Future<void> openCambioMedico() async {
+    final uri = Uri.parse(cambioMedicoUrl);
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
+  /// Extracts a safe, dialable phone number (digits only, optional leading '+').
+  /// Prevents tel: URI injection characters (such as ';', ',', '#', '*', or schemes).
+  static String? extractDialablePhone(String? raw) {
+    if (raw == null || raw.trim().isEmpty) return null;
+    // Reject obvious URI schemes or script strings
+    final lower = raw.toLowerCase();
+    if (lower.contains('javascript:') ||
+        lower.contains('http:') ||
+        lower.contains('https:') ||
+        lower.contains('data:')) {
+      return null;
+    }
+
+    final match = RegExp(r'(?<!\d)\+?\d[\d\s\-/\.]{5,18}\d(?!\d)').firstMatch(raw);
+    if (match == null) return null;
+    final matched = match.group(0)!;
+    final hasLeadingPlus = matched.startsWith('+');
+    final digits = matched.replaceAll(RegExp(r'\D'), '');
+    if (digits.length < 6 || digits.length > 15) return null;
+    return hasLeadingPlus ? '+$digits' : digits;
+  }
+
+  static Future<void> callPhone(String rawPhone) async {
+    final clean = extractDialablePhone(rawPhone);
+    if (clean == null) return;
+    final uri = Uri(scheme: 'tel', path: clean);
+    await launchUrl(uri);
+  }
+
+  static String formatDistance(double? km) {
+    if (km == null || !km.isFinite || km < 0) return '';
+    if (km < 1.0) {
+      final meters = (km * 1000).round();
+      return '$meters m';
+    }
+    return '${km.toStringAsFixed(1).replaceAll('.', ',')} km';
+  }
+
+  static String formatDateIt(DateTime? dt) {
+    if (dt == null) return 'n/d';
+    final local = dt.toLocal();
+    final d = local.day.toString().padLeft(2, '0');
+    final m = local.month.toString().padLeft(2, '0');
+    final h = local.hour.toString().padLeft(2, '0');
+    final min = local.minute.toString().padLeft(2, '0');
+    return '$d/$m/${local.year} alle $h:$min';
+  }
+
+  static String summarizeSchedule(Ambulatorio a) {
+    if (a.fasce.isEmpty) {
+      return a.orarioRaw.isEmpty ? 'Orari non disponibili' : a.orarioRaw;
+    }
+    final byDay = <Weekday, List<String>>{};
+    for (final f in a.fasce) {
+      final tag = f.appuntamento ? ' (App.)' : '';
+      byDay.putIfAbsent(f.giorno, () => []).add('${f.start}-${f.end}$tag');
+    }
+    final parts = <String>[];
+    for (final day in Weekday.values) {
+      final slots = byDay[day];
+      if (slots != null && slots.isNotEmpty) {
+        parts.add('${day.shortLabel} ${slots.join(", ")}');
+      }
+    }
+    return parts.join(' · ');
+  }
+}

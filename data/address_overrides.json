@@ -1,0 +1,3 @@
+{
+  "_comment": "Manual or AI-verified fixes for messy ESTAR addresses. Key is 'COMUNE||RAW UBICAZIONE' (uppercase) or normalized cache key. Entries here always take priority over automatic OSM geocoding and are never overwritten."
+}

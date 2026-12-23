@@ -1,0 +1,263 @@
+{
+  "generatedAt": "2026-12-23T11:37:59Z",
+  "count": 18,
+  "items": [
+    {
+      "key": "BAGNO A RIPOLI||VIA F.LLI ORSI 19",
+      "comune": "Bagno a Ripoli",
+      "ubicazione": "VIA F.LLI ORSI 19, BAGNO A RIPOLI",
+      "cleanedVariants": [
+        "VIA F.LLI ORSI 19",
+        "VIA F.LLI ORSI"
+      ],
+      "doctors": [
+        "Dott. Lucia Casini",
+        "Dott. Elisabetta Degl'innocenti"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Lucia+Casini+VIA+F.LLI+ORSI+19+BAGNO+A+RIPOLI+ambulatorio"
+    },
+    {
+      "key": "BAGNO A RIPOLI||VIA F.LLI ORSI 21",
+      "comune": "Bagno a Ripoli",
+      "ubicazione": "VIA F.LLI ORSI, 21, BAGNO A RIPOLI",
+      "cleanedVariants": [
+        "VIA F.LLI ORSI 21",
+        "VIA F.LLI ORSI"
+      ],
+      "doctors": [
+        "Dott. Marcella Tringali"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Marcella+Tringali+VIA+F.LLI+ORSI%2C+21+BAGNO+A+RIPOLI+ambulatorio"
+    },
+    {
+      "key": "BAGNO A RIPOLI||VIA F.LLI ORSI 39",
+      "comune": "Bagno a Ripoli",
+      "ubicazione": "VIA F.LLI ORSI, 39, BAGNO A RIPOLI",
+      "cleanedVariants": [
+        "VIA F.LLI ORSI 39",
+        "VIA F.LLI ORSI"
+      ],
+      "doctors": [
+        "Dott. Riccardo Mansani"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Riccardo+Mansani+VIA+F.LLI+ORSI%2C+39+BAGNO+A+RIPOLI+ambulatorio"
+    },
+    {
+      "key": "FIESOLE||PIAN DI S. BARTOLO VIA CIPRESSINI 21",
+      "comune": "Fiesole",
+      "ubicazione": "PIAN DI S. BARTOLO VIA CIPRESSINI, 21, FIESOLE",
+      "cleanedVariants": [
+        "PIAN DI S. BARTOLO VIA CIPRESSINI 21",
+        "PIAN DI S. BARTOLO VIA CIPRESSINI",
+        "PIAN DI BARTOLO VIA CIPRESSINI 21",
+        "PIAN DI BARTOLO VIA CIPRESSINI"
+      ],
+      "doctors": [
+        "Dott. Giovanni Sancesario"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Giovanni+Sancesario+PIAN+DI+S.+BARTOLO+VIA+CIPRESSINI%2C+21+FIESOLE+ambulatorio"
+    },
+    {
+      "key": "FIESOLE||PIAZZA DON FORMELLI 7- PIAN DEL MUGNONE",
+      "comune": "Fiesole",
+      "ubicazione": "PIAZZA DON FORMELLI, 7- PIAN DEL MUGNONE, FIESOLE",
+      "cleanedVariants": [
+        "PIAZZA DON FORMELLI 7- PIAN DEL MUGNONE",
+        "PIAZZA DON FORMELLI"
+      ],
+      "doctors": [
+        "Dott. Francesco Manzini"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Francesco+Manzini+PIAZZA+DON+FORMELLI%2C+7-+PIAN+DEL+MUGNONE+FIESOLE+ambulatorio"
+    },
+    {
+      "key": "FIRENZE||LUNGARNO SANTAROSA 13",
+      "comune": "Firenze",
+      "ubicazione": "LUNGARNO SANTAROSA, 13 c/o presidio Asl A.P., FIRENZE",
+      "cleanedVariants": [
+        "LUNGARNO SANTAROSA 13",
+        "LUNGARNO SANTAROSA"
+      ],
+      "doctors": [
+        "Dott. Paola Mariotti"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Paola+Mariotti+LUNGARNO+SANTAROSA%2C+13+c%2Fo+presidio+Asl+A.P.+FIRENZE+ambulatorio"
+    },
+    {
+      "key": "FIRENZE||PIAZZA L. NOBILI 15",
+      "comune": "Firenze",
+      "ubicazione": "PIAZZA L. NOBILI, 15, FIRENZE",
+      "cleanedVariants": [
+        "PIAZZA L. NOBILI 15",
+        "PIAZZA L. NOBILI",
+        "PIAZZA NOBILI 15",
+        "PIAZZA NOBILI"
+      ],
+      "doctors": [
+        "Dott. Danilo Squatrito"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Danilo+Squatrito+PIAZZA+L.+NOBILI%2C+15+FIRENZE+ambulatorio"
+    },
+    {
+      "key": "FIRENZE||VIA C. ALFIERI DI SOSTEGNO 9",
+      "comune": "Firenze",
+      "ubicazione": "VIA C. ALFIERI DI SOSTEGNO, 9, FIRENZE",
+      "cleanedVariants": [
+        "VIA C. ALFIERI DI SOSTEGNO 9",
+        "VIA C. ALFIERI DI SOSTEGNO",
+        "VIA ALFIERI DI SOSTEGNO 9",
+        "VIA ALFIERI DI SOSTEGNO"
+      ],
+      "doctors": [
+        "Dott. Rita Donati"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Rita+Donati+VIA+C.+ALFIERI+DI+SOSTEGNO%2C+9+FIRENZE+ambulatorio"
+    },
+    {
+      "key": "FIRENZE||VIA DE TOMMASI 8",
+      "comune": "Firenze",
+      "ubicazione": "VIA DE TOMMASI 8, FIRENZE",
+      "cleanedVariants": [
+        "VIA DE TOMMASI 8",
+        "VIA DE TOMMASI"
+      ],
+      "doctors": [
+        "Dott. Francesco Porro"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Francesco+Porro+VIA+DE+TOMMASI+8+FIRENZE+ambulatorio"
+    },
+    {
+      "key": "FIRENZE||VIA DE' TOMMASI 17",
+      "comune": "Firenze",
+      "ubicazione": "VIA DE' TOMMASI, 17, FIRENZE",
+      "cleanedVariants": [
+        "VIA DE' TOMMASI 17",
+        "VIA DE' TOMMASI"
+      ],
+      "doctors": [
+        "Dott. Pasquale Negro",
+        "Dott. Filippo Pezzatini"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Pasquale+Negro+VIA+DE%27+TOMMASI%2C+17+FIRENZE+ambulatorio"
+    },
+    {
+      "key": "FIRENZE||VIA DE' TOMMASI 8",
+      "comune": "Firenze",
+      "ubicazione": "VIA DE' TOMMASI, 8, FIRENZE",
+      "cleanedVariants": [
+        "VIA DE' TOMMASI 8",
+        "VIA DE' TOMMASI"
+      ],
+      "doctors": [
+        "Dott. Silvia Corti",
+        "Dott. Marina De Gaudio"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Silvia+Corti+VIA+DE%27+TOMMASI%2C+8+FIRENZE+ambulatorio"
+    },
+    {
+      "key": "FIRENZE||VIA G. BRACCINI 2",
+      "comune": "Firenze",
+      "ubicazione": "VIA G. BRACCINI, 2, FIRENZE",
+      "cleanedVariants": [
+        "VIA G. BRACCINI 2",
+        "VIA G. BRACCINI",
+        "VIA BRACCINI 2",
+        "VIA BRACCINI"
+      ],
+      "doctors": [
+        "Dott. Maria Paola Del Poggetto"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Maria+Paola+Del+Poggetto+VIA+G.+BRACCINI%2C+2+FIRENZE+ambulatorio"
+    },
+    {
+      "key": "FIRENZE||VIA G. D'ANNUNZIO 29",
+      "comune": "Firenze",
+      "ubicazione": "VIA G. D'ANNUNZIO, 29 c/o presidio USL - Q 2, FIRENZE",
+      "cleanedVariants": [
+        "VIA G. D'ANNUNZIO 29",
+        "VIA G. D'ANNUNZIO",
+        "VIA D'ANNUNZIO 29",
+        "VIA D'ANNUNZIO"
+      ],
+      "doctors": [
+        "Dott. Arianna Bocelli",
+        "Dott. Lina De Jesus Cantini",
+        "Dott. Raffaella Mazzarella",
+        "Dott. Ludovica Palermo"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Arianna+Bocelli+VIA+G.+D%27ANNUNZIO%2C+29+c%2Fo+presidio+USL+-+Q+2+FIRENZE+ambulatorio"
+    },
+    {
+      "key": "FIRENZE||VIA G. P. ORSINI 26/R",
+      "comune": "Firenze",
+      "ubicazione": "VIA G. P. ORSINI, 26/R, FIRENZE",
+      "cleanedVariants": [
+        "VIA G. P. ORSINI 26/R",
+        "VIA G. P. ORSINI 26",
+        "VIA G. P. ORSINI",
+        "VIA ORSINI 26",
+        "VIA ORSINI"
+      ],
+      "doctors": [
+        "Dott. Maria Cristina Manoni"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Maria+Cristina+Manoni+VIA+G.+P.+ORSINI%2C+26%2FR+FIRENZE+ambulatorio"
+    },
+    {
+      "key": "FIRENZE||VIA G. PAGNINI 70",
+      "comune": "Firenze",
+      "ubicazione": "VIA G. PAGNINI, 70, FIRENZE",
+      "cleanedVariants": [
+        "VIA G. PAGNINI 70",
+        "VIA G. PAGNINI",
+        "VIA PAGNINI 70",
+        "VIA PAGNINI"
+      ],
+      "doctors": [
+        "Dott. Francesco Maria Traina"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Francesco+Maria+Traina+VIA+G.+PAGNINI%2C+70+FIRENZE+ambulatorio"
+    },
+    {
+      "key": "FIRENZE||VIA VINCENZIO BORGHINI 1",
+      "comune": "Firenze",
+      "ubicazione": "VIA VINCENZIO BORGHINI 1, FIRENZE",
+      "cleanedVariants": [
+        "VIA VINCENZIO BORGHINI 1",
+        "VIA VINCENZIO BORGHINI"
+      ],
+      "doctors": [
+        "Dott. Gerlando Russo Introito"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Gerlando+Russo+Introito+VIA+VINCENZIO+BORGHINI+1+FIRENZE+ambulatorio"
+    },
+    {
+      "key": "FIRENZE||VIALE E. DUSE 12",
+      "comune": "Firenze",
+      "ubicazione": "VIALE E. DUSE, 12, FIRENZE",
+      "cleanedVariants": [
+        "VIALE E. DUSE 12",
+        "VIALE E. DUSE",
+        "VIALE DUSE 12",
+        "VIALE DUSE"
+      ],
+      "doctors": [
+        "Dott. Luca Mugnaini"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Luca+Mugnaini+VIALE+E.+DUSE%2C+12+FIRENZE+ambulatorio"
+    },
+    {
+      "key": "PONTASSIEVE||PIAZZA DEGLI ALBIZI 4",
+      "comune": "Pontassieve",
+      "ubicazione": "PIAZZA DEGLI ALBIZI 4, PONTASSIEVE",
+      "cleanedVariants": [
+        "PIAZZA DEGLI ALBIZI 4",
+        "PIAZZA DEGLI ALBIZI"
+      ],
+      "doctors": [
+        "Dott. Elena Franchini"
+      ],
+      "googleSearchUrl": "https://www.google.com/search?q=Dott.+Elena+Franchini+PIAZZA+DEGLI+ALBIZI+4+PONTASSIEVE+ambulatorio"
+    }
+  ]
+}
