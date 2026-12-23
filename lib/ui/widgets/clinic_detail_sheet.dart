@@ -179,6 +179,37 @@ class ClinicDetailSheet extends StatelessWidget {
               _DoctorDetailBlock(entry: entry),
               const SizedBox(height: 12),
             ],
+            const SizedBox(height: 4),
+            Center(
+              child: TextButton.icon(
+                onPressed: () {
+                  final doctorsSummary = clinic.entries
+                      .map((e) {
+                        final phones = [
+                          if (e.ambulatorio.telefono != null)
+                            'Studio: ${e.ambulatorio.telefono}',
+                          if (e.ambulatorio.segreteria != null &&
+                              e.ambulatorio.segreteria != e.ambulatorio.telefono)
+                            'Segreteria: ${e.ambulatorio.segreteria}',
+                        ].join(' | ');
+                        return '- ${e.medico.displayTitle}'
+                            '${phones.isNotEmpty ? " ($phones)" : ""}';
+                      })
+                      .join('\n');
+                  ExternalActions.openBugReport(
+                    title: 'Errore dati: ${clinic.ubicazione}, ${clinic.comune}',
+                    body: '### Ambulatorio segnalato\n'
+                        '- **Indirizzo mostrato:** ${clinic.ubicazione}, ${clinic.comune}\n'
+                        '- **Coordinate:** ${clinic.point.latitude.toStringAsFixed(6)}, ${clinic.point.longitude.toStringAsFixed(6)}\n'
+                        '- **Medici:**\n$doctorsSummary\n\n'
+                        '### Cosa non è corretto?\n'
+                        '(es. indirizzo sbagliato, pin nel posto sbagliato, numero di telefono errato o orari cambiati)\n',
+                  );
+                },
+                icon: const Icon(Icons.flag_outlined, size: 17),
+                label: const Text('Segnala errore indirizzo o telefono'),
+              ),
+            ),
           ],
         );
       },

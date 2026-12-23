@@ -232,13 +232,50 @@ void main() {
       final first = await geo.searchAddresses('via lavagnini 17 sieci');
       expect(first.length, 1);
       expect(first.first.title, 'Via Spartaco Lavagnini');
-      expect(first.first.subtitle, '50065 · Le Sieci · Pontassieve');
+      expect(first.first.subtitle, contains('50065 · Le Sieci · Pontassieve'));
+      expect(first.first.subtitle, contains('civico 17 non su OSM'));
       expect(photonCalls, 1);
       expect(nominatimQueries.last, 'via lavagnini sieci, Toscana');
 
       // Second search must skip Photon because circuit breaker is in cooldown
       await geo.searchAddresses('via roma firenze');
       expect(photonCalls, 1);
+    });
+
+    test('filters out non-Tuscany Photon hits that fall inside the rectangular bbox', () async {
+      final client = MockClient((_) async => http.Response(
+            jsonEncode({
+              'features': [
+                {
+                  'geometry': {'coordinates': [11.76, 44.21]},
+                  'properties': {
+                    'street': 'Via Siepi',
+                    'housenumber': '17',
+                    'city': 'Brisighella',
+                    'state': 'Emilia-Romagna',
+                  },
+                },
+                {
+                  'geometry': {'coordinates': [11.3964, 43.7883]},
+                  'properties': {
+                    'name': 'Via Spartaco Lavagnini',
+                    'district': 'Le Sieci',
+                    'city': 'Pontassieve',
+                    'postcode': '50065',
+                    'state': 'Toscana',
+                  },
+                },
+              ],
+            }),
+            200,
+          ));
+
+      final geo = GeocodingService(httpClient: client);
+      final res = await geo.searchAddresses('via lavagnini 17 sieci');
+      expect(res.length, 1);
+      expect(res.first.title, 'Via Spartaco Lavagnini');
+      expect(res.first.subtitle, contains('Le Sieci · Pontassieve'));
+      expect(res.first.subtitle, contains('civico 17 non su OSM'));
     });
 
     test('handles malformed JSON / server errors gracefully without throwing', () async {

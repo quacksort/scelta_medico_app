@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:scelta_medico_app/cubit/medici_cubit.dart';
 import 'package:scelta_medico_app/cubit/medici_state.dart';
 import 'package:scelta_medico_app/models/medico.dart';
@@ -45,6 +46,21 @@ class _HomeScreenState extends State<HomeScreen>
     ClinicDetailSheet.show(context, clinic);
   }
 
+  void _onMapLongPressed(BuildContext context, LatLng point) {
+    context.read<MediciCubit>().setCustomMapLocation(
+          point.latitude,
+          point.longitude,
+        );
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(
+          content: Text('Posizione di riferimento aggiornata sulla mappa'),
+          duration: Duration(seconds: 2),
+        ),
+      );
+  }
+
   void _onOfficeCardTapped(
     BuildContext context,
     MediciState state,
@@ -83,10 +99,11 @@ class _HomeScreenState extends State<HomeScreen>
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Scelta Medico Toscana'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
             const Text(
               'Mappa interattiva per trovare il medico di famiglia (MMG) o pediatra (PLS) più vicino in tutta la Toscana.',
             ),
@@ -100,10 +117,56 @@ class _HomeScreenState extends State<HomeScreen>
             ),
             const SizedBox(height: 12),
             const Text(
+              'Suggerimento: puoi tenere premuto un punto sulla mappa per impostare manualmente la tua posizione di riferimento.',
+              style: TextStyle(fontSize: 12.5, color: Color(0xFF475569)),
+            ),
+            const SizedBox(height: 12),
+            const Text(
               'Per confermare ufficialmente il cambio medico usa il portale regionale con SPID/CIE/CNS.',
               style: TextStyle(fontSize: 12.5, color: Color(0xFF64748B)),
             ),
+            const SizedBox(height: 14),
+            const Divider(height: 1),
+            const SizedBox(height: 12),
+            const Text(
+              'Contatti e segnalazioni',
+              style: TextStyle(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w700,
+                color: AppTheme.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Hai trovato un indirizzo sbagliato, un numero errato o un bug del sito? Segnalalo su GitHub (o direttamente dalla scheda di un ambulatorio).',
+              style: TextStyle(fontSize: 12.5, color: Color(0xFF64748B)),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                OutlinedButton.icon(
+                  onPressed: () => ExternalActions.openBugReport(
+                    title: 'Segnalazione bug / errore dati',
+                    body: '### Tipo di problema\n'
+                        '- [ ] Indirizzo o pin errato\n'
+                        '- [ ] Numero di telefono errato\n'
+                        '- [ ] Bug del sito\n\n'
+                        '### Dettagli\n',
+                  ),
+                  icon: const Icon(Icons.bug_report_outlined, size: 17),
+                  label: const Text('Segnala bug o errore'),
+                ),
+                TextButton.icon(
+                  onPressed: ExternalActions.openRepository,
+                  icon: const Icon(Icons.code_rounded, size: 17),
+                  label: const Text('Progetto su GitHub'),
+                ),
+              ],
+            ),
           ],
+        ),
         ),
         actions: [
           TextButton(
@@ -206,6 +269,18 @@ class _HomeScreenState extends State<HomeScreen>
         ),
         actions: [
           TextButton.icon(
+            onPressed: () => ExternalActions.openBugReport(
+              title: 'Segnalazione bug / errore dati',
+              body: '### Tipo di problema\n'
+                  '- [ ] Indirizzo o pin errato\n'
+                  '- [ ] Numero di telefono errato\n'
+                  '- [ ] Bug del sito\n\n'
+                  '### Dettagli\n',
+            ),
+            icon: const Icon(Icons.bug_report_outlined, size: 17),
+            label: const Text('Segnala bug'),
+          ),
+          TextButton.icon(
             onPressed: ExternalActions.openCambioMedico,
             icon: const Icon(Icons.open_in_new_rounded, size: 17),
             label: const Text('Portale Cambio Medico'),
@@ -271,6 +346,7 @@ class _HomeScreenState extends State<HomeScreen>
               radiusKm: state.filter.radiusKm,
               selectedClinic: state.selectedClinic,
               onSelectClinic: (c) => _onMapPinTapped(context, c),
+              onLongPressMap: (pt) => _onMapLongPressed(context, pt),
               bottomControlPadding: 24,
             ),
           ),
@@ -294,6 +370,7 @@ class _HomeScreenState extends State<HomeScreen>
               radiusKm: state.filter.radiusKm,
               selectedClinic: state.selectedClinic,
               onSelectClinic: (c) => _onMapPinTapped(context, c),
+              onLongPressMap: (pt) => _onMapLongPressed(context, pt),
               bottomControlPadding: 170,
             ),
           ),

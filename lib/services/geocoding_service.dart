@@ -52,16 +52,18 @@ class GeocodingService {
     // Try Photon first when healthy (great fuzzy autocomplete), with short timeout
     if (_canUsePhoton) {
       final photonResults = await _searchPhoton(q);
-      if (photonResults.isNotEmpty) return photonResults;
+      if (photonResults.isNotEmpty) {
+        return _annotateStreetFallback(q, photonResults);
+      }
     }
 
     // Nominatim exact query inside Tuscany
     final nomExact = await _searchNominatim('$q, Toscana', bounded: true);
-    if (nomExact.isNotEmpty) return nomExact;
+    if (nomExact.isNotEmpty) return _annotateStreetFallback(q, nomExact);
 
     // Fallback 1: without appending ", Toscana" (in case user already wrote region/province)
     final nomRaw = await _searchNominatim(q, bounded: true);
-    if (nomRaw.isNotEmpty) return nomRaw;
+    if (nomRaw.isNotEmpty) return _annotateStreetFallback(q, nomRaw);
 
     // Fallback 2: strip house number (e.g. "via lavagnini 17 sieci" -> "via lavagnini sieci")
     final withoutNumber = q
@@ -71,10 +73,47 @@ class GeocodingService {
     if (withoutNumber.length >= 3 && withoutNumber != q) {
       final nomStreet =
           await _searchNominatim('$withoutNumber, Toscana', bounded: true);
-      if (nomStreet.isNotEmpty) return nomStreet;
+      if (nomStreet.isNotEmpty) {
+        return _annotateStreetFallback(q, nomStreet);
+      }
     }
 
     return const [];
+  }
+
+  /// Extracts a standalone house number typed by the user (ignoring 5-digit Italian CAPs).
+  static String? _extractTypedHouseNumber(String query) {
+    for (final m in RegExp(r'\b(\d{1,4}(?:[/-]?[A-Za-z])?)\b').allMatches(query)) {
+      final tok = m.group(1)!;
+      // Ignore 5-digit postal codes (already excluded by {1,4}) and lone "0"
+      if (tok == '0') continue;
+      return tok;
+    }
+    return null;
+  }
+
+  /// When the user typed a house number (e.g. "via lavagnini 17 sieci") and OSM only
+  /// mapped the street itself without civic numbers, annotate the subtitle clearly so
+  /// the user knows selecting it places them on that street (and they can long-press the map).
+  static List<AddressSuggestion> _annotateStreetFallback(
+    String query,
+    List<AddressSuggestion> items,
+  ) {
+    final typedNum = _extractTypedHouseNumber(query);
+    if (typedNum == null) return items;
+
+    return items.map((item) {
+      final hasNumber = RegExp(r'\b\d+[A-Za-z0-9/\-]*\b').hasMatch(item.title);
+      if (hasNumber) return item;
+      final hint = 'civico $typedNum non su OSM · centro via';
+      final nextSub = item.subtitle.isEmpty ? hint : '${item.subtitle} · $hint';
+      return AddressSuggestion(
+        title: item.title,
+        subtitle: nextSub,
+        lat: item.lat,
+        lon: item.lon,
+      );
+    }).toList();
   }
 
   Future<List<AddressSuggestion>> _searchPhoton(String q) async {
@@ -109,6 +148,13 @@ class GeocodingService {
         final lon = (coords[0] as num).toDouble();
         final lat = (coords[1] as num).toDouble();
         final props = (feat['properties'] as Map<String, dynamic>?) ?? const {};
+        final state = (props['state'] as String?)?.toLowerCase() ?? '';
+        // Bounding box overlaps Emilia-Romagna/Umbria/Lazio/Liguria: filter to Tuscany
+        if (state.isNotEmpty &&
+            !state.contains('toscana') &&
+            !state.contains('tuscany')) {
+          continue;
+        }
 
         final street = props['street'] as String?;
         final house = props['housenumber'] as String?;

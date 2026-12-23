@@ -4,6 +4,40 @@ import 'package:url_launcher/url_launcher.dart';
 class ExternalActions {
   static const String cambioMedicoUrl =
       'https://cambiomedico.sanita.toscana.it/portale/scrivania';
+  static const String repositoryUrl =
+      'https://github.com/quacksort/scelta_medico_app';
+
+  /// Builds a pre-filled GitHub Issue URI for reporting bugs or wrong clinic data.
+  static Uri buildBugReportUri({
+    String? title,
+    String? body,
+    String? label,
+  }) {
+    final params = <String, String>{
+      if (title != null && title.trim().isNotEmpty) 'title': title.trim(),
+      if (body != null && body.trim().isNotEmpty) 'body': body.trim(),
+      if (label != null && label.trim().isNotEmpty) 'labels': label.trim(),
+    };
+    return Uri.https(
+      'github.com',
+      '/quacksort/scelta_medico_app/issues/new',
+      params.isEmpty ? null : params,
+    );
+  }
+
+  static Future<void> openBugReport({
+    String? title,
+    String? body,
+    String? label,
+  }) async {
+    final uri = buildBugReportUri(title: title, body: body, label: label);
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
+  static Future<void> openRepository() async {
+    final uri = Uri.parse(repositoryUrl);
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
 
   /// Builds a safe HTTPS Google Maps search URI with validated coordinates
   /// (rejecting NaN, Infinity, or out-of-range coordinates).

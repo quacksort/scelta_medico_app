@@ -166,6 +166,7 @@ class FilterBar extends StatelessWidget {
   Future<void> _openDoctorPickerSheet(BuildContext context) async {
     final selected = Set<String>.from(filter.selectedDoctorIds);
     var searchQuery = '';
+    var showOnlySelected = false;
     final sortedBase = List<Medico>.from(allMedici)
       ..sort((a, b) => a.fullName.compareTo(b.fullName));
 
@@ -187,19 +188,15 @@ class FilterBar extends StatelessWidget {
                 .where((t) => t.isNotEmpty)
                 .toList();
 
+            // Keep stable alphabetical order so toggling a checkbox never jumps rows
             final visible = sortedBase.where((m) {
+              if (showOnlySelected && !selected.contains(m.id)) return false;
               if (tokens.isEmpty) return true;
               final comuniStr = m.ambulatori.map((a) => a.comune).join(' ');
               final haystack =
                   '${m.cognome} ${m.nome} ${m.ambito} $comuniStr'.toLowerCase();
               return tokens.every(haystack.contains);
-            }).toList()
-              ..sort((a, b) {
-                final aSel = selected.contains(a.id) ? 0 : 1;
-                final bSel = selected.contains(b.id) ? 0 : 1;
-                if (aSel != bSel) return aSel.compareTo(bSel);
-                return a.fullName.compareTo(b.fullName);
-              });
+            }).toList();
 
             return DraggableScrollableSheet(
               expand: false,
@@ -234,8 +231,10 @@ class FilterBar extends StatelessWidget {
                           ),
                           if (selected.isNotEmpty)
                             TextButton(
-                              onPressed: () =>
-                                  setSheetState(() => selected.clear()),
+                              onPressed: () => setSheetState(() {
+                                selected.clear();
+                                showOnlySelected = false;
+                              }),
                               child: const Text('Deseleziona tutti'),
                             ),
                         ],
@@ -249,6 +248,16 @@ class FilterBar extends StatelessWidget {
                         onChanged: (v) =>
                             setSheetState(() => searchQuery = v),
                       ),
+                      if (selected.isNotEmpty) ...[
+                        const SizedBox(height: 8),
+                        FilterChip(
+                          label: Text('Solo selezionati (${selected.length})'),
+                          selected: showOnlySelected,
+                          selectedColor: AppTheme.primaryLight,
+                          onSelected: (v) =>
+                              setSheetState(() => showOnlySelected = v),
+                        ),
+                      ],
                       const SizedBox(height: 10),
                       Expanded(
                         child: visible.isEmpty

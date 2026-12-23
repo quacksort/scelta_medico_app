@@ -78,6 +78,18 @@ void main() {
       expect(ExternalActions.formatDistance(double.nan), '');
       expect(ExternalActions.formatDistance(double.infinity), '');
     });
+
+    test('buildBugReportUri builds a safe pre-filled HTTPS GitHub issue URL', () {
+      final uri = ExternalActions.buildBugReportUri(
+        title: 'Errore dati: Via Roma 1, Firenze',
+        body: 'Telefono errato <script>alert(1)</script>',
+      );
+      expect(uri.scheme, 'https');
+      expect(uri.host, 'github.com');
+      expect(uri.path, '/quacksort/scelta_medico_app/issues/new');
+      expect(uri.queryParameters['title'], 'Errore dati: Via Roma 1, Firenze');
+      expect(uri.toString(), isNot(contains('<script>')));
+    });
   });
 
   group('Resilience: Malformed & untrusted JSON payloads', () {

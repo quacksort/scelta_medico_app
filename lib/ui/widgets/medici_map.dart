@@ -19,6 +19,7 @@ class MediciMap extends StatefulWidget {
     required this.radiusKm,
     required this.selectedClinic,
     required this.onSelectClinic,
+    this.onLongPressMap,
     this.bottomControlPadding = 16,
   });
 
@@ -28,6 +29,7 @@ class MediciMap extends StatefulWidget {
   final double? radiusKm;
   final ClinicGroup? selectedClinic;
   final ValueChanged<ClinicGroup> onSelectClinic;
+  final ValueChanged<LatLng>? onLongPressMap;
   final double bottomControlPadding;
 
   @override
@@ -143,6 +145,9 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
                 : 8.8,
             minZoom: 7.0,
             maxZoom: 18.5,
+            onLongPress: widget.onLongPressMap == null
+                ? null
+                : (_, point) => widget.onLongPressMap!(point),
             onPositionChanged: (camera, hasGesture) {
               if ((camera.zoom - _currentZoom).abs() >= 0.25) {
                 setState(() => _currentZoom = camera.zoom);

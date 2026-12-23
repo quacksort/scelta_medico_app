@@ -110,6 +110,34 @@ class MediciCubit extends Cubit<MediciState> {
     }
   }
 
+  Future<void> setCustomMapLocation(double lat, double lon) async {
+    final fallbackLabel =
+        'Posizione sulla mappa (${lat.toStringAsFixed(4)}, ${lon.toStringAsFixed(4)})';
+    final initialLoc = UserLocation(
+      lat: lat,
+      lon: lon,
+      label: fallbackLabel,
+    );
+    final nextFilter = state.filter.radiusKm == null
+        ? state.filter.copyWith(radiusKm: 5.0)
+        : state.filter;
+    _recompute(
+      filter: nextFilter,
+      userLocation: initialLoc,
+      clearLocationError: true,
+    );
+    try {
+      final label = await _geocoding.reverseGeocode(lat, lon);
+      if (state.userLocation?.lat == lat && state.userLocation?.lon == lon) {
+        emit(state.copyWith(
+          userLocation: UserLocation(lat: lat, lon: lon, label: label),
+        ));
+      }
+    } catch (_) {
+      // Keep coordinate label if reverse geocode fails
+    }
+  }
+
   void selectClinic(ClinicGroup? clinic) {
     if (clinic == null) {
       emit(state.copyWith(clearSelectedClinic: true));
