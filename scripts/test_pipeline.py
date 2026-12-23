@@ -99,6 +99,33 @@ class TestAddressCleaningAndBoundingBox(unittest.TestCase):
         self.assertEqual(addr3, "Via M.P. Contardi 13")
         self.assertEqual(note3, "")
 
+        # Regression: slashed civic numbers, province codes, and duplicated towns must NOT leak into notes
+        addr4, note4 = sync.split_normalized_and_note("VIA PISTOIESE, 11/A, FIRENZE", "FIRENZE")
+        self.assertEqual(addr4, "Via Pistoiese 11/A")
+        self.assertEqual(note4, "")
+
+        addr5, note5 = sync.split_normalized_and_note(
+            "VIA UMBRIA 5 - loc. ARBIA, ASCIANO",
+            "ASCIANO",
+            {"fixedAddress": "Via Umbria 5, Arbia"},
+        )
+        self.assertEqual(addr5, "Via Umbria 5, Arbia")
+        self.assertEqual(note5, "")
+
+        addr6, note6 = sync.split_normalized_and_note(
+            "VIA GUERRAZZI, 1-3 - c/o Casa di Comunità, SINALUNGA", "SINALUNGA"
+        )
+        self.assertEqual(addr6, "Via Guerrazzi 1-3")
+        self.assertEqual(note6, "c/o Casa di Comunità")
+
+        # Regression: hamlet-only override must NOT clobber a real street like Via Traversa 165
+        addr7, _ = sync.split_normalized_and_note(
+            "VIA TRAVERSA 165, FIRENZUOLA",
+            "FIRENZUOLA",
+            {"fixedAddress": "Traversa"},
+        )
+        self.assertEqual(addr7, "Via Traversa 165")
+
 
 class TestPhoneNormalization(unittest.TestCase):
     def test_normalizes_separators_placeholders_and_duplicates(self) -> None:

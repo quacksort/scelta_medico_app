@@ -128,6 +128,22 @@
     "source": "overpass_exact_place",
     "note": "Exact normalized OSM match: Quarata"
   },
+  "AREZZO||QUARATA, 408/B": {
+    "fixedAddress": "Località Quarata 408/B",
+    "lat": 43.500341,
+    "lon": 11.823983,
+    "precision": "street",
+    "source": "research+nominatim",
+    "note": "Località Quarata 408/B"
+  },
+  "AREZZO||QUARATA, 41/C": {
+    "fixedAddress": "Località Quarata 41/C",
+    "lat": 43.500341,
+    "lon": 11.823983,
+    "precision": "street",
+    "source": "research+nominatim",
+    "note": "Località Quarata 41/C"
+  },
   "AREZZO||VIA DONIZETTI LOCALITA SAN LEO 8": {
     "fixedAddress": "Via Donizetti 8, San Leo",
     "lat": 43.475844,
@@ -305,12 +321,12 @@
     "note": "Same clinic as PIAZZA L. DEI MEDICI (Piazzale Lorenzo de' Medici, Barga) [OSM: Piazzale Lorenzo de' Medici, Barga]"
   },
   "BIBBIENA||PARTINA": {
-    "fixedAddress": "Partina",
+    "fixedAddress": "Via Nazionale 29, Partina",
     "lat": 43.750079,
     "lon": 11.822817,
     "precision": "street",
-    "source": "gemini+nominatim_hamlet",
-    "note": "Converted hamlet name to bare locality."
+    "source": "research+nominatim",
+    "note": "USL Sud Est ambulatorio Partina"
   },
   "BIBBIENA||PIAZZA GENERALE RAFFAELLO SACCONI 19": {
     "fixedAddress": "Piazza Generale Sacconi 19, Bibbiena Stazione",
@@ -407,6 +423,14 @@
     "precision": "street",
     "source": "gemini+nominatim_frazione",
     "note": "Included frazione Corsagna and expanded S. Rocco to San Rocco"
+  },
+  "BORGO A MOZZANO||V.S.FRANCESCO-C/O MISERIC BORGO A M.NO": {
+    "fixedAddress": "Viale San Francesco 1",
+    "lat": 43.97826,
+    "lon": 10.54146,
+    "precision": "exact",
+    "source": "research+nominatim",
+    "note": "Misericordia / Convento di San Francesco"
   },
   "BORGO A MOZZANO||VALDOTTAVO, VIA SILVIO FERRI N. 1/BIS": {
     "fixedAddress": "Via Silvio Ferri 1/Bis",
@@ -679,6 +703,14 @@
     "precision": "street",
     "source": "web_research",
     "note": "Piazza del Rivellino 9, centro storico di Camaiore"
+  },
+  "CAMAIORE||VALPROMARO": {
+    "fixedAddress": "Via Provinciale Est 8338, Valpromaro",
+    "lat": 43.901718,
+    "lon": 10.378836,
+    "precision": "exact",
+    "source": "research+nominatim",
+    "note": "Ambulatorio Valpromaro / Farmacia delle Sei Miglia"
   },
   "CAMAIORE||VIA F.LLI ROSSELLI 2 LIDO": {
     "fixedAddress": "Via Fratelli Rosselli 2",
@@ -1009,20 +1041,20 @@
     "note": "Removed Avenza locality prefix, expanded Farini to Luigi Carlo Farini (or left as Farini)"
   },
   "CARRARA||BEDIZZANO": {
-    "fixedAddress": "Bedizzano",
-    "lat": 44.078899,
-    "lon": 10.124143,
-    "precision": "street",
-    "source": "gemini+nominatim_hamlet",
-    "note": "Hamlet name only, removed house number context"
+    "fixedAddress": "Via Bedizzano 7/A, Codena",
+    "lat": 44.077891,
+    "lon": 10.114229,
+    "precision": "exact",
+    "source": "research+nominatim",
+    "note": "Ambulatorio Codena/Bedizzano"
   },
   "CARRARA||BERGIOLA": {
-    "fixedAddress": "Bergiola",
+    "fixedAddress": "Località Bergiola Foscalina",
     "lat": 44.067087,
     "lon": 10.124116,
     "precision": "street",
-    "source": "gemini+nominatim_hamlet",
-    "note": "Hamlet name only"
+    "source": "research+nominatim",
+    "note": "Frazione Bergiola Foscalina, Carrara"
   },
   "CARRARA||CODENA - VIA BEDIZZANO 7/A": {
     "fixedAddress": "Via Bedizzano 7/A",
@@ -1249,12 +1281,12 @@
     "note": "Expanded Vlale to Viale and removed c/o prefix"
   },
   "CASOLE D'ELSA||LOCALITÀ MENSANO": {
-    "fixedAddress": "Mensano",
+    "fixedAddress": "Località Mensano",
     "lat": 43.300959,
     "lon": 11.054853,
     "precision": "street",
-    "source": "gemini+nominatim_hamlet",
-    "note": "Extracted locality name"
+    "source": "research+nominatim",
+    "note": "Ambulatorio frazione Mensano"
   },
   "CASOLE D'ELSA||PIAZZA ARINGHIERI 5": {
     "fixedAddress": "Via N. Aringhieri",
@@ -1977,12 +2009,12 @@
     "note": "'C.S.' stands for Case Sparse; rural locality Burcinella (Fratta-Burcinella) in Cortona. [OSM: Fratta, Cortona]"
   },
   "CORTONA||C.S. BURCINELLA 229 FRATTA": {
-    "fixedAddress": "Fratta, Cortona",
+    "fixedAddress": "Località Burcinella 229, Fratta",
     "lat": 43.27669,
     "lon": 11.923028,
     "precision": "street",
-    "source": "gemini+nominatim_frazione",
-    "note": "Added frazione Fratta and resolved C.S. to Località Burcinella."
+    "source": "research+nominatim",
+    "note": "Case Sparse Burcinella 229, Fratta"
   },
   "CORTONA||CASA DELLA SALUTE - VIA CAPITINI 6": {
     "fixedAddress": "Via Aldo Capitini 6",
@@ -2017,12 +2049,12 @@
     "note": "Removed Casa della Salute prefix, standardized to Via Aldo Capitini 6"
   },
   "CORTONA||CENTRO CIVICO FARNETA": {
-    "fixedAddress": "Farneta",
-    "lat": 43.224383,
-    "lon": 11.868894,
-    "precision": "street",
-    "source": "gemini+nominatim",
-    "note": "Centro Civico Farneta normalized to hamlet Farneta"
+    "fixedAddress": "Località Farneta",
+    "lat": 43.226283,
+    "lon": 11.871039,
+    "precision": "exact",
+    "source": "research+nominatim",
+    "note": "Centro Civico / ex Scuola Materna Farneta"
   },
   "CORTONA||SAN PIETRO A DAME": {
     "fixedAddress": "Località San Pietro a Dame",
@@ -2065,12 +2097,20 @@
     "note": "Core OSM match: Via della Resistenza"
   },
   "CRESPINA LORENZANA||DISTRETTO SANITARIO LORENZANA": {
-    "fixedAddress": "Lorenzana",
-    "lat": 43.535211,
-    "lon": 10.535052,
+    "fixedAddress": "Via Vecchia Pisana Livornese 33, Pian di Laura",
+    "lat": 43.548329,
+    "lon": 10.521816,
+    "precision": "exact",
+    "source": "research+nominatim",
+    "note": "Distretto Sanitario / Casa di Comunità Lorenzana"
+  },
+  "DICOMANO||FRAZ. CORELLA": {
+    "fixedAddress": "Località Corella",
+    "lat": 43.940547,
+    "lon": 11.560102,
     "precision": "street",
-    "source": "gemini+nominatim_hamlet",
-    "note": "Distretto sanitario removed, leaving locality Lorenzana"
+    "source": "research+nominatim",
+    "note": "Frazione Corella, Dicomano"
   },
   "DICOMANO||VIA VITTORIO VENETO 37": {
     "fixedAddress": "Viale Vittorio Veneto 37",
@@ -2233,12 +2273,12 @@
     "note": "Exact normalized OSM match: Via Pietramala Mulino"
   },
   "FIRENZUOLA||VIA TRAVERSA 165": {
-    "fixedAddress": "Traversa",
+    "fixedAddress": "Via Traversa 165",
     "lat": 44.109752,
     "lon": 11.283919,
     "precision": "street",
-    "source": "overpass_core_place",
-    "note": "Core OSM match: Traversa"
+    "source": "research+nominatim",
+    "note": "Via Traversa 165, Firenzuola"
   },
   "FIVIZZANO||GRAGNOLA - VIA AULELLA 2": {
     "fixedAddress": "Gragnola, Fivizzano",
@@ -2401,12 +2441,12 @@
     "note": "Frazione location."
   },
   "GAIOLE IN CHIANTI||MONTI": {
-    "fixedAddress": "Monti, Gaiole in Chianti",
+    "fixedAddress": "Località Monti in Chianti",
     "lat": 43.401889,
     "lon": 11.425463,
     "precision": "street",
-    "source": "gemini+nominatim_frazione",
-    "note": "Frazione location."
+    "source": "research+nominatim",
+    "note": "Frazione Monti in Chianti, Gaiole in Chianti"
   },
   "GAIOLE IN CHIANTI||MONTI IN CHIANTI": {
     "fixedAddress": "Monti in Chianti, Gaiole in Chianti",
@@ -2759,6 +2799,14 @@
     "precision": "street",
     "source": "gemini+nominatim_frazione",
     "note": "Includes locality Arsina"
+  },
+  "LUCCA||PONTE DEL GIGLIO, 1 - LUCCA - LOC. ARSINA": {
+    "fixedAddress": "Località Ponte del Giglio 1, Arsina",
+    "lat": 43.891302,
+    "lon": 10.493991,
+    "precision": "street",
+    "source": "research+nominatim",
+    "note": "Località Ponte del Giglio 1, Arsina"
   },
   "LUCCA||VIA AGOSTINO MARTI 13": {
     "fixedAddress": "Viale Agostino Marti 13",
@@ -3177,12 +3225,12 @@
     "note": "Pharmacy reference in Valpiana locality"
   },
   "MASSA MARITTIMA||NICCIOLETA": {
-    "fixedAddress": "Niccioleta",
+    "fixedAddress": "Via della Miniera, Niccioleta",
     "lat": 43.084796,
     "lon": 10.933227,
     "precision": "street",
-    "source": "overpass_exact_place",
-    "note": "Exact normalized OSM match: Niccioleta"
+    "source": "research+nominatim",
+    "note": "Ambulatorio Niccioleta, Via della Miniera"
   },
   "MASSA MARITTIMA||VIA DON LUIGI ROSSI 15": {
     "fixedAddress": "Via Don Luigi Rossi 15",
@@ -3216,6 +3264,14 @@
     "source": "gemini+nominatim",
     "note": "Corrected plural 'Vie' to singular 'Via' and mapped locality Valpiana"
   },
+  "MASSAROSA||CORSANICO C/O FARMACIA": {
+    "fixedAddress": "Via delle Sezioni 5247, Corsanico",
+    "lat": 43.909716,
+    "lon": 10.303165,
+    "precision": "exact",
+    "source": "research+nominatim",
+    "note": "Farmacia Comunale di Corsanico"
+  },
   "MASSAROSA||PIAZZA CAV.PIETRO LUNARDINI": {
     "fixedAddress": "Piazza Cavalier Pietro Lunardini",
     "lat": 43.891813,
@@ -3233,12 +3289,12 @@
     "note": "Extracted frazione Bozzano"
   },
   "MASSAROSA||STIAVA": {
-    "fixedAddress": "Stiava, Massarosa",
-    "lat": 43.897986,
-    "lon": 10.318656,
-    "precision": "street",
-    "source": "gemini+nominatim_frazione",
-    "note": "Only locality provided"
+    "fixedAddress": "Piazza della Chiesa 10, Stiava",
+    "lat": 43.898266,
+    "lon": 10.318116,
+    "precision": "exact",
+    "source": "research+nominatim",
+    "note": "Misericordia di Stiava"
   },
   "MASSAROSA||VIA SARZANESE PIANO DI MOMMIO": {
     "fixedAddress": "Piano di Mommio, Massarosa",
@@ -3303,6 +3359,14 @@
     "precision": "street",
     "source": "gemini+nominatim",
     "note": "Mapped to Gorfigliano via Misericordia reference"
+  },
+  "MOLAZZANA||MOLAZZANA": {
+    "fixedAddress": "Via Soppiata 2, Molazzana",
+    "lat": 44.071337,
+    "lon": 10.417059,
+    "precision": "street",
+    "source": "research+nominatim",
+    "note": "Ambulatorio comunale Via Soppiata 2"
   },
   "MONTAIONE||VIALE DA FILICAIA 18": {
     "fixedAddress": "Viale Vincenzo da Filicaia 18",
@@ -3760,6 +3824,14 @@
     "source": "gemini+photon",
     "note": "Only hamlet/locality and mobile schedule provided; returning bare hamlet name."
   },
+  "MONTIERI||GERFALCO (1 MARTEDÌ DEL MESE)": {
+    "fixedAddress": "Via IV Novembre, Gerfalco",
+    "lat": 43.146087,
+    "lon": 10.977308,
+    "precision": "street",
+    "source": "research+nominatim",
+    "note": "Ambulatorio comunale Gerfalco"
+  },
   "MULAZZO||ARPIOLA - VIA DELLA LIBERAZIONE 10": {
     "fixedAddress": "Via della Liberazione 10",
     "lat": 44.321316,
@@ -3833,12 +3905,12 @@
     "note": "ASL clinic / punto prelievi at Via Provinciale 2 in frazione San Piero in Frassino, Ortignano Raggiolo [OSM: San Piero in Frassino, Ortignano Raggiolo]"
   },
   "PALAIA||P-ZZA GREGORIO SOLDANI FORCOLI": {
-    "fixedAddress": "Forcoli, Palaia",
+    "fixedAddress": "Piazza Gregorio Soldani, Forcoli",
     "lat": 43.604452,
     "lon": 10.704069,
     "precision": "street",
-    "source": "gemini+nominatim_frazione",
-    "note": "Expanded P-zza to Piazza and included frazione"
+    "source": "research+nominatim",
+    "note": "Piazza Gregorio Soldani, Forcoli"
   },
   "PALAIA||VIA XXX NOVEMBRE 2": {
     "fixedAddress": "Forcoli, Palaia",
@@ -4216,6 +4288,14 @@
     "source": "research+nominatim",
     "note": "Same complex: Ospedale F. Petruccioli / Casa della Salute on Via Nicola Ciacci, Pitigliano [OSM: Via Ciacci, Pitigliano]"
   },
+  "PODENZANA||MONTEDIVALLI - LOC. CHIESA, 13 C/O AMB. GUARDIA MEDICA": {
+    "fixedAddress": "Località Chiesa 13, Montedivalli",
+    "lat": 44.202044,
+    "lon": 9.871044,
+    "precision": "street",
+    "source": "research+nominatim",
+    "note": "Località Chiesa 13, Montedivalli"
+  },
   "POMARANCE||DISTRETTO VIA ROMA": {
     "fixedAddress": "Serrazzano, Pomarance",
     "lat": 43.218405,
@@ -4223,6 +4303,14 @@
     "precision": "street",
     "source": "gemini+nominatim_frazione",
     "note": "Distretto implies a district/facility on Via Roma in Serrazzano"
+  },
+  "POMARANCE||LUSTIGNANO C/O DISTRETTO": {
+    "fixedAddress": "Località Lustignano",
+    "lat": 43.185277,
+    "lon": 10.803318,
+    "precision": "street",
+    "source": "research+nominatim",
+    "note": "Distretto / ex scuola elementare Lustignano"
   },
   "POMARANCE||SERRAZZANO VIA CASTELLO": {
     "fixedAddress": "Via Castello, Serrazzano, Pomarance",
@@ -4408,6 +4496,14 @@
     "source": "gemini+nominatim_hamlet",
     "note": "Extracted hamlet name"
   },
+  "POPPI||MOGGIONA POPPI - 1° E 3° MARTEDÌ DEL MESE": {
+    "fixedAddress": "Via di Camaldoli 25, Moggiona",
+    "lat": 43.783953,
+    "lon": 11.800459,
+    "precision": "street",
+    "source": "research+nominatim",
+    "note": "Ex scuola / ambulatorio Moggiona"
+  },
   "POPPI||PIAZZA DEGLI ARTISTI, LOCALITA BADIA PRATAGLIA": {
     "fixedAddress": "Badia Prataglia",
     "lat": 43.794773,
@@ -4569,12 +4665,12 @@
     "note": "Medical offices at Viale XI Febbraio 4 (often indexed as Viale 11 Febbraio), next to Misericordia, Radda in Chianti [OSM: Viale 11 Febbraio 4, Radda in Chianti]"
   },
   "RADICONDOLI||SANTA CROCE - BELFORTE": {
-    "fixedAddress": "Belforte",
-    "lat": 43.232466,
-    "lon": 11.061933,
+    "fixedAddress": "Via Santa Croce, Belforte",
+    "lat": 43.232244,
+    "lon": 11.06243,
     "precision": "street",
-    "source": "gemini+nominatim_hamlet",
-    "note": "Identified main hamlet/frazione from composite descriptor"
+    "source": "research+nominatim",
+    "note": "Via Santa Croce, Belforte"
   },
   "RAPOLANO TERME||STRADA E. MONTALE SERRE DI RAPOLANO": {
     "fixedAddress": "Serre di Rapolano, Rapolano Terme",
@@ -4777,12 +4873,12 @@
     "note": "Extracted street and frazione."
   },
   "SAN GIMIGNANO||PARCO DELLA RIMEMBRANZA - ULIGNANO": {
-    "fixedAddress": "Ulignano, San Gimignano",
+    "fixedAddress": "Parco della Rimembranza, Ulignano",
     "lat": 43.503847,
     "lon": 11.081379,
     "precision": "street",
-    "source": "gemini+nominatim_frazione",
-    "note": "Normalized street and frazione."
+    "source": "research+nominatim",
+    "note": "Parco della Rimembranza, Ulignano"
   },
   "SAN GIMIGNANO||PIAZZA DELLA RIMEMBRANZA 1, ULIGNANO": {
     "fixedAddress": "Ulignano, San Gimignano",
@@ -4793,12 +4889,12 @@
     "note": "Standardized address with frazione."
   },
   "SAN GIMIGNANO||ULIGNANO": {
-    "fixedAddress": "Ulignano, San Gimignano",
+    "fixedAddress": "Via Don E. Castaldi 17, Ulignano",
     "lat": 43.503847,
     "lon": 11.081379,
     "precision": "street",
-    "source": "gemini+nominatim_frazione",
-    "note": "Only frazione provided."
+    "source": "research+nominatim",
+    "note": "Ambulatorio Dr.ssa Polidoro, Ulignano"
   },
   "SAN GIOVANNI VALDARNO||CASA DELLA COMUNITÀ - VIA VILLINI ILVA 19": {
     "fixedAddress": "Via Villini Ilva 19",
@@ -4873,12 +4969,20 @@
     "note": "Extracted street and frazione."
   },
   "SAN MARCELLO PITEGLIO||PITEGLIO": {
-    "fixedAddress": "Piteglio, San Marcello Piteglio",
-    "lat": 44.028231,
-    "lon": 10.765738,
+    "fixedAddress": "Via Casa Nuova 8, Piteglio",
+    "lat": 44.027465,
+    "lon": 10.770176,
     "precision": "street",
-    "source": "gemini+nominatim_frazione",
-    "note": "Raw data only specifies the locality/frazione Piteglio."
+    "source": "research+nominatim",
+    "note": "Ambulatorio / Bottega della Salute Piteglio"
+  },
+  "SAN MARCELLO PITEGLIO||PRATACCIO": {
+    "fixedAddress": "Via Statale Mammianese 125, Prataccio",
+    "lat": 44.022462,
+    "lon": 10.787761,
+    "precision": "street",
+    "source": "research+nominatim",
+    "note": "Misericordia & Studio Medico Prataccio (SP 633)"
   },
   "SAN MARCELLO PITEGLIO||VIA DELLE SCUOLE 2": {
     "fixedAddress": "Popiglio, San Marcello Piteglio",
@@ -5081,20 +5185,20 @@
     "note": "USL territorial clinic in Seggiano capoluogo; also mapped as Viale Santa Caterina [OSM: Viale Santa Caterina 24, Seggiano]"
   },
   "SERAVEZZA||AZZANO": {
-    "fixedAddress": "Azzano",
+    "fixedAddress": "Località Azzano",
     "lat": 44.020656,
     "lon": 10.230233,
     "precision": "street",
-    "source": "gemini+nominatim_hamlet",
-    "note": "Converted pure locality/frazione reference to bare name"
+    "source": "research+nominatim",
+    "note": "Ambulatorio frazione Azzano"
   },
   "SERAVEZZA||C/O CROCE BIANCA QUERCETA": {
-    "fixedAddress": "Querceta, Seravezza",
-    "lat": 43.976594,
-    "lon": 10.20043,
+    "fixedAddress": "Via Generale Carlo Alberto Dalla Chiesa 158, Querceta",
+    "lat": 43.97645,
+    "lon": 10.1989,
     "precision": "street",
-    "source": "gemini+nominatim_frazione",
-    "note": "Refers to Croce Bianca in Querceta locality"
+    "source": "research+nominatim",
+    "note": "Croce Bianca / Casa della Salute Querceta"
   },
   "SERAVEZZA||CASA DELLA SALUTE": {
     "fixedAddress": "Via Campana 99",
@@ -5352,6 +5456,14 @@
     "source": "research+nominatim",
     "note": "Presidio / Distretto USL in Sovicille capoluogo is on Viale (not Via) Giuseppe Mazzini 16 [OSM: Viale Giuseppe Mazzini 16, Sovicille]"
   },
+  "STAZZEMA||PONTESTAZZEMESE- DISTRETTO": {
+    "fixedAddress": "Via Don Innocenzo Lazzeri 24, Pontestazzemese",
+    "lat": 43.997333,
+    "lon": 10.295647,
+    "precision": "street",
+    "source": "research+nominatim",
+    "note": "Distretto USL Pontestazzemese"
+  },
   "SUBBIANO||CASA DELLA SALUTE VIA GIACOMO MATTEOTTI 27": {
     "fixedAddress": "Via Giacomo Matteotti 27",
     "lat": 43.573751,
@@ -5496,13 +5608,21 @@
     "source": "gemini+nominatim_hamlet",
     "note": "Extracted bare hamlet name, removed 'FRAZIONE'."
   },
-  "TORRITA DI SIENA||MONTEFOLLONICO": {
-    "fixedAddress": "Montefollonico",
-    "lat": 43.127724,
-    "lon": 11.745098,
+  "TORRITA DI SIENA||FRAZIONE - MONTEFOLLONICO": {
+    "fixedAddress": "Via Ansano Landucci 32, Montefollonico",
+    "lat": 43.128405,
+    "lon": 11.744508,
     "precision": "street",
-    "source": "gemini+nominatim_hamlet",
-    "note": "Bare hamlet name."
+    "source": "research+nominatim",
+    "note": "Ambulatorio comunale c/o Palazzo Pretorio, Montefollonico"
+  },
+  "TORRITA DI SIENA||MONTEFOLLONICO": {
+    "fixedAddress": "Via Ansano Landucci 32, Montefollonico",
+    "lat": 43.128405,
+    "lon": 11.744508,
+    "precision": "street",
+    "source": "research+nominatim",
+    "note": "Ambulatorio comunale c/o Palazzo Pretorio, Montefollonico"
   },
   "TORRITA DI SIENA||VIA GIOVANNI FALCONE 7": {
     "fixedAddress": "Piazza Giovanni Falcone 7",
@@ -5840,6 +5960,14 @@
     "source": "research+nominatim",
     "note": "Wrong comune in source: Querceto is a frazione of Montecatini Val di Cecina (not Volterra); hamlet coords from Wikipedia (43°17'41.5\"N 10°43'41.9\"E) [OSM: Querceto, Montecatini Val di Cecina]"
   },
+  "VOLTERRA||SALINE": {
+    "fixedAddress": "Via della Stazione 11, Saline di Volterra",
+    "lat": 43.360002,
+    "lon": 10.810852,
+    "precision": "street",
+    "source": "research+nominatim",
+    "note": "Ambulatorio Saline di Volterra"
+  },
   "VOLTERRA||VIA DEL PADIGLIONE": {
     "fixedAddress": "Borgo San Lazzero 5",
     "lat": 43.402942,
@@ -5857,11 +5985,11 @@
     "note": "Extracted locality name from Zeri"
   },
   "ZERI||PRESIDIO DISTRETTUALE DI COLORETTA": {
-    "fixedAddress": "Coloretta",
+    "fixedAddress": "Località Coloretta",
     "lat": 44.34131,
     "lon": 9.761826,
     "precision": "street",
-    "source": "gemini+nominatim_hamlet",
-    "note": "Extracted locality from district facility designation"
+    "source": "research+nominatim",
+    "note": "Presidio Distrettuale ASL Coloretta"
   }
 }

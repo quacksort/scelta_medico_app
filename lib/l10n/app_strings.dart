@@ -183,6 +183,34 @@ class AppStrings {
         'Apri filtri avanzati: USL, comune, nome medico e orari',
         'Open advanced filters: USL, town, doctor name & hours',
       );
+  String uslChipLabel(UslArea? usl) => switch (usl) {
+        null => 'USL',
+        UslArea.centro => _t('USL Centro', 'USL Center'),
+        UslArea.nordOvest => _t('USL Nord-Ovest', 'USL North-West'),
+        UslArea.sudEst => _t('USL Sud-Est', 'USL South-East'),
+      };
+  String get uslPickerTooltip => _t(
+        'Filtra per Azienda USL della Toscana',
+        'Filter by Tuscany Health Authority (AUSL)',
+      );
+  String get uslModalTitle => _t(
+        'Filtra per Azienda USL',
+        'Filter by Health Authority (AUSL)',
+      );
+  String uslProvincesDesc(UslArea usl) => switch (usl) {
+        UslArea.centro => _t(
+            'Firenze, Prato, Pistoia, Empolese-Valdelsa',
+            'Florence, Prato, Pistoia, Empoli area',
+          ),
+        UslArea.nordOvest => _t(
+            'Massa-Carrara, Lucca, Pisa, Livorno, Elba',
+            'Massa-Carrara, Lucca, Pisa, Livorno, Elba',
+          ),
+        UslArea.sudEst => _t(
+            'Arezzo, Siena, Grosseto',
+            'Arezzo, Siena, Grosseto',
+          ),
+      };
 
   // Doctor picker modal
   String doctorPickerTitle(int selectedCount) => selectedCount == 0

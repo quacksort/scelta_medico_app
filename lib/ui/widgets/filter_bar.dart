@@ -111,6 +111,20 @@ class FilterBar extends StatelessWidget {
         onPressed: () => _openRadiusDialog(context),
       ),
       ActionChip(
+        label: Text(s.uslChipLabel(filter.usl)),
+        tooltip: s.uslPickerTooltip,
+        backgroundColor:
+            filter.usl != null ? AppTheme.primaryLight : Colors.white,
+        avatar: Icon(
+          Icons.account_balance_outlined,
+          size: 16,
+          color: filter.usl != null
+              ? AppTheme.primaryTeal
+              : AppTheme.textSecondary,
+        ),
+        onPressed: () => _openUslPickerSheet(context),
+      ),
+      ActionChip(
         label: Text(s.doctorsChipLabel(selectedDocCount)),
         tooltip: s.doctorsTooltip,
         backgroundColor:
@@ -160,6 +174,96 @@ class FilterBar extends StatelessWidget {
                 ],
               ),
             ),
+    );
+  }
+
+  Future<void> _openUslPickerSheet(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) {
+        final s = AppStrings.of(ctx);
+        const uslColors = {
+          UslArea.centro: Color(0xFF0F766E),
+          UslArea.nordOvest: Color(0xFF2563EB),
+          UslArea.sudEst: Color(0xFFD97706),
+        };
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  s.uslModalTitle,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(
+                  Icons.public_rounded,
+                  color: AppTheme.textSecondary,
+                ),
+                title: Text(
+                  s.allTuscany,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                trailing: filter.usl == null
+                    ? const Icon(Icons.check_rounded,
+                        color: AppTheme.primaryTeal)
+                    : null,
+                onTap: () {
+                  onUpdateFilter(filter.copyWith(clearUsl: true));
+                  Navigator.pop(ctx);
+                },
+              ),
+              for (final u in UslArea.values)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Container(
+                    width: 14,
+                    height: 14,
+                    decoration: BoxDecoration(
+                      color: uslColors[u]!.withValues(alpha: 0.25),
+                      shape: BoxShape.circle,
+                      border: Border.all(color: uslColors[u]!, width: 2),
+                    ),
+                  ),
+                  title: Text(
+                    u.label,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  subtitle: Text(
+                    s.uslProvincesDesc(u),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppTheme.textSecondary,
+                    ),
+                  ),
+                  trailing: filter.usl == u
+                      ? const Icon(Icons.check_rounded,
+                          color: AppTheme.primaryTeal)
+                      : null,
+                  onTap: () {
+                    onUpdateFilter(filter.copyWith(usl: u));
+                    Navigator.pop(ctx);
+                  },
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 

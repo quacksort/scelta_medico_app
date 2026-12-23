@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:scelta_medico_app/l10n/app_strings.dart';
@@ -20,6 +22,7 @@ class MediciMap extends StatefulWidget {
     required this.radiusKm,
     required this.selectedClinic,
     required this.onSelectClinic,
+    this.selectedUsl,
     this.onLongPressMap,
     this.bottomControlPadding = 16,
   });
@@ -30,6 +33,7 @@ class MediciMap extends StatefulWidget {
   final double? radiusKm;
   final ClinicGroup? selectedClinic;
   final ValueChanged<ClinicGroup> onSelectClinic;
+  final UslArea? selectedUsl;
   final ValueChanged<LatLng>? onLongPressMap;
   final double bottomControlPadding;
 
@@ -39,13 +43,47 @@ class MediciMap extends StatefulWidget {
 
 class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
   static const LatLng _tuscanyCenter = LatLng(43.52, 11.15);
+  static Map<UslArea, List<List<LatLng>>>? _cachedUslPolygons;
   double _currentZoom = 8.8;
   late final SmoothMapMover _mover;
+  Map<UslArea, List<List<LatLng>>>? _uslPolygons;
 
   @override
   void initState() {
     super.initState();
     _mover = SmoothMapMover(vsync: this, mapController: widget.mapController);
+    if (_cachedUslPolygons != null) {
+      _uslPolygons = _cachedUslPolygons;
+    } else {
+      _loadUslBoundaries();
+    }
+  }
+
+  Future<void> _loadUslBoundaries() async {
+    try {
+      final raw = await rootBundle.loadString('assets/data/usl_boundaries.json');
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      final parsed = <UslArea, List<List<LatLng>>>{};
+      for (final area in UslArea.values) {
+        final rings = decoded[area.id] as List<dynamic>? ?? const [];
+        parsed[area] = [
+          for (final ring in rings)
+            [
+              for (final pt in (ring as List<dynamic>))
+                LatLng(
+                  ((pt as List<dynamic>)[0] as num).toDouble(),
+                  (pt[1] as num).toDouble(),
+                ),
+            ],
+        ];
+      }
+      _cachedUslPolygons = parsed;
+      if (mounted) {
+        setState(() => _uslPolygons = parsed);
+      }
+    } catch (_) {
+      // Optional visual overlay; ignore if unavailable in isolated widget tests
+    }
   }
 
   @override
@@ -161,6 +199,8 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
               urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
               userAgentPackageName: 'it.toscana.scelta_medico_app',
             ),
+            if (_uslPolygons != null)
+              PolygonLayer(polygons: _buildUslPolygons()),
             if (circles.isNotEmpty) CircleLayer(circles: circles),
             MarkerLayer(markers: markers),
           ],
@@ -237,6 +277,44 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
       ],
     ),
     );
+  }
+
+  List<Polygon> _buildUslPolygons() {
+    final polys = _uslPolygons;
+    if (polys == null) return const [];
+    const colors = {
+      UslArea.centro: Color(0xFF0F766E),
+      UslArea.nordOvest: Color(0xFF2563EB),
+      UslArea.sudEst: Color(0xFFD97706),
+    };
+    final result = <Polygon>[];
+    final selected = widget.selectedUsl;
+    // Draw unselected first so selected AUSL border sits cleanly on top
+    final ordered = [
+      for (final u in UslArea.values)
+        if (u != selected) u,
+      if (selected != null) selected,
+    ];
+    for (final usl in ordered) {
+      final base = colors[usl]!;
+      final isSelected = selected == usl;
+      final hasSelection = selected != null;
+      final borderAlpha = isSelected ? 0.65 : (hasSelection ? 0.16 : 0.34);
+      final fillAlpha = isSelected ? 0.06 : 0.0;
+      final strokeWidth = isSelected ? 2.4 : 1.3;
+      for (final ring in polys[usl] ?? const <List<LatLng>>[]) {
+        if (ring.length < 3) continue;
+        result.add(
+          Polygon(
+            points: ring,
+            color: base.withValues(alpha: fillAlpha),
+            borderColor: base.withValues(alpha: borderAlpha),
+            borderStrokeWidth: strokeWidth,
+          ),
+        );
+      }
+    }
+    return result;
   }
 
   Marker _buildClinicMarker(

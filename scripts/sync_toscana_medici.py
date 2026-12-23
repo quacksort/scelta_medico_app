@@ -759,6 +759,211 @@ def save_cache(path: Path, cache: dict[str, Any]) -> None:
     tmp.replace(path)
 
 
+REAL_THOROUGHFARE_RE = re.compile(
+    r"\b(?:VIA|VIALE|V\.LE|PIAZZA|P\.ZZA|P\.ZA|P-ZZA|PIAZZALE|PIAZZETTA|"
+    r"LARGO|L\.GO|CORSO|C\.SO|BORGO|VICOLO|STRADA|LUNGARNO|LUNGOMARE|"
+    r"SALITA|COSTA|CORTE|PARCO|GALLERIA|PASSEGGIATA)\s+",
+    re.IGNORECASE,
+)
+
+TUSCAN_PROVINCE_CODES = {"ar", "fi", "gr", "li", "lu", "ms", "pi", "po", "pt", "si"}
+
+STOP_NOTE_WORDS = {
+    "via", "viale", "vle", "piazza", "pzza", "pza", "piazzale", "piazzetta",
+    "largo", "lgo", "corso", "cso", "borgo", "vicolo", "strada", "lungarno",
+    "lungomare", "loc", "localita", "fraz", "frazione", "fne", "snc", "n",
+    "nr", "num", "civ", "di", "del", "della", "dello", "dei", "degli", "delle",
+    "da", "in", "a", "al", "alla", "sul", "sulla", "e", "ed", "con", "per",
+    "il", "lo", "la", "le", "i", "gli", "un", "una", "co", "c", "o", "presso",
+} | TUSCAN_PROVINCE_CODES
+
+ITALIAN_CONNECTORS = {
+    "di", "del", "della", "dello", "dei", "degli", "delle", "da", "in",
+    "a", "al", "alla", "sul", "sulla", "e", "ed", "con", "per",
+    "il", "lo", "la", "le", "i", "gli", "un", "una",
+}
+
+UPPERCASE_TOKENS = {
+    "usl", "asl", "ausl", "cdc", "cds", "rsa", "cri", "cup", "mmg", "pls",
+    "aft", "sp", "ss", "sr", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii",
+    "ix", "x", "xi", "xii", "xx", "xxi", "xxiii", "xxiv", "xxv", "xxvi",
+}
+
+
+def _strip_accents(s: str) -> str:
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+
+
+def _format_note_casing(s: str) -> str:
+    letters = [c for c in s if c.isalpha()]
+    if not letters:
+        return s
+    upper_ratio = sum(1 for c in letters if c.isupper()) / len(letters)
+    lower_ratio = sum(1 for c in letters if c.islower()) / len(letters)
+    if upper_ratio <= 0.75 and lower_ratio < 1.0:
+        return s
+    words = s.split(" ")
+    lower_keep = ITALIAN_CONNECTORS | {"presso", "c/o", "int.", "loc.", "fraz."}
+    out = []
+    for i, w in enumerate(words):
+        wl = w.lower()
+        al = re.sub(r"[^a-z]", "", _strip_accents(wl))
+        if wl == "c/o":
+            out.append("c/o")
+        elif wl in ("a.p.", "c.r.i.", "p.a.", "r.s.a."):
+            out.append(w.upper())
+        elif al in UPPERCASE_TOKENS and len(al) >= 2:
+            out.append(w.upper())
+        elif i > 0 and wl in lower_keep:
+            out.append(wl)
+        elif "'" in wl:
+            pre, post = wl.split("'", 1)
+            if pre in ("d", "l", "dell", "sull", "all", "nell", "sant"):
+                out.append(f"{pre}'{post.capitalize()}")
+            else:
+                out.append(w.capitalize())
+        else:
+            out.append(w.capitalize())
+    return " ".join(out)
+
+
+def _extract_clean_note(
+    raw_disp: str,
+    base_street: str,
+    normalized: str,
+    comune: str,
+) -> str:
+    import difflib
+
+    ref_text = f"{normalized} {base_street} {comune}"
+    ref_tokens = set(re.findall(r"[a-z0-9]+", _strip_accents(ref_text).lower()))
+    if "piazza" in ref_tokens:
+        ref_tokens.update({"pzza", "pza"})
+    if "viale" in ref_tokens:
+        ref_tokens.add("vle")
+    if "corso" in ref_tokens:
+        ref_tokens.add("cso")
+    if "largo" in ref_tokens:
+        ref_tokens.add("lgo")
+    if "san" in ref_tokens or "santo" in ref_tokens or "santa" in ref_tokens:
+        ref_tokens.add("s")
+    if "localita" in ref_tokens:
+        ref_tokens.add("loc")
+    if "frazione" in ref_tokens:
+        ref_tokens.update({"fraz", "fne"})
+    long_ref = [r for r in ref_tokens if len(r) >= 6]
+
+    rem = raw_disp
+    for target in (normalized, base_street):
+        if not target:
+            continue
+        t_words = re.findall(r"[a-zA-ZÀ-ÿ0-9]+", target)
+        if t_words:
+            pat = r"\b" + r"[\s,./\-–']*".join(re.escape(w) for w in t_words) + r"\b"
+            rem = re.sub(pat, " ", rem, count=1, flags=re.IGNORECASE)
+
+    if comune:
+        rem = re.sub(rf"\b{re.escape(comune.strip())}\b", " ", rem, flags=re.IGNORECASE)
+
+    # Remove parenthesized/trailing Tuscan province codes like "(AR)", "(LU)", ", PI"
+    rem = re.sub(r"\(\s*(?:AR|FI|GR|LI|LU|MS|PI|PO|PT|SI)\s*\)", " ", rem, flags=re.IGNORECASE)
+    rem = re.sub(r",\s*(?:AR|FI|GR|LI|LU|MS|PI|PO|PT|SI)\b", " ", rem, flags=re.IGNORECASE)
+    # Remove standalone "s.n.c." / "n. 12"
+    rem = re.sub(r"\bs\.?\s*n\.?\s*c\.?\b", " ", rem, flags=re.IGNORECASE)
+    rem = re.sub(r"\bn\.?\s*\d+(?:\s*[/\-]\s*[A-Za-z0-9]+)?\b", " ", rem, flags=re.IGNORECASE)
+
+    words = [w for w in re.split(r"\s+", rem) if w]
+    kept: list[str] = []
+    for idx, w in enumerate(words):
+        sub_toks = re.findall(r"[a-z0-9]+", _strip_accents(w).lower())
+        if not sub_toks:
+            continue
+        if w.lower().strip(",;:-") == "c/o":
+            kept.append("c/o")
+            continue
+
+        prev_l = words[idx - 1].lower().strip(".,;:") if idx > 0 else ""
+        next_l = words[idx + 1].lower().strip(".,;:") if idx + 1 < len(words) else ""
+        is_schedule_or_interior = (
+            prev_l in ("int", "interno", "piano", "scala", "q", "quartiere", "lotto", "padiglione", "stanza", "ambulatorio", "e")
+            or next_l in ("lunedì", "lunedi", "martedì", "martedi", "mercoledì", "mercoledi", "giovedì", "giovedi", "venerdì", "venerdi", "sabato", "piano", "e")
+            or "°" in w
+            or "º" in w
+            or ":" in w
+        )
+        # Drop bare house-number tokens (11/A, 10/26, 18-20, 1b/c, 13/R, 128)
+        if not is_schedule_or_interior and re.fullmatch(
+            r"[\-\–/,\.\(]*\d+[A-Za-z]*(?:[/\-][A-Za-z0-9]+)*[\-\–/,\.\)]*",
+            w,
+        ):
+            continue
+        # Strip civic number glued onto the start of a real word (e.g. "128-loc.", "1/B-LOCALITA'")
+        m_glued = re.match(r"^\d+[A-Za-z]*(?:[/\-][A-Za-z0-9]+)*[\-\–,]+([A-Za-zÀ-ÿ].*)$", w)
+        if m_glued and not is_schedule_or_interior:
+            w = m_glued.group(1)
+            sub_toks = re.findall(r"[a-z0-9]+", _strip_accents(w).lower())
+
+        # Keep Italian connectors inside phrases; drop tokens already present in address/comune
+        if len(sub_toks) == 1 and sub_toks[0] in ITALIAN_CONNECTORS:
+            kept.append(w)
+            continue
+        if all(t in ref_tokens for t in sub_toks):
+            continue
+        if len(sub_toks) == 1 and len(sub_toks[0]) >= 6 and long_ref:
+            if difflib.get_close_matches(sub_toks[0], long_ref, n=1, cutoff=0.84):
+                continue
+        kept.append(w)
+
+    out = " ".join(kept)
+    out = re.sub(r"^[\s,;:\-–/\.]+|[\s,;:\-–/\.]+$", "", out)
+    # Strip orphan leading/trailing prepositions and dangling "loc." / "fraz." / "presso"
+    for _ in range(4):
+        out = re.sub(
+            r"\b(?:loc\.?|localit[aà]|fraz\.?|frazione|presso|c/o|di|del|della|dello|dei|degli|delle|in|a|al|alla|e|ed|il|lo|la|le)\s*$",
+            "",
+            out,
+            flags=re.IGNORECASE,
+        ).strip(" ,;:-–/.")
+        out = re.sub(
+            r"^(?:di|del|della|dello|dei|degli|delle|e|ed)\b",
+            "",
+            out,
+            flags=re.IGNORECASE,
+        ).strip(" ,;:-–/.")
+
+    # Normalize "loc.X" -> "Loc. X"
+    out = re.sub(r"\b(loc|fraz)\.([A-Za-zÀ-ÿ])", r"\1. \2", out, flags=re.IGNORECASE)
+
+    # Strip wrapping outer parentheses when the entire note is inside one pair
+    while out.startswith("(") and out.endswith(")") and out.count("(") == 1 and out.count(")") == 1:
+        out = out[1:-1].strip()
+    if out.count("(") > out.count(")"):
+        out = out.lstrip("(").strip() if out.startswith("(") and ")" not in out else out + ")"
+    elif out.count(")") > out.count("("):
+        out = out.rstrip(")").strip()
+
+    # Collapse duplicated consecutive phrases like "(Casa della Salute) Casa della Salute"
+    m_dup = re.fullmatch(r"\(?(.{5,}?)\)?\s+\1", out, flags=re.IGNORECASE)
+    if m_dup:
+        out = m_dup.group(1).strip()
+
+    out = re.sub(r"\s*[-–]\s*[-–]\s*", " - ", out)
+    out = re.sub(r"\s+", " ", out).strip(" ,;:-–/")
+
+    meaningful = [
+        t
+        for t in re.findall(r"[a-z0-9]+", _strip_accents(out).lower())
+        if t not in STOP_NOTE_WORDS
+    ]
+    if not meaningful or len("".join(meaningful)) < 2:
+        return ""
+    if all(t in ref_tokens for t in meaningful):
+        return ""
+
+    return _format_note_casing(out)
+
+
 def split_normalized_and_note(
     ubicazione: str,
     comune: str,
@@ -768,24 +973,27 @@ def split_normalized_and_note(
     Returns (indirizzoNormalizzato, noteIndirizzo).
     Shows a clean Title Case street+number while preserving any extra useful words
     from ESTAR (e.g. 'Torretta', 'Casa della Salute A.P.', 'c/o Assomedica', 'CDC',
-    '1° e 3° mercoledì del mese').
+    '1° e 3° mercoledì del mese') without leaking civic numbers or duplicated town names.
     """
     raw_disp = clean_address_for_display(ubicazione, comune)
     variants = extract_street_variants(ubicazione, comune)
     base_street = variants[0] if variants else raw_disp
 
-    # Use override's fixedAddress as normalized street if it looks like a street address
-    # (not just a bare frazione/hamlet fallback when raw already had a street)
+    # Use override's fixedAddress when it has a real thoroughfare prefix OR when the raw ESTAR
+    # entry didn't have a real street (e.g. bare hamlet or facility-only entry).
     chosen = base_street
     if override and override.get("fixedAddress"):
         ov_addr = clean_address_for_display(str(override["fixedAddress"]), comune)
-        ov_has_street = any(h in (ov_addr.upper() + " ") for h in STREET_HINTS)
-        base_has_street = any(h in (base_street.upper() + " ") for h in STREET_HINTS)
+        ov_has_street = bool(REAL_THOROUGHFARE_RE.search(ov_addr))
+        base_has_street = bool(REAL_THOROUGHFARE_RE.search(base_street))
         if ov_has_street or not base_has_street:
             chosen = ov_addr
 
     normalized = title_case_it(chosen) if chosen else title_case_it(raw_disp)
-    # Keep short initial groups ("M.P.") and house-number suffixes ("33/R", "12/A") uppercase
+    # Never leave a bare single-word hamlet name without context
+    if normalized and " " not in normalized.strip():
+        normalized = f"Località {normalized}"
+    # Keep short initial groups ("M.P."), Roman numerals ("XX", "XXV"), and house suffixes ("33/R") uppercase
     normalized = re.sub(
         r"\b([A-Za-z]\.(?:\s*[A-Za-z]\.)*)",
         lambda m: m.group(1).upper(),
@@ -797,34 +1005,7 @@ def split_normalized_and_note(
         normalized,
     )
 
-    # Extract any meaningful leftover note from raw_disp not already in normalized or comune
-    rem = raw_disp
-    if base_street:
-        # Remove the street prefix/base from the raw display text
-        idx = rem.lower().find(base_street.lower())
-        if idx >= 0:
-            rem = (rem[:idx] + " " + rem[idx + len(base_street) :]).strip()
-        else:
-            # Token-wise removal of street + house number tokens when punctuation differed
-            norm_tokens = set(re.findall(r"[a-z0-9]+", norm_text(base_street).lower()))
-            norm_tokens.update(re.findall(r"[a-z0-9]+", norm_text(comune).lower()))
-            kept_words = []
-            for tok in re.split(r"\s+", rem):
-                alnum = re.sub(r"[^a-z0-9]", "", tok.lower())
-                if alnum and alnum not in norm_tokens:
-                    kept_words.append(tok)
-            rem = " ".join(kept_words)
-
-    # Strip duplicated comune name and leading/trailing punctuation
-    if comune:
-        rem = re.sub(rf"\b{re.escape(comune.strip())}\b", "", rem, flags=re.IGNORECASE)
-    rem = re.sub(r"^[\s,;:\-–/()]+|[\s,;:\-–/()]+$", "", rem)
-    rem = re.sub(r"\s+", " ", rem).strip()
-
-    # Drop purely trivial leftovers (e.g. just "N." or single punctuation/letters)
-    if len(re.sub(r"[^A-Za-z0-9]", "", rem)) < 2:
-        rem = ""
-
+    rem = _extract_clean_note(raw_disp, base_street, normalized, comune)
     return normalized, rem
 
 
@@ -836,9 +1017,12 @@ def title_case_it(s: str) -> str:
     out = []
     for i, w in enumerate(parts):
         wl = w.lower()
-        if "'" in wl:
+        al = re.sub(r"[^a-z]", "", _strip_accents(wl))
+        if al in UPPERCASE_TOKENS and (len(al) >= 2 or (al == "i" and i > 0)):
+            out.append(w.upper())
+        elif "'" in wl:
             pre, post = wl.split("'", 1)
-            out.append(f"{pre}'{post.capitalize()}" if pre in ("d", "l", "dell", "sull", "all", "nell") else w.capitalize())
+            out.append(f"{pre}'{post.capitalize()}" if pre in ("d", "l", "dell", "sull", "all", "nell", "sant") else w.capitalize())
         elif i > 0 and wl in lower_words:
             out.append(wl)
         else:
