@@ -401,6 +401,7 @@ class _ResultsSummaryStrip extends StatelessWidget {
     final offices = state.filteredOffices.length;
     final doctors = state.uniqueDoctorsCount;
     final hasLoc = state.userLocation != null;
+    final updatedAt = state.dataset?.generatedAt;
 
     return Semantics(
       liveRegion: true,
@@ -438,6 +439,16 @@ class _ResultsSummaryStrip extends StatelessWidget {
                 ),
               ],
             ),
+            if (updatedAt != null) ...[
+              const SizedBox(height: 2),
+              Text(
+                'Dati aggiornati al ${ExternalActions.formatDateIt(updatedAt)}',
+                style: const TextStyle(
+                  fontSize: 11.5,
+                  color: AppTheme.textMuted,
+                ),
+              ),
+            ],
             if (!hasLoc) ...[
               const SizedBox(height: 6),
               Container(

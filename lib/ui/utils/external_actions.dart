@@ -90,7 +90,7 @@ class ExternalActions {
     final m = local.month.toString().padLeft(2, '0');
     final h = local.hour.toString().padLeft(2, '0');
     final min = local.minute.toString().padLeft(2, '0');
-    return '$d/$m/${local.year} alle $h:$min';
+    return '$d/$m/${local.year} $h:$min';
   }
 
   static String summarizeSchedule(Ambulatorio a) {
