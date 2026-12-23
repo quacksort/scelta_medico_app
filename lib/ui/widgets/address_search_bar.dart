@@ -256,7 +256,7 @@ class _AddressSearchBarState extends State<AddressSearchBar> {
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 shrinkWrap: true,
                 itemCount: _suggestions.length,
-                separatorBuilder: (_, __) => const Divider(height: 1),
+                separatorBuilder: (context, index) => const Divider(height: 1),
                 itemBuilder: (context, index) {
                   final s = _suggestions[index];
                   return ListTile(

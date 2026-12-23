@@ -538,7 +538,7 @@ class _OfficesListView extends StatelessWidget {
       controller: scrollController,
       padding: const EdgeInsets.fromLTRB(14, 2, 14, 24),
       itemCount: items.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 10),
+      separatorBuilder: (context, index) => const SizedBox(height: 10),
       itemBuilder: (context, index) {
         final entry = items[index];
         final isSelected = state.selectedClinic?.locationKey ==
