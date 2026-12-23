@@ -108,8 +108,12 @@ class AppStrings {
         'Tip: long-press anywhere on the map to manually drop or adjust your reference home pin.',
       );
   String get officialPortalNote => _t(
-        'Per confermare ufficialmente il cambio medico usa il portale regionale con SPID/CIE/CNS.',
-        'To officially switch doctors, use the Regione Toscana portal with SPID/CIE/CNS.',
+        'Progetto civico indipendente e open-source (licenza MIT), non affiliato a Regione Toscana o ESTAR. Per confermare ufficialmente il cambio medico usa il portale regionale con SPID/CIE/CNS.',
+        'Independent open-source civic project (MIT license), not affiliated with Regione Toscana or ESTAR. To officially switch doctors, use the Regione Toscana portal with SPID/CIE/CNS.',
+      );
+  String get licensesAttribution => _t(
+        'Mappa e geocodifica: © OpenStreetMap contributors (ODbL). Confini AUSL: ISTAT (via openpolis/geojson-italy), licenza CC BY 4.0.',
+        'Map & geocoding: © OpenStreetMap contributors (ODbL). AUSL borders: ISTAT (via openpolis/geojson-italy), CC BY 4.0.',
       );
   String get contactsAndReportsTitle =>
       _t('Contatti e segnalazioni', 'Contact & bug reports');

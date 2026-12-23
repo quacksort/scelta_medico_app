@@ -8,6 +8,7 @@
 .env.*
 !.env.example
 data/estar_raw_cache.json
+press_kit/
 .atom/
 .buildlog/
 .history

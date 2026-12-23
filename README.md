@@ -1,14 +1,18 @@
 # Scelta Medico Toscana
 
-App Flutter (Mobile + Web) per cercare **Medici di Medicina Generale (MMG)** e **Pediatri di Libera Scelta (PLS)** in tutta la **Toscana** (AUSL Toscana Centro, Nord-Ovest e Sud-Est) su mappa interattiva e ordinarli per distanza dal proprio indirizzo.
+**Live Web App:** https://quacksort.github.io/scelta_medico_app/
+
+App Flutter (Web + Mobile, **Italiano / English**) per cercare **Medici di Medicina Generale (MMG)** e **Pediatri di Libera Scelta (PLS)** in tutta la **Toscana** (AUSL Toscana Centro, Nord-Ovest e Sud-Est) su mappa interattiva e ordinarli per distanza dal proprio indirizzo.
+
+> **Nota:** Progetto civico indipendente e open-source (licenza MIT), non affiliato a Regione Toscana o ESTAR. Per confermare ufficialmente il cambio medico utilizza il [Portale Cambio Medico della Regione Toscana](https://cambiomedico.sanita.toscana.it/portale/scrivania) con SPID/CIE/CNS.
 
 ## Funzionalità
-- **Copertura regionale completa:** ~2.500 medici e tutti i relativi ambulatori da **ESTAR ADIBA**.
-- **Ricerca indirizzo + GPS:** Autocompletamento indirizzi OpenStreetMap (Photon + fallback Nominatim, senza chiavi API) e pulsante GPS "Vicino a me".
+- **Copertura regionale al 100%:** 2.538 medici e 4.104 ambulatori da **ESTAR ADIBA**, tutti geocodificati a livello di indirizzo/strada/frazione.
+- **Ricerca indirizzo + GPS + long-press sulla mappa:** Autocompletamento indirizzi OpenStreetMap (Photon + fallback Nominatim, senza chiavi API), pulsante GPS e possibilità di tenere premuto sulla mappa per impostare manualmente la posizione di riferimento.
 - **Filtro "Entro N km":** Preset rapidi (`1 / 2 / 5 / 10 / 20 km`) + input numerico personalizzato, con cerchio di raggio visibile sulla mappa e ordinamento dal più vicino.
-- **Filtri completi:** Solo medici con posti disponibili (`scelte_disponibili > 0`), MMG / Pediatri, USL, Comune, ricerca testuale (nome, ambito, AFT, via), giorno della settimana, fascia oraria (mattina / pomeriggio) e solo accesso libero (senza appuntamento).
-- **Mappa con clustering e studi condivisi:** I pin raggruppano più medici presenti allo stesso indirizzo e mostrano orari settimanali, contatti cliccabili, link diretto a **Google Maps** e al portale regionale **Cambio Medico**.
-- **Layout responsive:** Mappa full-screen con bottom sheet trascinabile su mobile; vista split lista + mappa su web/desktop.
+- **Filtri completi:** MMG / Pediatri, Solo disponibili (`scelte_disponibili > 0`), selezione multipla di singoli medici, AUSL (con confini territoriali sulla mappa), Comune, ricerca testuale (nome, ambito, AFT, via), giorno della settimana, fascia oraria e solo accesso libero.
+- **Mappa accessibile con clustering e studi condivisi:** Pin con colori e forme distinguibili, orari settimanali, telefoni italiani normalizzati e cliccabili, link diretto a **Google Maps** e segnalazione errori per singolo ambulatorio.
+- **Bilingue (IT / EN) e responsive:** Cambio lingua istantaneo; mappa full-screen con bottom sheet trascinabile su mobile e vista split su desktop.
 
 ## Pipeline dati a costo \$0 (Option A)
 
@@ -40,7 +44,12 @@ flutter run -d chrome   # oppure su Android / iOS / Linux
 Per puntare a un JSON aggiornato ospitato altrove su build mobile:
 
 ```bash
-flutter run --dart-define=DATA_URL=https://<tuo-utente>.github.io/<repo>/toscana_medici.json
+flutter run --dart-define=DATA_URL=https://quacksort.github.io/scelta_medico_app/toscana_medici.json
 ```
 
-*(Il vecchio prototipo originale è conservato nel branch Git `legacy-prototype`.)*
+## Licenze, fonti dati e contatti
+- **Codice sorgente:** rilasciato con [Licenza MIT](LICENSE).
+- **Dati medici e ambulatori:** fonte pubblica ESTAR ADIBA (Regione Toscana), aggiornata automaticamente ogni giorno.
+- **Mappa e geocodifica:** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (licenza **ODbL 1.0**).
+- **Confini territoriali AUSL Toscana:** derivati dai confini comunali ufficiali **ISTAT** (tramite `openpolis/geojson-italy`), licenza **CC BY 4.0**.
+- **Contatti e segnalazioni:** [quacksort@gmail.com](mailto:quacksort@gmail.com) o [GitHub Issues](https://github.com/quacksort/scelta_medico_app/issues).

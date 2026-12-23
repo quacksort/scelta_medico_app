@@ -133,6 +133,12 @@ class _HomeScreenState extends State<HomeScreen>
                   style: const TextStyle(
                       fontSize: 12.5, color: Color(0xFF64748B)),
                 ),
+                const SizedBox(height: 8),
+                Text(
+                  s.licensesAttribution,
+                  style: const TextStyle(
+                      fontSize: 12, color: Color(0xFF64748B)),
+                ),
                 const SizedBox(height: 14),
                 const Divider(height: 1),
                 const SizedBox(height: 12),
