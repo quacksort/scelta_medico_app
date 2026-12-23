@@ -1,3 +1,2395 @@
 {
-  "_comment": "Manual or AI-verified fixes for messy ESTAR addresses. Key is 'COMUNE||RAW UBICAZIONE' (uppercase) or normalized cache key. Entries here always take priority over automatic OSM geocoding and are never overwritten."
+  "_comment": "Manual or AI-verified fixes for messy ESTAR addresses. Key is 'COMUNE||RAW UBICAZIONE' (uppercase) or normalized cache key. Entries here always take priority over automatic OSM geocoding and are never overwritten.",
+  "AREZZO||CASA DELLA SALUTE GUADAGNOLI VIA XXV APRILE 18": {
+    "fixedAddress": "Via XXV Aprile 18",
+    "lat": 43.456469,
+    "lon": 11.884,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed Casa della Salute Guadagnoli prefix"
+  },
+  "AREZZO||CASA DELLA SALUTE VIA XXV APRILE 18": {
+    "fixedAddress": "Via XXV Aprile 18",
+    "lat": 43.456469,
+    "lon": 11.884,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed Casa della Salute prefix"
+  },
+  "AREZZO||LOCALITA' QUARATA": {
+    "fixedAddress": "Quarata",
+    "lat": 43.500341,
+    "lon": 11.823983,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Normalized to locality name removing center prefix"
+  },
+  "AREZZO||VIA DONIZETTI LOCALITA SAN LEO 8": {
+    "fixedAddress": "Via Donizetti 8, San Leo",
+    "lat": 43.475844,
+    "lon": 11.840304,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted street and locality San Leo"
+  },
+  "BAGNO A RIPOLI||VIA F.LLI ORSI 19": {
+    "fixedAddress": "Via Fratelli Orsi 19",
+    "lat": 43.752608,
+    "lon": 11.32054,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Expanded F.lli to Fratelli."
+  },
+  "BAGNO A RIPOLI||VIA F.LLI ORSI 21": {
+    "fixedAddress": "Via Fratelli Orsi 21",
+    "lat": 43.75258,
+    "lon": 11.320581,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Expanded F.lli to Fratelli."
+  },
+  "BAGNO A RIPOLI||VIA F.LLI ORSI 39": {
+    "fixedAddress": "Via Fratelli Orsi 39",
+    "lat": 43.753345,
+    "lon": 11.32214,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded F.lli to Fratelli."
+  },
+  "BARBERINO TAVARNELLE||VIA CASE PERIFERICHE . LOCALITA MARCIALLA": {
+    "fixedAddress": "Via Case Periferiche",
+    "lat": 43.576712,
+    "lon": 11.141724,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Retained locality Marcialla context if needed, removed s.n.c."
+  },
+  "BARGA||FORNACI DI BARGA - FORNACI DI BARGA VIA DELLA REPUBBLICA N. 92": {
+    "fixedAddress": "Via della Repubblica 92",
+    "lat": 44.048157,
+    "lon": 10.473155,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed repeated frazione prefix Fornaci di Barga."
+  },
+  "BIBBIENA||PARTINA": {
+    "fixedAddress": "Partina",
+    "lat": 43.750079,
+    "lon": 11.822817,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Converted hamlet name to bare locality."
+  },
+  "BIBBONA||VIA 2 GIUGNO": {
+    "fixedAddress": "Via 2 Giugno",
+    "lat": 43.270434,
+    "lon": 10.543732,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized street name."
+  },
+  "BIBBONA||VIA 2 GIUGNO N 4 LOCALITA' LA CALIFORNIA": {
+    "fixedAddress": "Via 2 Giugno 4",
+    "lat": 43.270434,
+    "lon": 10.543732,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed Località La California or kept as street name."
+  },
+  "BIENTINA||PIAZZA V EMANUELE II N 31": {
+    "fixedAddress": "Piazza Vittorio Emanuele II 31",
+    "lat": 43.710133,
+    "lon": 10.61915,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded V Emanuele II to Vittorio Emanuele II"
+  },
+  "BORGO A MOZZANO||VALDOTTAVO, VIA SILVIO FERRI N. 1/BIS": {
+    "fixedAddress": "Via Silvio Ferri 1/Bis",
+    "lat": 43.941097,
+    "lon": 10.477229,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included Valdottavo locality context in address components if needed, cleaned prefix"
+  },
+  "BORGO SAN LORENZO||C/O CRS VIA TASSAIA 19 - POLCANTO": {
+    "fixedAddress": "Via Tassaia 19",
+    "lat": 43.898583,
+    "lon": 11.347862,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed c/o CRS and included Polcanto hamlet"
+  },
+  "BUCINE||BUCINE": {
+    "fixedAddress": "Via San Salvatore 15",
+    "lat": 43.476387,
+    "lon": 11.605401,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed Casa della Salute facility prefix"
+  },
+  "BUCINE||CASA DELLA SALUTE BUCINE VIA S.SALVATORE 15": {
+    "fixedAddress": "Via San Salvatore 15",
+    "lat": 43.476387,
+    "lon": 11.605401,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed Casa della Salute facility prefix"
+  },
+  "BUCINE||LEVANE VIA XIV LUGLIO": {
+    "fixedAddress": "Via XIV Luglio",
+    "lat": 43.497184,
+    "lon": 11.619176,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Levane locality street without number"
+  },
+  "BUCINE||VIA 1 MAGGIO 2/C, LOCALITA BADIA AGNANO": {
+    "fixedAddress": "Via 1 Maggio 2/C",
+    "lat": 43.435396,
+    "lon": 11.655563,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included Badia Agnano locality"
+  },
+  "BUCINE||VIA GIUSEPPE VERDI 10 MERCATALE VALDARNO": {
+    "fixedAddress": "Via Giuseppe Verdi 10",
+    "lat": 43.479424,
+    "lon": 11.563656,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included Mercatale Valdarno locality"
+  },
+  "BUCINE||VIA SAN SALVATORE 15": {
+    "fixedAddress": "Via San Salvatore 15",
+    "lat": 43.476387,
+    "lon": 11.605401,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized street address"
+  },
+  "BUCINE||VIA TRIESTE 25": {
+    "fixedAddress": "Via Trieste 25",
+    "lat": 43.41168,
+    "lon": 11.599805,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included Ambra locality"
+  },
+  "BUCINE||VIA TRIESTE 25 LOCALITA AMBRA": {
+    "fixedAddress": "Via Trieste 25",
+    "lat": 43.41168,
+    "lon": 11.599805,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized Ambra locality reference"
+  },
+  "BUCINE||VIA VERDI 10 MERCATALE V.NO": {
+    "fixedAddress": "Via Verdi 10",
+    "lat": 43.479424,
+    "lon": 11.563656,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized Mercatale Valdarno reference"
+  },
+  "BUTI||VIA G N BERNARDINI 17": {
+    "fixedAddress": "Via Gino Natale Bernardini 17",
+    "lat": 43.727997,
+    "lon": 10.604931,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded initials G N"
+  },
+  "BUTI||VIA GINO NATALE BERNARDINI 11 LE CROCI DI": {
+    "fixedAddress": "Via Gino Natale Bernardini 11",
+    "lat": 43.727997,
+    "lon": 10.604931,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized Le Croci di Buti"
+  },
+  "BUTI||VIA GINO NATALE BERNARDINI 17 LOCALITÀ LE CROCI": {
+    "fixedAddress": "Via Gino Natale Bernardini 17",
+    "lat": 43.727997,
+    "lon": 10.604931,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized locality"
+  },
+  "BUTI||VIA GN BERNARDINI 26 LA CROCE DI": {
+    "fixedAddress": "Via Gino Natale Bernardini 26",
+    "lat": 43.727997,
+    "lon": 10.604931,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized GN to Gino Natale and La Croce di Buti"
+  },
+  "BUTI||VIA XX SETTEMBRE 33": {
+    "fixedAddress": "Via XX Settembre 33",
+    "lat": 43.727184,
+    "lon": 10.587458,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standard street format"
+  },
+  "CALCINAIA||PRO ASSISTENZA CALCINAIA VIA DEI MARTIRI 11/B": {
+    "fixedAddress": "Via dei Martiri 11/B",
+    "lat": 43.695555,
+    "lon": 10.61843,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix"
+  },
+  "CALCINAIA||VIA T. ROMAGN. 131 FORNACETTE": {
+    "fixedAddress": "Via Tosco Romagnola 131",
+    "lat": 43.67047,
+    "lon": 10.582119,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded T. ROMAGN. and Fornacette"
+  },
+  "CALCINAIA||VIA TOSCO ROMAGNOLA 131 FORNAC": {
+    "fixedAddress": "Via Tosco Romagnola 131",
+    "lat": 43.67047,
+    "lon": 10.582119,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded Fornac abbreviation"
+  },
+  "CALCI||O. VIA BROGIOTTI 26": {
+    "fixedAddress": "Via Oberdan Brogiotti 26",
+    "lat": 43.73129,
+    "lon": 10.518701,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Matched to Brogiotti standard name in Calci"
+  },
+  "CALCI||VIA BROGIOTTI 27 DISTRET.": {
+    "fixedAddress": "Via Oberdan Brogiotti 27",
+    "lat": 43.73129,
+    "lon": 10.518701,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed district prefix"
+  },
+  "CALCI||VIA DON MINZONI 166": {
+    "fixedAddress": "Via Don Minzoni 166",
+    "lat": 43.73641,
+    "lon": 10.52142,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Castelmaggiore note ignored as municipality is Calci"
+  },
+  "CALCI||VIA OBERDAN BROGIOTTI 26": {
+    "fixedAddress": "Via Oberdan Brogiotti 26",
+    "lat": 43.73129,
+    "lon": 10.518701,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed c/o Distretto sanitario"
+  },
+  "CALCI||VIA POGGIO DELLA PROPOSITURA18": {
+    "fixedAddress": "Via Poggio della Propositura 18",
+    "lat": 43.725199,
+    "lon": 10.514409,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Added space and normalized street name"
+  },
+  "CALCI||VIA POGGIO PROPOSITURA 18": {
+    "fixedAddress": "Via Poggio della Propositura 18",
+    "lat": 43.725199,
+    "lon": 10.514409,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Standardized to Poggio della Propositura"
+  },
+  "CAMAIORE||LOCALITA' PEDONA (EX SCUOLE ELEMENT": {
+    "fixedAddress": "Pedona",
+    "lat": 43.923555,
+    "lon": 10.296129,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Converted localita into hamlet name"
+  },
+  "CAMAIORE||VIA F.LLI ROSSELLI 2 LIDO": {
+    "fixedAddress": "Via Fratelli Rosselli 2",
+    "lat": 43.896289,
+    "lon": 10.248337,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded abbreviations and removed facility suffix"
+  },
+  "CAMPAGNATICO||IV NOVEMBRE LOCALITA MONTORSAIO": {
+    "fixedAddress": "Montorsaio",
+    "lat": 42.890472,
+    "lon": 11.204492,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Extracted hamlet name from street and locality"
+  },
+  "CAMPAGNATICO||PIAZZA DELLA REPUBBLICA 13": {
+    "fixedAddress": "Piazza della Repubblica 13",
+    "lat": 42.799019,
+    "lon": 11.25203,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed locality suffix for cleaner address"
+  },
+  "CAMPAGNATICO||STRADA PROVINCIALE S. ANTONIO DISTRETTO": {
+    "fixedAddress": "Strada Provinciale Sant'Antonio",
+    "lat": 42.817307,
+    "lon": 11.264267,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed district suffix"
+  },
+  "CAMPO NELL'ELBA||SAN PIERO IN CAMPO S.PIERO VIA DELLA CHIUSA 43": {
+    "fixedAddress": "Via della Chiusa",
+    "lat": 42.752442,
+    "lon": 10.210406,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted street name from complex entry"
+  },
+  "CAMPORGIANO||LOCALITA' GROTTO 1": {
+    "fixedAddress": "Grotto",
+    "lat": 44.159007,
+    "lon": 10.335261,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Converted localita into hamlet name"
+  },
+  "CAMPORGIANO||VIA VECCHIACCHI N.2": {
+    "fixedAddress": "Via Vecchiacchi 2",
+    "lat": 44.15909,
+    "lon": 10.33077,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Cleaned up abbreviation"
+  },
+  "CANTAGALLO||VIA SAN LORENZO 14": {
+    "fixedAddress": "Via San Lorenzo 14",
+    "lat": 43.985645,
+    "lon": 11.130764,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed hamlet suffix"
+  },
+  "CAPALBIO||VIA NUOVA DISTRETTO ASL": {
+    "fixedAddress": "Via Nuova",
+    "lat": 42.454515,
+    "lon": 11.420295,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed ASL district suffix"
+  },
+  "CAPALBIO||VIA TORINO 3": {
+    "fixedAddress": "Via Torino 3",
+    "lat": 42.424479,
+    "lon": 11.417813,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed hamlet suffix"
+  },
+  "CAPANNOLI||VIA VOLTERRANA 62": {
+    "fixedAddress": "Via Volterrana 62",
+    "lat": 43.58029,
+    "lon": 10.68277,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized street and number"
+  },
+  "CAPANNOLI||VIA VOLTERRANA 63": {
+    "fixedAddress": "Via Volterrana 63",
+    "lat": 43.58029,
+    "lon": 10.68277,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized street and number"
+  },
+  "CAPANNORI||CAPANNORI VIA DEL POPOLO N. 25/A": {
+    "fixedAddress": "Via del Popolo 25/A",
+    "lat": 43.849119,
+    "lon": 10.571351,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed redundant comune name and normalized street and number"
+  },
+  "CAPANNORI||CENTRO MEDICO LE VILLE - VIA VILLE 128 - LAMMARI": {
+    "fixedAddress": "Via Ville 128",
+    "lat": 43.883466,
+    "lon": 10.591513,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix Centro Medico Le Ville, normalized street, number, and hamlet Lammari"
+  },
+  "CAPOLIVERI||PIAZZA DEL CAVATORE AMBULATORIO COMUNALE": {
+    "fixedAddress": "Piazza del Cavatore",
+    "lat": 42.742857,
+    "lon": 10.380579,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility description, retained piazza as address"
+  },
+  "CAPOLONA||VIA MARCONI 8": {
+    "fixedAddress": "Via Marconi 8",
+    "lat": 43.563668,
+    "lon": 11.856006,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized street and number"
+  },
+  "CAPRAIA E LIMITE||VIA A.NEGRO 9": {
+    "fixedAddress": "Via A. Negro 9",
+    "lat": 43.745104,
+    "lon": 10.978142,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed Casa della Salute and c/o, normalized street and number"
+  },
+  "CAPRESE MICHELANGELO||CASA DELLA SALUTE VIA IL CERRO 121": {
+    "fixedAddress": "Via il Cerro 121",
+    "lat": 43.640726,
+    "lon": 11.987349,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed Casa della Salute prefix, normalized street and number"
+  },
+  "CARMIGNANO||VIA N. MACHIAVELLI 9/C": {
+    "fixedAddress": "Via Niccolò Machiavelli 9/C",
+    "lat": 43.793954,
+    "lon": 11.060285,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded N. to Niccolò, separated hamlet Comeana"
+  },
+  "CARRARA||AVENZA - VIA FARINI 62": {
+    "fixedAddress": "Via Luigi Carlo Farini 62",
+    "lat": 44.047568,
+    "lon": 10.061494,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed Avenza locality prefix, expanded Farini to Luigi Carlo Farini (or left as Farini)"
+  },
+  "CARRARA||BEDIZZANO": {
+    "fixedAddress": "Bedizzano",
+    "lat": 44.078899,
+    "lon": 10.124143,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Hamlet name only, removed house number context"
+  },
+  "CARRARA||BERGIOLA": {
+    "fixedAddress": "Bergiola",
+    "lat": 44.067087,
+    "lon": 10.124116,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Hamlet name only"
+  },
+  "CARRARA||CODENA - VIA BEDIZZANO 7/A": {
+    "fixedAddress": "Via Bedizzano 7/A",
+    "lat": 44.07689,
+    "lon": 10.119562,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed Codena locality prefix, capitalized street number"
+  },
+  "CARRARA||LOCALITA STADIO": {
+    "fixedAddress": "Via Piave 1",
+    "lat": 44.064024,
+    "lon": 10.077399,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed LOC.STADIO prefix, normalized house number 1B/C to 1"
+  },
+  "CARRARA||MARINA DI CARRARA - VIA INGLOSTADT 3": {
+    "fixedAddress": "Via Ingolstadt 3",
+    "lat": 44.039018,
+    "lon": 10.039249,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed Marina di Carrara prefix"
+  },
+  "CARRARA||VIA INGLOSTADT 3": {
+    "fixedAddress": "Via Ingolstadt 3",
+    "lat": 44.039018,
+    "lon": 10.039249,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Standardized street name and number"
+  },
+  "CARRARA||VIA INGLOSTADT 3 MARINA DI": {
+    "fixedAddress": "Via Ingolstadt 3",
+    "lat": 44.039018,
+    "lon": 10.039249,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed Marina di Carrara suffix"
+  },
+  "CASCIANA TERME LARI||PERIGNANO VIA GRAMSCI 185": {
+    "fixedAddress": "Via Antonio Gramsci 185",
+    "lat": 43.605156,
+    "lon": 10.59473,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Added Perignano hamlet context to street, expanded Gramsci"
+  },
+  "CASCIANA TERME LARI||VIA D. ALIGHIERI 9 CASC. TERME": {
+    "fixedAddress": "Via Dante Alighieri 9",
+    "lat": 43.524594,
+    "lon": 10.620601,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded D. Alighieri to Dante Alighieri, expanded CASC. TERME to Casciana Terme"
+  },
+  "CASCINA||VIA F DE ANDRÈ 43": {
+    "fixedAddress": "Via Fabrizio De Andrè 43",
+    "lat": 43.685967,
+    "lon": 10.500193,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded F De Andrè to Fabrizio De Andrè"
+  },
+  "CASCINA||VIA TOSCOMAGNOLA 1082 SAN FREDIANO A SETTIMO": {
+    "fixedAddress": "Via Tosco Romagnola 1082",
+    "lat": 43.692628,
+    "lon": 10.45632,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Corrected spelling to Tosco Romagnola, included San Frediano a Settimo context"
+  },
+  "CASCINA||VIA TOSCOROMAGNOLA 1082": {
+    "fixedAddress": "Via Tosco Romagnola 1082",
+    "lat": 43.692628,
+    "lon": 10.45632,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Corrected spelling to Via Tosco Romagnola 1082"
+  },
+  "CASCINA||VIA TOSCOROMAGNOLA 1987": {
+    "fixedAddress": "Via Tosco Romagnola 1987",
+    "lat": 43.692628,
+    "lon": 10.45632,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized street name and capitalization"
+  },
+  "CASCINA||VIA TOSCOROMAGNOLA 2115": {
+    "fixedAddress": "Via Tosco Romagnola 2115",
+    "lat": 43.687,
+    "lon": 10.48461,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Standardized street name and capitalization"
+  },
+  "CASCINA||VIA TOSCOROMAGNOLA 2155": {
+    "fixedAddress": "Via Tosco Romagnola 2155",
+    "lat": 43.692628,
+    "lon": 10.45632,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized street name and capitalization"
+  },
+  "CASCINA||VIA TOSCOROMAGNOLA 2155 A": {
+    "fixedAddress": "Via Tosco Romagnola 2155/A",
+    "lat": 43.692628,
+    "lon": 10.45632,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Added slash to house number/sub-unit"
+  },
+  "CASCINA||VIA TOSCOROMAGNOLA 2155 VISIGNANO": {
+    "fixedAddress": "Via Tosco Romagnola 2155",
+    "lat": 43.692628,
+    "lon": 10.45632,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed frazione suffix as street address is primary"
+  },
+  "CASCINA||VIA TOSCOROMAGNOLA 2155/A NAVACCHIO": {
+    "fixedAddress": "Via Tosco Romagnola 2155/A",
+    "lat": 43.692628,
+    "lon": 10.45632,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed locality suffix Navacchio"
+  },
+  "CASCINA||VIA TOSCOROMAGNOLA 2155/A VISIGNANO": {
+    "fixedAddress": "Via Tosco Romagnola 2155/A",
+    "lat": 43.692628,
+    "lon": 10.45632,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed frazione suffix Visignano"
+  },
+  "CASCINA||VIA TOSCOROMAGNOLA 2280/D": {
+    "fixedAddress": "Via Tosco Romagnola 2280/D",
+    "lat": 43.692628,
+    "lon": 10.45632,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized street name and capitalization"
+  },
+  "CASCINA||VIA TOSCOROMAGNOLA 917": {
+    "fixedAddress": "Via Tosco Romagnola 917",
+    "lat": 43.692628,
+    "lon": 10.45632,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed c/o facility prefix"
+  },
+  "CASCINA||VIA TOSCOROMAGNOLA 927": {
+    "fixedAddress": "Via Tosco Romagnola 927",
+    "lat": 43.692628,
+    "lon": 10.45632,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized street name and capitalization"
+  },
+  "CASCINA||VIA TOSCOROMAGNOLA 927 SAN FREDIANO": {
+    "fixedAddress": "Via Tosco Romagnola 927",
+    "lat": 43.692628,
+    "lon": 10.45632,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Cleaned duplicate frazione suffix"
+  },
+  "CASCINA||VIATOSCOROMAGNOLA 2155": {
+    "fixedAddress": "Via Tosco Romagnola 2155",
+    "lat": 43.692628,
+    "lon": 10.45632,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Fixed spacing in street prefix"
+  },
+  "CASCINA||VLALE COMASCHI 46": {
+    "fixedAddress": "Viale Comaschi 46",
+    "lat": 43.675597,
+    "lon": 10.549453,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded Vlale to Viale and removed c/o prefix"
+  },
+  "CASOLE D'ELSA||LOCALITÀ MENSANO": {
+    "fixedAddress": "Mensano",
+    "lat": 43.300959,
+    "lon": 11.054853,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Extracted locality name"
+  },
+  "CASOLE D'ELSA||VIA DELLA SUVERA 2": {
+    "fixedAddress": "Via della Suvera 2",
+    "lat": 43.310426,
+    "lon": 11.136799,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed frazione PievESCOLA suffix"
+  },
+  "CASTAGNETO CARDUCCI||PIAZZA EUROPA": {
+    "fixedAddress": "Piazza Europa",
+    "lat": 43.170088,
+    "lon": 10.566937,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix 'Casa della Salute'"
+  },
+  "CASTAGNETO CARDUCCI||PIAZZA EUROPA 1": {
+    "fixedAddress": "Piazza Europa 1",
+    "lat": 43.170088,
+    "lon": 10.566937,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized Piazza Europa 1, Donoratico is a frazione of Castagneto Carducci"
+  },
+  "CASTAGNETO CARDUCCI||PIAZZA EUROPA 1 DONORATICO": {
+    "fixedAddress": "Piazza Europa 1",
+    "lat": 43.170088,
+    "lon": 10.566937,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized Piazza Europa 1, Donoratico"
+  },
+  "CASTAGNETO CARDUCCI||PIAZZA EUROPA 1/A": {
+    "fixedAddress": "Piazza Europa 1/A",
+    "lat": 43.170088,
+    "lon": 10.566937,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix and cleaned house number"
+  },
+  "CASTAGNETO CARDUCCI||PIAZZA EUROPA N.1 DONORATICO": {
+    "fixedAddress": "Piazza Europa 1",
+    "lat": 43.170088,
+    "lon": 10.566937,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed N. prefix and facility suffix"
+  },
+  "CASTAGNETO CARDUCCI||VIA 2 GIUGNO": {
+    "fixedAddress": "Via 2 Giugno",
+    "lat": 43.170578,
+    "lon": 10.57237,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized street name"
+  },
+  "CASTAGNETO CARDUCCI||VIA DELLA RESISTENZA 20/B DONORATICO": {
+    "fixedAddress": "Via della Resistenza 20/B",
+    "lat": 43.175122,
+    "lon": 10.568342,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized street name and number"
+  },
+  "CASTELFRANCO DI SOTTO||AMBULATORI CHIUSI IN VIA DON ARZILLI 4 , MEDICI TRASFERITI IN VIA ROMANA LUCCHESE 238 A CASTELFRANCO DI SOTTO": {
+    "fixedAddress": "Via Romana Lucchese 238",
+    "lat": 43.769557,
+    "lon": 10.724349,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted active address, ignoring closed location"
+  },
+  "CASTELFRANCO DI SOTTO||AMBULATORIO CHIUSO IN VIA DON ARZILLI 4 MEDICI TRASFERITI IN VIA ROMANA LUCCHESE 238 A": {
+    "fixedAddress": "Via Romana Lucchese 238",
+    "lat": 43.769557,
+    "lon": 10.724349,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted active address"
+  },
+  "CASTELFRANCO PIANDISCO'||VIA ROMA LOCALITA' PIAN DI SCO' 76": {
+    "fixedAddress": "Via Roma 76",
+    "lat": 43.640942,
+    "lon": 11.54626,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized Pian di Scò locality address"
+  },
+  "CASTELL'AZZARA||VIA ALDOBRANDESCHI": {
+    "fixedAddress": "Via Aldobrandeschi",
+    "lat": 42.767219,
+    "lon": 11.643578,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Selvena is a locality in Castell'Azzara"
+  },
+  "CASTELLINA MARITTIMA||LOCALITA' LE BADIE": {
+    "fixedAddress": "Le Badie",
+    "lat": 43.398525,
+    "lon": 10.497415,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Locality only provided"
+  },
+  "CASTELLINA MARITTIMA||VIA ROMA LOCALITA' LE BADIE": {
+    "fixedAddress": "Via Roma",
+    "lat": 43.407805,
+    "lon": 10.521497,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Le Badie is a locality in Castellina Marittima"
+  },
+  "CASTELNUOVO BERARDENGA||PIAZZA ANGELO VASSALLO, LOCALITÀ PIANELLA": {
+    "fixedAddress": "Piazza Angelo Vassallo",
+    "lat": 43.354387,
+    "lon": 11.414365,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Pianella is a locality in Castelnuovo Berardenga"
+  },
+  "CASTELNUOVO BERARDENGA||PIAZZA VASSALLO": {
+    "fixedAddress": "Piazza Vassallo, Pianella",
+    "lat": 43.354387,
+    "lon": 11.414365,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized piazza and frazione without house number"
+  },
+  "CASTELNUOVO BERARDENGA||PIAZZA VASSALLO 1 PIANELLA": {
+    "fixedAddress": "Piazza Vassallo 1, Pianella",
+    "lat": 43.354387,
+    "lon": 11.414365,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized piazza with house number and frazione"
+  },
+  "CASTELNUOVO BERARDENGA||PIAZZAETTA DEL PRATONE 30": {
+    "fixedAddress": "Piazzetta del Pratone 30",
+    "lat": 43.347871,
+    "lon": 11.504395,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Corrected spelling of Piazzetta del Pratone"
+  },
+  "CASTELNUOVO BERARDENGA||PONTE A BOZZONE": {
+    "fixedAddress": "Ponte a Bozzone",
+    "lat": 43.349198,
+    "lon": 11.372558,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Hamlet name only"
+  },
+  "CASTELNUOVO BERARDENGA||VIA BANDINELLI 7": {
+    "fixedAddress": "Via Bandinelli 7, Ponte a Bozzone",
+    "lat": 43.349064,
+    "lon": 11.369627,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized street and frazione"
+  },
+  "CASTELNUOVO BERARDENGA||VIA DEI GHIBELLINI 35": {
+    "fixedAddress": "Via dei Ghibellini 35, Monteaperti",
+    "lat": 43.328128,
+    "lon": 11.43203,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized street and frazione"
+  },
+  "CASTELNUOVO BERARDENGA||VIA DEL CHIANTI CLASSICO 1": {
+    "fixedAddress": "Via del Chianti Classico 1, Quercegrossa",
+    "lat": 43.392904,
+    "lon": 11.308933,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized street, house number, and frazione"
+  },
+  "CASTELNUOVO BERARDENGA||VIA DEL SERGENTE, VAGLIAGLI": {
+    "fixedAddress": "Via del Sergente, Vagliagli",
+    "lat": 43.421895,
+    "lon": 11.347862,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized street and frazione"
+  },
+  "CASTELNUOVO BERARDENGA||VIA MARTIRI DEL PALAZZACCIO 1": {
+    "fixedAddress": "Via Martiri del Palazzaccio 1, San Gusmè",
+    "lat": 43.388367,
+    "lon": 11.496763,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized street, house number, and frazione"
+  },
+  "CASTELNUOVO DI GARFAGNANA||CENTRO MEDICO IPPOCRATE V ARNI 20": {
+    "fixedAddress": "Via di Arni 20",
+    "lat": 44.101736,
+    "lon": 10.38489,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix and normalized street"
+  },
+  "CASTELNUOVO DI VAL DI CECINA||SASSO PISANO": {
+    "fixedAddress": "Sasso Pisano",
+    "lat": 43.175138,
+    "lon": 10.85375,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Hamlet name only"
+  },
+  "CASTELNUOVO DI VAL DI CECINA||VIA BUCIGNANA 28": {
+    "fixedAddress": "Via Bucignana 28, Montecastelli",
+    "lat": 43.266256,
+    "lon": 10.957888,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized street and frazione"
+  },
+  "CASTELNUOVO DI VAL DI CECINA||VIA DEI LAGONI": {
+    "fixedAddress": "Via dei Lagoni, Sasso Pisano",
+    "lat": 43.17327,
+    "lon": 10.857562,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized street and frazione"
+  },
+  "CASTIGLION FIBOCCHI||CASA DELLA SALUTE PIAZZA DELLE FIERE 1": {
+    "fixedAddress": "Piazza delle Fiere 1",
+    "lat": 43.528664,
+    "lon": 11.764478,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix"
+  },
+  "CASTIGLION FIORENTINO||CASA DI COMUNITÀ - VIA MADONNA DEL RIVAIO": {
+    "fixedAddress": "Via Madonna del Rivaio",
+    "lat": 43.344601,
+    "lon": 11.918969,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix and schedule details"
+  },
+  "CASTIGLIONE DELLA PESCAIA||IL GUALDO - PUNTA ALA": {
+    "fixedAddress": "Il Gualdo, Punta Ala",
+    "lat": 42.804029,
+    "lon": 10.767407,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Località and frazione combination"
+  },
+  "CASTIGLIONE DELLA PESCAIA||LOCALITÀ IL GUALDO - PUNTA ALA": {
+    "fixedAddress": "Il Gualdo, Punta Ala",
+    "lat": 42.804029,
+    "lon": 10.767407,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Località removed, standardized to place name"
+  },
+  "CASTIGLIONE DELLA PESCAIA||PIAZZA E. STEFANI": {
+    "fixedAddress": "Piazza E. Stefani, Vetulonia",
+    "lat": 42.858133,
+    "lon": 10.971725,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized piazza, removed snc and schedule notes"
+  },
+  "CASTIGLIONE DELLA PESCAIA||VIA DEL CORSO 11": {
+    "fixedAddress": "Via del Corso 11, Buriano",
+    "lat": 42.844671,
+    "lon": 10.988436,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized street, house number, and frazione"
+  },
+  "CASTIGLIONE DELLA PESCAIA||VIA DELL'UNIONE": {
+    "fixedAddress": "Tirli",
+    "lat": 42.845007,
+    "lon": 10.894393,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Reduced to locality name as specific street was not provided"
+  },
+  "CAVRIGLIA||LOCALITÀ SANTA BARBARA - VIA DELLE MINIERE 26": {
+    "fixedAddress": "Via delle Miniere 26",
+    "lat": 43.540132,
+    "lon": 11.453817,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed locality prefix and clean house number"
+  },
+  "CAVRIGLIA||PIAZZA DELL'INCONTRO 9 LOCALITA S.CIPRIANO CAVRIGLIA CA": {
+    "fixedAddress": "Piazza dell'Incontro 9",
+    "lat": 43.57305,
+    "lon": 11.491706,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed locality and municipality suffix"
+  },
+  "CAVRIGLIA||SANTA BARBARA - VIA DELLE MINIERE 26": {
+    "fixedAddress": "Via delle Miniere 26",
+    "lat": 43.540132,
+    "lon": 11.453817,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed frazione prefix"
+  },
+  "CAVRIGLIA||VACCHERECCIA VIA RENZI 1": {
+    "fixedAddress": "Via Renzi 1",
+    "lat": 43.556332,
+    "lon": 11.498373,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted street and number, removed locality prefix"
+  },
+  "CAVRIGLIA||VIA DELLE MINIERE 26": {
+    "fixedAddress": "Via delle Miniere 26",
+    "lat": 43.540132,
+    "lon": 11.453817,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed c/o facility prefix"
+  },
+  "CECINA||CORSO MATTEOTTI NUMERO 88": {
+    "fixedAddress": "Corso Matteotti 88",
+    "lat": 43.312499,
+    "lon": 10.516436,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Standardized format and removed municipality"
+  },
+  "CECINA||VIA DELL'INDUSTRIA PALAZZO VELATRI": {
+    "fixedAddress": "Via dell'Industria",
+    "lat": 43.329132,
+    "lon": 10.513418,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed building name without house number"
+  },
+  "CERRETO GUIDI||VIA 2 SETTEMBRE 64 LOCALITA LAZZERETTO": {
+    "fixedAddress": "Via 2 Settembre 64",
+    "lat": 43.781005,
+    "lon": 10.860959,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed locality prefix"
+  },
+  "CERRETO GUIDI||VIA MASCAGNI LOCALITA BASSA": {
+    "fixedAddress": "Via Mascagni",
+    "lat": 43.72262,
+    "lon": 10.878528,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed locality prefix"
+  },
+  "CHIESINA UZZANESE||VIA FILIPPO TURATI 20": {
+    "fixedAddress": "Via Filippo Turati 20",
+    "lat": 43.839482,
+    "lon": 10.722947,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded abbreviation and standardized name."
+  },
+  "CHIESINA UZZANESE||VIA GARIBALDI 78": {
+    "fixedAddress": "Via Garibaldi 78",
+    "lat": 43.84088,
+    "lon": 10.719865,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Standardized casing."
+  },
+  "CHIESINA UZZANESE||VIA TURATI 20": {
+    "fixedAddress": "Via Filippo Turati 20",
+    "lat": 43.839482,
+    "lon": 10.722947,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded abbreviation."
+  },
+  "CHIUSDINO||LOCALITA' PALAZZETTO": {
+    "fixedAddress": "Palazzetto",
+    "lat": 43.142862,
+    "lon": 11.123105,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Extracted hamlet name without locality prefix."
+  },
+  "CHIUSDINO||VIA MASCAGNI": {
+    "fixedAddress": "Via Mascagni",
+    "lat": 43.154822,
+    "lon": 11.087986,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized street name."
+  },
+  "CHIUSDINO||VIA MASCAGNI 2": {
+    "fixedAddress": "Via Mascagni 2",
+    "lat": 43.155172,
+    "lon": 11.088183,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed schedule notes and standardized."
+  },
+  "CHIUSDINO||VIA MASSETANA, LOCALITA' CICIANO": {
+    "fixedAddress": "Via Massetana, Ciciano",
+    "lat": 43.141129,
+    "lon": 11.070842,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included street and hamlet name."
+  },
+  "CHIUSDINO||VIA PAOLO MASCAGNI 2": {
+    "fixedAddress": "Via Paolo Mascagni 2",
+    "lat": 43.154822,
+    "lon": 11.087986,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized full name and house number."
+  },
+  "CHIUSI DELLA VERNA||CORSALONE - VIA EUROPA": {
+    "fixedAddress": "Via Europa, Corsalone",
+    "lat": 43.682383,
+    "lon": 11.834791,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted street and hamlet name, removed facility prefix."
+  },
+  "CINIGIANO||POGGI DEL SASSO": {
+    "fixedAddress": "Poggi del Sasso",
+    "lat": 42.907277,
+    "lon": 11.323149,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Extracted hamlet name."
+  },
+  "CINIGIANO||VIA DELLA FONTE 1 SASSO OMBRONE": {
+    "fixedAddress": "Via della Fonte, Sasso Ombrone",
+    "lat": 42.933039,
+    "lon": 11.324286,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Included street and hamlet name."
+  },
+  "CIVITELLA IN VAL DI CHIANA||CASA DELLA SALUTE VIA PRATOMAGNO 2": {
+    "fixedAddress": "Via Pratomagno 2",
+    "lat": 43.402438,
+    "lon": 11.774101,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix."
+  },
+  "CIVITELLA IN VAL DI CHIANA||CASA DELLA SALUTE VIA PRATOMAGNO 2 BADIA AL PINO": {
+    "fixedAddress": "Via Pratomagno 2, Badia al Pino",
+    "lat": 43.402438,
+    "lon": 11.774101,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix and included hamlet."
+  },
+  "CIVITELLA IN VAL DI CHIANA||CASA DELLA SALUTE VIA PRATOMAGNO 2 CIVITELLA IN VAL DI": {
+    "fixedAddress": "Via Pratomagno 2",
+    "lat": 43.402438,
+    "lon": 11.774101,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix and municipality suffix."
+  },
+  "CIVITELLA IN VAL DI CHIANA||LOCALITA' BADIA AL PINO VIA PRATOMAGNO 2": {
+    "fixedAddress": "Via Pratomagno 2, Badia al Pino",
+    "lat": 43.402438,
+    "lon": 11.774101,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix and reformatted locality."
+  },
+  "CORTONA||CASA DELLA SALUTE - VIA CAPITINI 6": {
+    "fixedAddress": "Via Aldo Capitini 6",
+    "lat": 43.259603,
+    "lon": 11.980607,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix, standardized Via Capitini to Aldo Capitini"
+  },
+  "CORTONA||CASA DELLA SALUTE CAMUCIA VIA CAPITINI 6": {
+    "fixedAddress": "Via Aldo Capitini 6",
+    "lat": 43.259603,
+    "lon": 11.980607,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed Casa della Salute prefix and Camucia reference, standardized to Via Aldo Capitini 6"
+  },
+  "CORTONA||CASA DELLA SALUTE VIA CAPITINI 6 CAMUCIA": {
+    "fixedAddress": "Via Aldo Capitini 6",
+    "lat": 43.259603,
+    "lon": 11.980607,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix and locality info, standardized to Via Aldo Capitini 6"
+  },
+  "CORTONA||CASA DELLA SALUTE, VIA CAPITINI 6": {
+    "fixedAddress": "Via Aldo Capitini 6",
+    "lat": 43.259603,
+    "lon": 11.980607,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed Casa della Salute prefix, standardized to Via Aldo Capitini 6"
+  },
+  "CORTONA||CENTRO CIVICO FARNETA": {
+    "fixedAddress": "Farneta",
+    "lat": 43.224383,
+    "lon": 11.868894,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Centro Civico Farneta normalized to hamlet Farneta"
+  },
+  "CRESPINA LORENZANA||DISTRETTO SANITARIO LORENZANA": {
+    "fixedAddress": "Lorenzana",
+    "lat": 43.535211,
+    "lon": 10.535052,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Distretto sanitario removed, leaving locality Lorenzana"
+  },
+  "GAVORRANO||LOCALITA' CASTEANI": {
+    "fixedAddress": "Casteani",
+    "lat": 42.982529,
+    "lon": 10.984525,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted hamlet name from località prefix"
+  },
+  "GAVORRANO||VIA DELLE SCUOLE 5": {
+    "fixedAddress": "Via delle Scuole 5",
+    "lat": 42.906746,
+    "lon": 10.991943,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized case and formatting"
+  },
+  "GAVORRANO||VIA MATTEOTTI": {
+    "fixedAddress": "Via Matteotti",
+    "lat": 42.924121,
+    "lon": 10.908458,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Street name provided without house number"
+  },
+  "GAVORRANO||VIA VITTORIO VENETO": {
+    "fixedAddress": "Via Vittorio Veneto",
+    "lat": 42.927957,
+    "lon": 10.909726,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted street address, removed loc suffix"
+  },
+  "GROSSETO||VIA D.MANIN 4": {
+    "fixedAddress": "Via Daniele Manin 4",
+    "lat": 43.051682,
+    "lon": 10.892347,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded initial to full first name"
+  },
+  "LAJATICO||VIA CASTELLANA ORCIATICO": {
+    "fixedAddress": "Via Castellana",
+    "lat": 43.435303,
+    "lon": 10.722587,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Orciatico is a frazione of Lajatico; the main road is Via Castellana in Orciatico"
+  },
+  "LAJATICO||VILLAGGIO S GIOVANNI LA CHIESA": {
+    "fixedAddress": "San Giovanni",
+    "lat": 43.459373,
+    "lon": 10.757635,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Villaggio San Giovanni is a locality/frazione in Lajatico"
+  },
+  "LAMPORECCHIO||PIAZZA IV NOVEMBRE 28": {
+    "fixedAddress": "Piazza IV Novembre 28",
+    "lat": 43.815082,
+    "lon": 10.89495,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix/suffix"
+  },
+  "LARCIANO||VIA A.GRAMSCI 33 A.P.": {
+    "fixedAddress": "Via Antonio Gramsci 33",
+    "lat": 43.811539,
+    "lon": 10.849227,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded A.Gramsci and removed A.P."
+  },
+  "LATERINA PERGINE VALDARNO||DISTRETTO DI MONTALTO VIA NAZIONALE LATERINA PERGI": {
+    "fixedAddress": "Via Nazionale",
+    "lat": 43.494595,
+    "lon": 11.635002,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed distretto prefix and standardized to Montalto locality"
+  },
+  "LATERINA PERGINE VALDARNO||MONTALTO DISTRETTO SOCIO SANITARIO VIA ARETINA PER": {
+    "fixedAddress": "Via Aretina",
+    "lat": 43.496981,
+    "lon": 11.662154,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed distretto prefix and standardized to Montalto locality"
+  },
+  "LATERINA PERGINE VALDARNO||VIA VECCHIA ARETINA LOCALITA' LATERINA 39": {
+    "fixedAddress": "Via Vecchia Aretina 39",
+    "lat": 43.496981,
+    "lon": 11.662154,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Cleaned address in Montalto locality"
+  },
+  "LICCIANA NARDI||CORSO EUROPA 21": {
+    "fixedAddress": "Corso Europa 21",
+    "lat": 44.226954,
+    "lon": 9.96954,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed locality prefix, kept street number"
+  },
+  "LICCIANA NARDI||CORSO EUROPA UNITA 21": {
+    "fixedAddress": "Corso Europa Unita 21",
+    "lat": 44.226954,
+    "lon": 9.96954,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Expanded Europa Unita and removed locality prefix"
+  },
+  "LICCIANA NARDI||MONTI - VIA MEDAGLIE D'ORO 7": {
+    "fixedAddress": "Via Medaglie d'Oro 7",
+    "lat": 44.251564,
+    "lon": 10.015296,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed Monti prefix, kept street name in Monti di Licciana Nardi"
+  },
+  "LIVORNO||VIA DEL CAVALIERI 69": {
+    "fixedAddress": "Via dei Cavalieri 69",
+    "lat": 43.551103,
+    "lon": 10.311436,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Corrected to standard plural 'dei Cavalieri'"
+  },
+  "LIVORNO||VIA L SETTEMBRINI 35": {
+    "fixedAddress": "Via Luigi Settembrini 35",
+    "lat": 43.526828,
+    "lon": 10.323781,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Expanded L. to Luigi Settembrini"
+  },
+  "LIVORNO||VIA LUZZATI 3": {
+    "fixedAddress": "Via Luzzatti 3",
+    "lat": 43.564059,
+    "lon": 10.325662,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Cleaned street name and number"
+  },
+  "LIVORNO||VIA PROV.LE PISANA 1": {
+    "fixedAddress": "Via Provinciale Pisana 1",
+    "lat": 43.560075,
+    "lon": 10.3266,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Expanded PROV.LE to Provinciale"
+  },
+  "LORO CIUFFENNA||DISTRETTO SOCIOSANITARIO, VIA PRATOMAGNO 6": {
+    "fixedAddress": "Via Pratomagno 6",
+    "lat": 43.593981,
+    "lon": 11.631399,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed distretto prefix"
+  },
+  "LORO CIUFFENNA||VIA DUCA DEGLI ABRUZZI": {
+    "fixedAddress": "Via Duca degli Abruzzi 3",
+    "lat": 43.552506,
+    "lon": 11.706607,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility suffix and normalized San Giustino Valdarno to street level"
+  },
+  "LUCCA||PONTE A MORIANO PIAZZA DEL POPOLO N. 114": {
+    "fixedAddress": "Piazza del Popolo 114",
+    "lat": 43.909761,
+    "lon": 10.52918,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized Ponte a Moriano address"
+  },
+  "LUCCA||VIA CATALANI185- S.ANNA": {
+    "fixedAddress": "Via Alfredo Catalani 185",
+    "lat": 43.842618,
+    "lon": 10.493162,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded Catalani and removed S. Anna suffix"
+  },
+  "LUCCA||VIA LE S. CONCORDIO 531": {
+    "fixedAddress": "Via di San Concordio 531",
+    "lat": 43.844892,
+    "lon": 10.504347,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Standardized Le S. Concordio to Via di San Concordio"
+  },
+  "LUCCA||VIA PONTE DEL GIGLIO N. 1": {
+    "fixedAddress": "Via Ponte del Giglio 1",
+    "lat": 43.839464,
+    "lon": 10.503766,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Added Via prefix and normalized locality"
+  },
+  "LUCCA||VIA ROMA-CORTE SBARRA 15": {
+    "fixedAddress": "Via Roma 15",
+    "lat": 44.148473,
+    "lon": 10.409326,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Normalized Corte Sbarra to Via Roma or kept main street"
+  },
+  "LUCCA||VIA SARZANESE 1785": {
+    "fixedAddress": "Via Sarzanese 1785",
+    "lat": 43.857096,
+    "lon": 10.432927,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Cleaned street name and number"
+  },
+  "LUCCA||VIA SARZANESE 1821": {
+    "fixedAddress": "Via Sarzanese 1821",
+    "lat": 43.853746,
+    "lon": 10.446149,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Removed building identifier"
+  },
+  "LUCCA||VIA SARZANESE 1821 PONTE S. PIETRO": {
+    "fixedAddress": "Via Sarzanese 1821",
+    "lat": 43.853746,
+    "lon": 10.446149,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Removed Ponte S. Pietro suffix"
+  },
+  "LUCCA||VIA SARZANESE 1821-LUCCA": {
+    "fixedAddress": "Via Sarzanese 1821",
+    "lat": 43.853746,
+    "lon": 10.446149,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Removed locality suffix"
+  },
+  "LUCCA||VIA SARZANESE N. 1785 LUCCA": {
+    "fixedAddress": "Via Sarzanese 1785",
+    "lat": 43.857096,
+    "lon": 10.432927,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Removed locality suffix"
+  },
+  "LUCCA||VIA SARZANESE, N. 1821": {
+    "fixedAddress": "Via Sarzanese 1821, Ponte San Pietro, Lucca",
+    "lat": 43.853746,
+    "lon": 10.446149,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Expanded abbreviation, included locality"
+  },
+  "LUCCA||VIALE A. MARTI 43": {
+    "fixedAddress": "Viale Alessandro Marti 43, San Marco, Lucca",
+    "lat": 43.850045,
+    "lon": 10.511988,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Expanded initials, included locality"
+  },
+  "LUCCA||VIALE C. CASTRACANI 153": {
+    "fixedAddress": "Viale Castruccio Castracani 153, Arancio, Lucca",
+    "lat": 43.845544,
+    "lon": 10.519315,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Expanded abbreviation, included locality"
+  },
+  "LUCCA||VIALE CASTRACANI 153": {
+    "fixedAddress": "Viale Castruccio Castracani 153, Lucca",
+    "lat": 43.845544,
+    "lon": 10.519315,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Normalized street name and number"
+  },
+  "LUCCA||VIALE CASTRUCCIO CASTRACANI 153": {
+    "fixedAddress": "Viale Castruccio Castracani 153, Lucca",
+    "lat": 43.845544,
+    "lon": 10.519315,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Normalized street name and number"
+  },
+  "LUCCA||VIALE G.PUCCINI 1780": {
+    "fixedAddress": "Viale Giacomo Puccini 1780, Sant'Anna, Lucca",
+    "lat": 43.843233,
+    "lon": 10.490447,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Expanded initials, included locality"
+  },
+  "LUCCA||VIALE GIACOMO PUCCINI 1780": {
+    "fixedAddress": "Viale Giacomo Puccini 1780, Sant'Anna, Lucca",
+    "lat": 43.843233,
+    "lon": 10.490447,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Cleaned formatting and locality"
+  },
+  "LUCCA||VIALE GIACOMO PUCCINI 1780 S.ANNA": {
+    "fixedAddress": "Viale Giacomo Puccini 1780, Sant'Anna, Lucca",
+    "lat": 43.843233,
+    "lon": 10.490447,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Cleaned formatting and locality"
+  },
+  "LUCCA||VIALE MARTI": {
+    "fixedAddress": "Viale Alessandro Marti, Lucca",
+    "lat": 43.84984,
+    "lon": 10.509,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Street name only, no house number provided"
+  },
+  "LUCCA||VIALE MARTI 23 LUCCA": {
+    "fixedAddress": "Viale Alessandro Marti 23, San Marco, Lucca",
+    "lat": 43.850045,
+    "lon": 10.511988,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Expanded initials and locality"
+  },
+  "MAGLIANO IN TOSCANA||PIAZZA CAPPELLINI 6": {
+    "fixedAddress": "Piazza Cappellini 6, Montiano, Magliano in Toscana",
+    "lat": 42.645487,
+    "lon": 11.22377,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Removed facility description, included locality"
+  },
+  "MAGLIANO IN TOSCANA||VIA CAPPELLINI 7": {
+    "fixedAddress": "Via Cappellini 7, Montiano, Magliano in Toscana",
+    "lat": 42.645487,
+    "lon": 11.22377,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Included locality"
+  },
+  "MAGLIANO IN TOSCANA||VIA DEL FOSSATELLO": {
+    "fixedAddress": "Via del Fossatello, Pereta, Magliano in Toscana",
+    "lat": 42.645117,
+    "lon": 11.321496,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Included locality"
+  },
+  "MAGLIANO IN TOSCANA||VIA XXIV MAGGIO 9": {
+    "fixedAddress": "Via XXIV Maggio 9, Magliano in Toscana",
+    "lat": 42.598247,
+    "lon": 11.294219,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Standardized street and number"
+  },
+  "MANCIANO||BORGO MARSILIANA 277": {
+    "fixedAddress": "Borgo Marsiliana 277, Marsiliana, Manciano",
+    "lat": 42.536403,
+    "lon": 11.342639,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Included locality"
+  },
+  "MANCIANO||BORGO MARSILIANA NR 277": {
+    "fixedAddress": "Borgo Marsiliana 277, Marsiliana, Manciano",
+    "lat": 42.536403,
+    "lon": 11.342639,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Normalized number format and included locality"
+  },
+  "MANCIANO||LOCALITA' POGGIO MURELLA": {
+    "fixedAddress": "Poggio Murella, Manciano",
+    "lat": 42.671073,
+    "lon": 11.550452,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Locality only without house number"
+  },
+  "MANCIANO||PODERI DI MONTEMERANO": {
+    "fixedAddress": "Poderi di Montemerano, Manciano",
+    "lat": 42.60272,
+    "lon": 11.497651,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Hamlet only without house number"
+  },
+  "MANCIANO||STRADA SATURNIA POGGIO CAPANNE 0": {
+    "fixedAddress": "Strada Saturnia Poggio Capanne, Manciano",
+    "lat": 42.672283,
+    "lon": 11.539147,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Removed zero house number"
+  },
+  "MONTE SAN SAVINO||LARGO OSPEDALE 1": {
+    "fixedAddress": "Largo Ospedale 1",
+    "lat": 43.332497,
+    "lon": 11.722735,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Removed facility description"
+  },
+  "MONTE SAN SAVINO||VIA D.R.AGUZZI 68-ALBERORO": {
+    "fixedAddress": "Via Don Riccardo Aguzzi 68, Alberoro",
+    "lat": 43.332711,
+    "lon": 11.725983,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Expanded D.R.Aguzzi and added Alberoro"
+  },
+  "MONTE SAN SAVINO||VIA DON RICCARDO AGUZZI 83/85 ALBERORO": {
+    "fixedAddress": "Via Don Riccardo Aguzzi 83/85, Alberoro",
+    "lat": 43.332711,
+    "lon": 11.725983,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Removed facility description"
+  },
+  "MONTE SAN SAVINO||VIA LARGO OSPEDALE N. 1": {
+    "fixedAddress": "Largo Ospedale 1",
+    "lat": 43.332497,
+    "lon": 11.722735,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Removed city/province and normalized prefix"
+  },
+  "MONTECARLO||VIA DON MINZONI N.67": {
+    "fixedAddress": "Via Don Minzoni 67",
+    "lat": 43.852128,
+    "lon": 10.684074,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Normalized spacing and removed city suffix"
+  },
+  "MONTECARLO||VIA ROMA 3": {
+    "fixedAddress": "Via Roma 3",
+    "lat": 43.825333,
+    "lon": 10.659617,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Normalized spacing and removed city suffix"
+  },
+  "MONTECATINI TERME||VIA A. ROSSI 8": {
+    "fixedAddress": "Via Aldo Rossi 8",
+    "lat": 43.884744,
+    "lon": 10.769672,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Expanded A. to Aldo"
+  },
+  "MONTECATINI TERME||VIA ALDO ROSSI 8": {
+    "fixedAddress": "Via Aldo Rossi 8",
+    "lat": 43.884744,
+    "lon": 10.769672,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Normalized case and punctuation"
+  },
+  "MONTECATINI TERME||VIALE UGO FOSCOLO 4": {
+    "fixedAddress": "Viale Ugo Foscolo 4",
+    "lat": 43.878462,
+    "lon": 10.77338,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Normalized case"
+  },
+  "MONTECATINI VAL DI CECINA||PONTEGINORI VIA MARCONI 2": {
+    "fixedAddress": "Via Guglielmo Marconi 2, Ponteginori",
+    "lat": 43.335597,
+    "lon": 10.746194,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Normalized Marconi and added frazione"
+  },
+  "MONTECATINI VAL DI CECINA||VIA ROMA": {
+    "fixedAddress": "Via Roma",
+    "lat": 43.391591,
+    "lon": 10.747681,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Street name only, no house number provided"
+  },
+  "MONTECATINI VAL DI CECINA||VIA ROMA 38 MONTECATINI V DI CECINA": {
+    "fixedAddress": "Via Roma 38",
+    "lat": 43.391591,
+    "lon": 10.747681,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Removed municipality suffix"
+  },
+  "MONTELUPO FIORENTINO||VIA ANTONIO NEGRO 9, LIMITE SULL'ARNO": {
+    "fixedAddress": "Via Antonio Negro 9, Limite sull'Arno",
+    "lat": 43.729577,
+    "lon": 11.026309,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Added frazione specification"
+  },
+  "MONTELUPO FIORENTINO||VIA CENTOFIORI 30": {
+    "fixedAddress": "Via Centofiori 30",
+    "lat": 43.729562,
+    "lon": 11.021153,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Removed facility prefix/suffix"
+  },
+  "MONTELUPO FIORENTINO||VIALE CENTOFIORI 30": {
+    "fixedAddress": "Viale Centofiori 30",
+    "lat": 43.729562,
+    "lon": 11.021153,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Normalized punctuation"
+  },
+  "MONTEVARCHI||VIA LEONA 114": {
+    "fixedAddress": "Via Leona 114",
+    "lat": 43.529215,
+    "lon": 11.564025,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Extracted street name, number, and removed hamlet suffix as it is within Montevarchi."
+  },
+  "MONTEVARCHI||VIA LEONA 114 LEVANE": {
+    "fixedAddress": "Via Leona 114",
+    "lat": 43.529215,
+    "lon": 11.564025,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Extracted street name and number, removing redundant locality/municipality text."
+  },
+  "MONTEVARCHI||VIA N.TRAQUANDI, N. 2": {
+    "fixedAddress": "Via N. Traquandi 2",
+    "lat": 43.529301,
+    "lon": 11.572018,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Expanded abbreviation and formatted house number."
+  },
+  "MONTICIANO||PIAZZA LAMA": {
+    "fixedAddress": "Piazza Lama",
+    "lat": 43.100219,
+    "lon": 11.250488,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Extracted piazza and hamlet name for Iesa."
+  },
+  "MONTICIANO||VIA DI SCALVAIA 20": {
+    "fixedAddress": "Via di Scalvaia 20",
+    "lat": 43.088508,
+    "lon": 11.152017,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Standardized capitalization."
+  },
+  "MONTIERI||DISTR.V. DELLA GUARNELLUCCIA 1": {
+    "fixedAddress": "Via della Guarnelluccia 1",
+    "lat": 43.132085,
+    "lon": 11.017174,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Removed facility prefix ('DISTR.') and standardized street name."
+  },
+  "MONTIERI||GERFALCO": {
+    "fixedAddress": "Gerfalco",
+    "lat": 43.154227,
+    "lon": 10.950221,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Only hamlet/locality and mobile schedule provided; returning bare hamlet name."
+  },
+  "MULAZZO||ARPIOLA - VIA DELLA LIBERAZIONE 10": {
+    "fixedAddress": "Via della Liberazione 10",
+    "lat": 44.321316,
+    "lon": 9.907202,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Extracted street address, omitting the Arpiola prefix per standards."
+  },
+  "MULAZZO||VIA DEL MUNICIPIO 1": {
+    "fixedAddress": "Via del Municipio 1",
+    "lat": 44.321316,
+    "lon": 9.907202,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Standardized capitalization."
+  },
+  "MURLO||VIA DEL LAGACCIO 14, CASCIANO DI": {
+    "fixedAddress": "Via del Lagaccio 14",
+    "lat": 43.162974,
+    "lon": 11.324033,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Extracted street and number, omitting the Casciano di Murlo suffix."
+  },
+  "MURLO||VIA DELLE RIMEMBRANZE 11 VESCOVADO DI": {
+    "fixedAddress": "Via delle Rimembranze 11",
+    "lat": 43.171553,
+    "lon": 11.394491,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Extracted street and number, omitting the Vescovado di Murlo suffix."
+  },
+  "MURLO||VIA LE RIMEMBRANZE 11": {
+    "fixedAddress": "Via delle Rimembranze 11",
+    "lat": 43.171553,
+    "lon": 11.394491,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Standardized street name and number."
+  },
+  "ORBETELLO||VIA A.CECIONI 36 ORB.SCALO": {
+    "fixedAddress": "Via A. Cecioni 36",
+    "lat": 42.448329,
+    "lon": 11.248033,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Resolved 'ORB.SCALO' to Orbetello Scalo and standardized street name."
+  },
+  "ORBETELLO||VIA CENCIONI 36": {
+    "fixedAddress": "Via Cencioni 36",
+    "lat": 42.448835,
+    "lon": 11.247716,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Normalized street name and number, omitting the scaldo locality suffix."
+  },
+  "ORTIGNANO RAGGIOLO||ORTIGNANO VIA PROVINCIALE 4": {
+    "fixedAddress": "Via Provinciale 4",
+    "lat": 43.681534,
+    "lon": 11.752493,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Extracted street and number, omitting the Ortignano prefix."
+  },
+  "PECCIOLI||VIA MERCATINO 2 GHIZZANO": {
+    "fixedAddress": "Via Mercatino 2",
+    "lat": 43.539417,
+    "lon": 10.793722,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Removed frazione Ghizzano since it's redundant"
+  },
+  "PELAGO||PIAZZA GHIBERTI 3": {
+    "fixedAddress": "Piazza Ghiberti 3",
+    "lat": 43.770654,
+    "lon": 11.505189,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Standardized capitalization and format"
+  },
+  "PELAGO||PIAZZA GHIBERTI 6": {
+    "fixedAddress": "Piazza Ghiberti 6",
+    "lat": 43.770654,
+    "lon": 11.505189,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Removed organizational suffix 'Croce Azzurra'"
+  },
+  "PELAGO||VIA FORLIVESE 1": {
+    "fixedAddress": "Via Forlivese 1",
+    "lat": 43.776143,
+    "lon": 11.445941,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Standardized capitalization"
+  },
+  "PELAGO||VIA FORLIVESE 108": {
+    "fixedAddress": "Via Forlivese 108",
+    "lat": 43.776143,
+    "lon": 11.445941,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Standardized capitalization"
+  },
+  "PELAGO||VIA FORLIVESE 25": {
+    "fixedAddress": "Via Forlivese 25",
+    "lat": 43.776143,
+    "lon": 11.445941,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Standardized capitalization"
+  },
+  "PESCAGLIA||PESCAGLIA FIANO VIA DON ALDO MEI N. 13-14": {
+    "fixedAddress": "Via Don Aldo Mei 13-14",
+    "lat": 43.941409,
+    "lon": 10.426796,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Cleaned up frazione redundancy and formatting for Fiano"
+  },
+  "PESCAGLIA||PESCAGLIA PASCOSO LOCALITA' CHIESA": {
+    "fixedAddress": "Chiesa",
+    "lat": 44.000771,
+    "lon": 10.397419,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Extracted hamlet name from Pascoso locality and removed facility prefix"
+  },
+  "PESCAGLIA||PESCAGLIA VETRIANO LOCALITA' RIPA": {
+    "fixedAddress": "Ripa",
+    "lat": 43.98326,
+    "lon": 10.474018,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Extracted hamlet name from Vetriano locality and removed facility prefix"
+  },
+  "PESCAGLIA||STRADA PROVINCIALE DI PESCAGLIA N. 152 PIEGAIO": {
+    "fixedAddress": "Strada Provinciale di Pescaglia 152",
+    "lat": 43.953173,
+    "lon": 10.44455,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Cleaned up Piegaio locality suffix"
+  },
+  "PESCAGLIA||TORCIGLIANO": {
+    "fixedAddress": "Via di Torcigliano",
+    "lat": 43.927397,
+    "lon": 10.441092,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Derived street from Torcigliano location, removing facility name"
+  },
+  "PESCAGLIA||VIA DI TORCIGLIANO": {
+    "fixedAddress": "Via di Torcigliano",
+    "lat": 43.927397,
+    "lon": 10.441092,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Standardized capitalization and format"
+  },
+  "PESCIA||PIAZZA XX SETTEMBRE 11": {
+    "fixedAddress": "Piazza XX Settembre 11",
+    "lat": 43.900856,
+    "lon": 10.688773,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Standardized capitalization"
+  },
+  "PESCIA||PIAZZA XX SETTEMBRE N. 11": {
+    "fixedAddress": "Piazza XX Settembre 11",
+    "lat": 43.900856,
+    "lon": 10.688773,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Standardized capitalization"
+  },
+  "PIANCASTAGNAIO||VIA DELLO STADIO, LOCALITA SARAGIOLO": {
+    "fixedAddress": "Via dello Stadio",
+    "lat": 42.834913,
+    "lon": 11.646083,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Retained street and Saragiolo locality"
+  },
+  "PIENZA||VIA CAPPELLI 36": {
+    "fixedAddress": "Via Cappelli 36",
+    "lat": 43.067574,
+    "lon": 11.724832,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Removed USL district reference and Monticchiello note"
+  },
+  "PIENZA||VIA DELLE CASE NUOVE": {
+    "fixedAddress": "Via delle Case Nuove",
+    "lat": 43.076828,
+    "lon": 11.680832,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Removed USL district reference"
+  },
+  "PIENZA||VIA DELLE CASE NUOVE 2": {
+    "fixedAddress": "Via delle Case Nuove 2",
+    "lat": 43.076828,
+    "lon": 11.680832,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Removed USL district reference"
+  },
+  "PIETRASANTA||PIAZZA XXIV MAGGIO-TONFANO": {
+    "fixedAddress": "Piazza XXIV Maggio",
+    "lat": 43.927222,
+    "lon": 10.200228,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Cleaned up Tonfano suffix"
+  },
+  "PIETRASANTA||VIA MARTIRI DI S.ANNA": {
+    "fixedAddress": "Via Martiri di Sant'Anna",
+    "lat": 43.961056,
+    "lon": 10.228799,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Expanded abbreviation and standardized name"
+  },
+  "PIETRASANTA||VIA MARTIRI DI S.ANNA 10": {
+    "fixedAddress": "Via Martiri di Sant'Anna 10",
+    "lat": 43.961056,
+    "lon": 10.228799,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Expanded abbreviation, included house number"
+  },
+  "PIETRASANTA||VIA MARTIRI S'ANNA": {
+    "fixedAddress": "Via Martiri di Sant'Anna",
+    "lat": 43.961056,
+    "lon": 10.228799,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Corrected apostrophe and expanded abbreviation"
+  },
+  "PIETRASANTA||VIA MARTIRI S.ANNA 10": {
+    "fixedAddress": "Via Martiri di Sant'Anna 10",
+    "lat": 43.961056,
+    "lon": 10.228799,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Corrected apostrophe, expanded abbreviation, included house number"
+  },
+  "PIETRASANTA||VIA MARTIRI S.ANNA 8": {
+    "fixedAddress": "Via Martiri di Sant'Anna 8",
+    "lat": 43.961056,
+    "lon": 10.228799,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Corrected apostrophe, expanded abbreviation, included house number"
+  },
+  "PIETRASANTA||VIA MARTIRI S.ANNA N.8/A": {
+    "fixedAddress": "Via Martiri di Sant'Anna 8/A",
+    "lat": 43.961056,
+    "lon": 10.228799,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Corrected apostrophe, expanded abbreviation, cleaned house number"
+  },
+  "PIETRASANTA||VIA ROMA 229": {
+    "fixedAddress": "Via Roma 229",
+    "lat": 43.919201,
+    "lon": 10.205377,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Standardized format"
+  },
+  "PIEVE SANTO STEFANO||CASA DELLA SALUTE VIA COUPERS 28": {
+    "fixedAddress": "Via Coupers 28",
+    "lat": 43.667225,
+    "lon": 12.044521,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Removed facility prefix 'Casa della Salute'"
+  },
+  "PIOMBINO||LUNG. MARCONI 61": {
+    "fixedAddress": "Lungomare Marconi 61",
+    "lat": 42.936089,
+    "lon": 10.507643,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Expanded 'LUNG.' to 'Lungomare'"
+  },
+  "PIOMBINO||VIA DE SANTIS 14": {
+    "fixedAddress": "Via De Sanctis 14",
+    "lat": 42.935688,
+    "lon": 10.518884,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Standardized De Santis spelling"
+  },
+  "PIOMBINO||VIA LUNGOMARE MARCONI 61": {
+    "fixedAddress": "Lungomare Marconi 61",
+    "lat": 42.936089,
+    "lon": 10.507643,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Standardized street name"
+  },
+  "PIOMBINO||VIALE PETRARCA 12": {
+    "fixedAddress": "Viale Petrarca 12",
+    "lat": 42.927261,
+    "lon": 10.517727,
+    "precision": "exact",
+    "source": "gemini+photon",
+    "note": "Removed comma in house number"
+  },
+  "PISA||VIA BARGAGNA, ANGOLO VIA GIANI": {
+    "fixedAddress": "Via Bargagna",
+    "lat": 43.709479,
+    "lon": 10.432558,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Intersection format reduced to primary street"
+  },
+  "PISA||VIA F ANDRÒ 5": {
+    "fixedAddress": "Via F. Andò 5",
+    "lat": 43.662037,
+    "lon": 10.281861,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Corrected surname spelling from Andrò to Andò"
+  },
+  "PISA||VIA F ANDÒ 5 CDC": {
+    "fixedAddress": "Via F. Andò 5",
+    "lat": 43.662037,
+    "lon": 10.281861,
+    "precision": "street",
+    "source": "gemini+photon",
+    "note": "Removed suffix CDC, corrected surname spelling"
+  },
+  "PISA||VIAS.MICHELE DEGLI SCALZI 9": {
+    "fixedAddress": "Via San Michele degli Scalzi 9",
+    "lat": 43.708097,
+    "lon": 10.416186,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Fixed spacing for 'VIAS.'"
+  },
+  "PISTOIA||PIAZZA LEONOARDO DA VINCI 45": {
+    "fixedAddress": "Piazza Leonardo da Vinci 45",
+    "lat": 43.92833,
+    "lon": 10.918413,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Corrected typo 'Leonoardo' to 'Leonardo'"
+  },
+  "PONTEDERA||PIAZZA MARTIRI E LIBERTA' 24": {
+    "fixedAddress": "Piazza Martiri della Libertà 24",
+    "lat": 43.662637,
+    "lon": 10.639146,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Corrected typography and expanded abbreviation"
+  },
+  "PONTEDERA||VIA DI CHIERICHELLO FRAZIONE SANTA LUCIA": {
+    "fixedAddress": "Via di Chierichello",
+    "lat": 43.644837,
+    "lon": 10.612963,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix and fraction reference, retained street name"
+  },
+  "PONTEDERA||VIA FLEMING DISTRETTO AMB. 9": {
+    "fixedAddress": "Via Fleming",
+    "lat": 43.658858,
+    "lon": 10.631569,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed district/ambulatory suffix, no house number provided"
+  },
+  "PONTREMOLI||VIA A.SENNA 41": {
+    "fixedAddress": "Via A. Senna 41",
+    "lat": 44.376836,
+    "lon": 9.871877,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Cleaned street name formatting and house number"
+  },
+  "POPPI||MOGGIONA POPPI": {
+    "fixedAddress": "Moggiona",
+    "lat": 43.782191,
+    "lon": 11.792557,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Extracted hamlet name"
+  },
+  "POPPI||PIAZZA DEGLI ARTISTI, LOCALITA BADIA PRATAGLIA": {
+    "fixedAddress": "Badia Prataglia",
+    "lat": 43.794773,
+    "lon": 11.877384,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Extracted hamlet name, removed piazza context"
+  },
+  "PORCARI||VIA ROMANA EST 137": {
+    "fixedAddress": "Via Romana Est 137",
+    "lat": 43.834179,
+    "lon": 10.631344,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Cleaned street name, number, and Pineta locality reference"
+  },
+  "PORCARI||VIA ROMANA OVEST 45/C": {
+    "fixedAddress": "Via Romana Ovest 45/C",
+    "lat": 43.858048,
+    "lon": 10.599405,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Cleaned street name, number, and medical center reference"
+  },
+  "PORCARI||VIA ROMANA OVEST 45/C PORCARI": {
+    "fixedAddress": "Via Romana Ovest 45/C",
+    "lat": 43.858048,
+    "lon": 10.599405,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Cleaned street name, number, and medical center reference"
+  },
+  "PORCARI||VIA ROMANA OVEST N. 45 C": {
+    "fixedAddress": "Via Romana Ovest 45/C",
+    "lat": 43.858048,
+    "lon": 10.599405,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Cleaned street name and number format"
+  },
+  "PORTOFERRAIO||CASA DI COMUNITA' DI PORTOFERRAIO LARGO TORCHIANA": {
+    "fixedAddress": "Largo Torchiana",
+    "lat": 42.815225,
+    "lon": 10.319804,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix, extracted open street name"
+  },
+  "PORTOFERRAIO||VIA LARGO TORCHIANA": {
+    "fixedAddress": "Largo Torchiana",
+    "lat": 42.815225,
+    "lon": 10.319804,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility reference and c/o"
+  },
+  "RADDA IN CHIANTI||LOCALITA' LUCARELLI": {
+    "fixedAddress": "Lucarelli",
+    "lat": 43.518302,
+    "lon": 11.311821,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Extracted bare hamlet name without Località prefix"
+  },
+  "RADICONDOLI||SANTA CROCE - BELFORTE": {
+    "fixedAddress": "Belforte",
+    "lat": 43.232466,
+    "lon": 11.061933,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Identified main hamlet/frazione from composite descriptor"
+  },
+  "REGGELLO||VIA J.F. KENNEDY 5": {
+    "fixedAddress": "Via John Fitzgerald Kennedy 5",
+    "lat": 43.678127,
+    "lon": 11.528285,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded initials J.F. and added house number"
+  },
+  "SCANSANO||VIA DEL CORSO 0": {
+    "fixedAddress": "Via del Corso, Montorgiali",
+    "lat": 42.73856,
+    "lon": 11.298573,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed zero house number and added hamlet Montorgiali"
+  },
+  "SERAVEZZA||AZZANO": {
+    "fixedAddress": "Azzano",
+    "lat": 44.020656,
+    "lon": 10.230233,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Converted pure locality/frazione reference to bare name"
+  },
+  "TERRICCIOLA||VIA DEL TESTA 66": {
+    "fixedAddress": "Via del Testa 66",
+    "lat": 43.524492,
+    "lon": 10.678978,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized capitalization."
+  },
+  "TERRICCIOLA||VIA G VERDI 22 LA ROSA": {
+    "fixedAddress": "Via Giuseppe Verdi 22",
+    "lat": 43.540923,
+    "lon": 10.702254,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded 'G Verdi', removed locality 'La Rosa' as it is part of the broader address context already within Terricciola."
+  },
+  "TERRICCIOLA||VIA GHERARDI DEL TESTA 66": {
+    "fixedAddress": "Via Gherardi del Testa 66",
+    "lat": 43.524492,
+    "lon": 10.678978,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Expanded abbreviation for standard street name."
+  },
+  "TERRICCIOLA||VIA PIER CAPPONI 22 SOIANA": {
+    "fixedAddress": "Via Pier Capponi 22",
+    "lat": 43.551962,
+    "lon": 10.649579,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed hamlet 'Soiana' suffix."
+  },
+  "TORRITA DI SIENA||FRAZIONE": {
+    "fixedAddress": "Montefollonico",
+    "lat": 43.127724,
+    "lon": 11.745098,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Extracted bare hamlet name, removed 'FRAZIONE'."
+  },
+  "TORRITA DI SIENA||MONTEFOLLONICO": {
+    "fixedAddress": "Montefollonico",
+    "lat": 43.127724,
+    "lon": 11.745098,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Bare hamlet name."
+  },
+  "TREQUANDA||VIA DELLA PIANATA 1": {
+    "fixedAddress": "Via della Pianata 1",
+    "lat": 43.143452,
+    "lon": 11.690209,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed 'LOCALITA' PETROIO' as street address is primary."
+  },
+  "TRESANA||BARBARASCO - VIA EUROPA 32": {
+    "fixedAddress": "Via Europa 32",
+    "lat": 44.240032,
+    "lon": 9.947253,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed location prefix 'BARBARASCO'."
+  },
+  "VAGLIA||VIA FIORENTINA 38": {
+    "fixedAddress": "Via Fiorentina 38",
+    "lat": 43.853144,
+    "lon": 11.297565,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed 'A.P.' suffix."
+  },
+  "VAGLIA||VIA FIORENTINA 538": {
+    "fixedAddress": "Via Fiorentina 538",
+    "lat": 43.853144,
+    "lon": 11.297565,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed 'c/o presidio ASL A.P.'."
+  },
+  "VAGLIA||VIA ROMA 202": {
+    "fixedAddress": "Via Roma 202",
+    "lat": 43.89715,
+    "lon": 11.320256,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed hamlet 'BIVIGLIANO' suffix."
+  },
+  "VECCHIANO||DISTRETTO USL VIA DELLA ROCCA 26": {
+    "fixedAddress": "Via della Rocca 26",
+    "lat": 43.784094,
+    "lon": 10.384647,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix 'Distretto usl'."
+  },
+  "VINCI||CDS VINCI, VIA RAFFAELLO SANZIO 32": {
+    "fixedAddress": "Via Raffaello Sanzio 32",
+    "lat": 43.729009,
+    "lon": 10.942613,
+    "precision": "exact",
+    "source": "gemini+nominatim",
+    "note": "Removed facility prefix 'Cds Vinci'"
+  },
+  "VOLTERRA||AMBUL.USL - SALINE V. STAZIONE": {
+    "fixedAddress": "Via Stazione",
+    "lat": 43.360002,
+    "lon": 10.810852,
+    "precision": "street",
+    "source": "gemini+nominatim",
+    "note": "Normalized Saline di Volterra station area from ambiguous abbreviation"
+  },
+  "ZERI||LOCALITA COLORETTA": {
+    "fixedAddress": "Coloretta",
+    "lat": 44.34131,
+    "lon": 9.761826,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Extracted locality name from Zeri"
+  },
+  "ZERI||PRESIDIO DISTRETTUALE DI COLORETTA": {
+    "fixedAddress": "Coloretta",
+    "lat": 44.34131,
+    "lon": 9.761826,
+    "precision": "street",
+    "source": "gemini+nominatim_hamlet",
+    "note": "Extracted locality from district facility designation"
+  }
 }
