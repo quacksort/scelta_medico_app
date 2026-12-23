@@ -38,6 +38,7 @@ TUSCANY_BBOX = (9.65, 42.15, 12.45, 44.55)  # min_lon, min_lat, max_lon, max_lat
 
 NON_PHYSICAL_PREFIXES = (
     "CONTATTABIL",
+    "CONTTABIL",
     "REPERIBIL",
     "PER RICHIEST",
     "PER PRENOTAZ",
@@ -613,6 +614,75 @@ def save_cache(path: Path, cache: dict[str, Any]) -> None:
     tmp.replace(path)
 
 
+def split_normalized_and_note(
+    ubicazione: str,
+    comune: str,
+    override: dict[str, Any] | None = None,
+) -> tuple[str, str]:
+    """
+    Returns (indirizzoNormalizzato, noteIndirizzo).
+    Shows a clean Title Case street+number while preserving any extra useful words
+    from ESTAR (e.g. 'Torretta', 'Casa della Salute A.P.', 'c/o Assomedica', 'CDC',
+    '1° e 3° mercoledì del mese').
+    """
+    raw_disp = clean_address_for_display(ubicazione, comune)
+    variants = extract_street_variants(ubicazione, comune)
+    base_street = variants[0] if variants else raw_disp
+
+    # Use override's fixedAddress as normalized street if it looks like a street address
+    # (not just a bare frazione/hamlet fallback when raw already had a street)
+    chosen = base_street
+    if override and override.get("fixedAddress"):
+        ov_addr = clean_address_for_display(str(override["fixedAddress"]), comune)
+        ov_has_street = any(h in (ov_addr.upper() + " ") for h in STREET_HINTS)
+        base_has_street = any(h in (base_street.upper() + " ") for h in STREET_HINTS)
+        if ov_has_street or not base_has_street:
+            chosen = ov_addr
+
+    normalized = title_case_it(chosen) if chosen else title_case_it(raw_disp)
+    # Keep short initial groups ("M.P.") and house-number suffixes ("33/R", "12/A") uppercase
+    normalized = re.sub(
+        r"\b([A-Za-z]\.(?:\s*[A-Za-z]\.)*)",
+        lambda m: m.group(1).upper(),
+        normalized,
+    )
+    normalized = re.sub(
+        r"(\d+/)([a-zA-Z]+)\b",
+        lambda m: m.group(1) + m.group(2).upper(),
+        normalized,
+    )
+
+    # Extract any meaningful leftover note from raw_disp not already in normalized or comune
+    rem = raw_disp
+    if base_street:
+        # Remove the street prefix/base from the raw display text
+        idx = rem.lower().find(base_street.lower())
+        if idx >= 0:
+            rem = (rem[:idx] + " " + rem[idx + len(base_street) :]).strip()
+        else:
+            # Token-wise removal of street + house number tokens when punctuation differed
+            norm_tokens = set(re.findall(r"[a-z0-9]+", norm_text(base_street).lower()))
+            norm_tokens.update(re.findall(r"[a-z0-9]+", norm_text(comune).lower()))
+            kept_words = []
+            for tok in re.split(r"\s+", rem):
+                alnum = re.sub(r"[^a-z0-9]", "", tok.lower())
+                if alnum and alnum not in norm_tokens:
+                    kept_words.append(tok)
+            rem = " ".join(kept_words)
+
+    # Strip duplicated comune name and leading/trailing punctuation
+    if comune:
+        rem = re.sub(rf"\b{re.escape(comune.strip())}\b", "", rem, flags=re.IGNORECASE)
+    rem = re.sub(r"^[\s,;:\-–/()]+|[\s,;:\-–/()]+$", "", rem)
+    rem = re.sub(r"\s+", " ", rem).strip()
+
+    # Drop purely trivial leftovers (e.g. just "N." or single punctuation/letters)
+    if len(re.sub(r"[^A-Za-z0-9]", "", rem)) < 2:
+        rem = ""
+
+    return normalized, rem
+
+
 def title_case_it(s: str) -> str:
     if not s:
         return ""
@@ -815,13 +885,17 @@ def build_dataset(
                 precision_counts[prec] = precision_counts.get(prec, 0) + 1
                 total_physical_offices += 1
 
+                norm_addr, note_addr = split_normalized_and_note(ubic, comune, ov)
                 amb_obj: dict[str, Any] = {
                     "comune": title_case_it(comune),
                     "ubicazione": clean_address_for_display(ubic, comune),
+                    "indirizzoNormalizzato": norm_addr,
                     "principale": (a.get("principale") or "").upper() == "Y",
                     "orario": orario_raw,
                     "fasce": parse_orario(orario_raw),
                 }
+                if note_addr:
+                    amb_obj["noteIndirizzo"] = note_addr
                 if tel:
                     amb_obj["telefono"] = tel
                 if seg:

@@ -118,13 +118,31 @@ class OfficeCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                   Expanded(
-                    child: Text(
-                      a.fullAddress,
-                      style: const TextStyle(
-                        fontSize: 13.5,
-                        color: Color(0xFF334155),
-                        fontWeight: FontWeight.w500,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          a.fullAddress,
+                          style: const TextStyle(
+                            fontSize: 13.5,
+                            color: Color(0xFF334155),
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        if (a.extraAddressNote != null) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            a.extraAddressNote!,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppTheme.textSecondary,
+                              fontStyle: FontStyle.italic,
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                 ],

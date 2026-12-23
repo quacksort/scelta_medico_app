@@ -9,17 +9,21 @@ class FilterBar extends StatelessWidget {
     required this.filter,
     required this.hasUserLocation,
     required this.comuni,
+    required this.allMedici,
     required this.onUpdateFilter,
     required this.onSetRadius,
     required this.onResetFilters,
+    this.wrap = false,
   });
 
   final SearchFilter filter;
   final bool hasUserLocation;
   final List<String> comuni;
+  final List<Medico> allMedici;
   final ValueChanged<SearchFilter> onUpdateFilter;
   final ValueChanged<double?> onSetRadius;
   final VoidCallback onResetFilters;
+  final bool wrap;
 
   @override
   Widget build(BuildContext context) {
@@ -27,112 +31,322 @@ class FilterBar extends StatelessWidget {
         ? 'Entro ${_fmtKm(filter.radiusKm!)} km'
         : 'Raggio: tutti';
 
+    final selectedDocCount = filter.selectedDoctorIds.length;
     final advCount = filter.activeAdvancedFilterCount +
         (filter.query.trim().isNotEmpty ? 1 : 0);
+
+    final chips = <Widget>[
+      Semantics(
+        label: 'Medici di Medicina Generale',
+        toggled: filter.includeMmg,
+        child: FilterChip(
+          label: const Text('MMG'),
+          tooltip: 'Medici di Medicina Generale (medici di famiglia)',
+          selected: filter.includeMmg,
+          showCheckmark: false,
+          selectedColor: AppTheme.primaryLight,
+          avatar: Icon(
+            Icons.medical_services_outlined,
+            size: 16,
+            color: filter.includeMmg
+                ? AppTheme.primaryTeal
+                : AppTheme.textSecondary,
+          ),
+          onSelected: (v) => onUpdateFilter(filter.copyWith(includeMmg: v)),
+        ),
+      ),
+      Semantics(
+        label: 'Pediatri di Libera Scelta',
+        toggled: filter.includePls,
+        child: FilterChip(
+          label: const Text('Pediatri'),
+          tooltip: 'Pediatri di Libera Scelta',
+          selected: filter.includePls,
+          showCheckmark: false,
+          selectedColor: AppTheme.plsBg,
+          avatar: Icon(
+            Icons.child_care_outlined,
+            size: 16,
+            color:
+                filter.includePls ? AppTheme.plsBlue : AppTheme.textSecondary,
+          ),
+          onSelected: (v) => onUpdateFilter(filter.copyWith(includePls: v)),
+        ),
+      ),
+      Semantics(
+        label: 'Mostra solo medici con posti disponibili',
+        toggled: filter.onlyAvailable,
+        child: FilterChip(
+          label: const Text('Solo disponibili'),
+          tooltip: 'Mostra solo medici con posti liberi',
+          selected: filter.onlyAvailable,
+          showCheckmark: false,
+          selectedColor: AppTheme.availableBg,
+          avatar: Icon(
+            Icons.check_circle_outline_rounded,
+            size: 16,
+            color: filter.onlyAvailable
+                ? AppTheme.availableGreen
+                : AppTheme.textSecondary,
+          ),
+          onSelected: (v) =>
+              onUpdateFilter(filter.copyWith(onlyAvailable: v)),
+        ),
+      ),
+      ActionChip(
+        label: Text(radiusLabel),
+        tooltip: 'Imposta la distanza massima in chilometri',
+        backgroundColor: (hasUserLocation && filter.radiusKm != null)
+            ? AppTheme.primaryLight
+            : Colors.white,
+        avatar: Icon(
+          Icons.radar_rounded,
+          size: 16,
+          color: (hasUserLocation && filter.radiusKm != null)
+              ? AppTheme.primaryTeal
+              : AppTheme.textSecondary,
+        ),
+        onPressed: () => _openRadiusDialog(context),
+      ),
+      ActionChip(
+        label: Text(
+          selectedDocCount > 0 ? 'Medici ($selectedDocCount)' : 'Medici',
+        ),
+        tooltip: 'Seleziona uno o più medici specifici da confrontare',
+        backgroundColor:
+            selectedDocCount > 0 ? AppTheme.primaryLight : Colors.white,
+        avatar: Icon(
+          Icons.people_outline_rounded,
+          size: 16,
+          color: selectedDocCount > 0
+              ? AppTheme.primaryTeal
+              : AppTheme.textSecondary,
+        ),
+        onPressed: () => _openDoctorPickerSheet(context),
+      ),
+      ActionChip(
+        label: Text(advCount > 0 ? 'Filtri ($advCount)' : 'Filtri'),
+        tooltip: 'Apri filtri avanzati: USL, comune, nome medico e orari',
+        backgroundColor: advCount > 0 ? AppTheme.primaryLight : Colors.white,
+        avatar: Icon(
+          Icons.tune_rounded,
+          size: 16,
+          color: advCount > 0 ? AppTheme.primaryTeal : AppTheme.textSecondary,
+        ),
+        onPressed: () => _openAdvancedFiltersSheet(context),
+      ),
+    ];
 
     return Semantics(
       container: true,
       label: 'Filtri di ricerca medici',
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          children: [
-            Semantics(
-              label: 'Medici di Medicina Generale',
-              toggled: filter.includeMmg,
-              child: FilterChip(
-                label: const Text('MMG'),
-                tooltip: 'Medici di Medicina Generale (medici di famiglia)',
-                selected: filter.includeMmg,
-                showCheckmark: false,
-                selectedColor: AppTheme.primaryLight,
-                avatar: Icon(
-                  Icons.medical_services_outlined,
-                  size: 16,
-                  color: filter.includeMmg
-                      ? AppTheme.primaryTeal
-                      : AppTheme.textSecondary,
-                ),
-                onSelected: (v) =>
-                    onUpdateFilter(filter.copyWith(includeMmg: v)),
+      child: wrap
+          ? SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: chips,
+              ),
+            )
+          : SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (var i = 0; i < chips.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 8),
+                    chips[i],
+                  ],
+                ],
               ),
             ),
-            const SizedBox(width: 8),
-            Semantics(
-              label: 'Pediatri di Libera Scelta',
-              toggled: filter.includePls,
-              child: FilterChip(
-                label: const Text('Pediatri'),
-                tooltip: 'Pediatri di Libera Scelta',
-                selected: filter.includePls,
-                showCheckmark: false,
-                selectedColor: AppTheme.plsBg,
-                avatar: Icon(
-                  Icons.child_care_outlined,
-                  size: 16,
-                  color: filter.includePls
-                      ? AppTheme.plsBlue
-                      : AppTheme.textSecondary,
-                ),
-                onSelected: (v) =>
-                    onUpdateFilter(filter.copyWith(includePls: v)),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Semantics(
-              label: 'Mostra solo medici con posti disponibili',
-              toggled: filter.onlyAvailable,
-              child: FilterChip(
-                label: const Text('Solo disponibili'),
-                tooltip: 'Mostra solo medici con posti liberi',
-                selected: filter.onlyAvailable,
-                showCheckmark: false,
-                selectedColor: AppTheme.availableBg,
-                avatar: Icon(
-                  Icons.check_circle_outline_rounded,
-                  size: 16,
-                  color: filter.onlyAvailable
-                      ? AppTheme.availableGreen
-                      : AppTheme.textSecondary,
-                ),
-                onSelected: (v) =>
-                    onUpdateFilter(filter.copyWith(onlyAvailable: v)),
-              ),
-            ),
-            const SizedBox(width: 8),
-            ActionChip(
-              label: Text(radiusLabel),
-              tooltip: 'Imposta la distanza massima in chilometri',
-              backgroundColor: (hasUserLocation && filter.radiusKm != null)
-                  ? AppTheme.primaryLight
-                  : Colors.white,
-              avatar: Icon(
-                Icons.radar_rounded,
-                size: 16,
-                color: (hasUserLocation && filter.radiusKm != null)
-                    ? AppTheme.primaryTeal
-                    : AppTheme.textSecondary,
-              ),
-              onPressed: () => _openRadiusDialog(context),
-            ),
-            const SizedBox(width: 8),
-            ActionChip(
-              label: Text(advCount > 0 ? 'Filtri ($advCount)' : 'Filtri'),
-              tooltip: 'Apri filtri avanzati: USL, comune, nome medico e orari',
-              backgroundColor:
-                  advCount > 0 ? AppTheme.primaryLight : Colors.white,
-              avatar: Icon(
-                Icons.tune_rounded,
-                size: 16,
-                color: advCount > 0
-                    ? AppTheme.primaryTeal
-                    : AppTheme.textSecondary,
-              ),
-              onPressed: () => _openAdvancedFiltersSheet(context),
-            ),
-          ],
-        ),
+    );
+  }
+
+  Future<void> _openDoctorPickerSheet(BuildContext context) async {
+    final selected = Set<String>.from(filter.selectedDoctorIds);
+    var searchQuery = '';
+    final sortedBase = List<Medico>.from(allMedici)
+      ..sort((a, b) => a.fullName.compareTo(b.fullName));
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setSheetState) {
+            final tokens = searchQuery
+                .trim()
+                .toLowerCase()
+                .split(RegExp(r'\s+'))
+                .where((t) => t.isNotEmpty)
+                .toList();
+
+            final visible = sortedBase.where((m) {
+              if (tokens.isEmpty) return true;
+              final comuniStr = m.ambulatori.map((a) => a.comune).join(' ');
+              final haystack =
+                  '${m.cognome} ${m.nome} ${m.ambito} $comuniStr'.toLowerCase();
+              return tokens.every(haystack.contains);
+            }).toList()
+              ..sort((a, b) {
+                final aSel = selected.contains(a.id) ? 0 : 1;
+                final bSel = selected.contains(b.id) ? 0 : 1;
+                if (aSel != bSel) return aSel.compareTo(bSel);
+                return a.fullName.compareTo(b.fullName);
+              });
+
+            return DraggableScrollableSheet(
+              expand: false,
+              initialChildSize: 0.78,
+              maxChildSize: 0.92,
+              minChildSize: 0.45,
+              builder: (ctx, scrollCtrl) {
+                return Padding(
+                  padding: EdgeInsets.only(
+                    left: 20,
+                    right: 20,
+                    bottom: MediaQuery.of(ctx).viewInsets.bottom + 16,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Semantics(
+                              header: true,
+                              child: Text(
+                                selected.isEmpty
+                                    ? 'Filtra per medico'
+                                    : 'Medici selezionati (${selected.length})',
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ),
+                          if (selected.isNotEmpty)
+                            TextButton(
+                              onPressed: () =>
+                                  setSheetState(() => selected.clear()),
+                              child: const Text('Deseleziona tutti'),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      TextField(
+                        decoration: const InputDecoration(
+                          hintText: 'Cerca cognome, nome o comune...',
+                          prefixIcon: Icon(Icons.person_search_rounded),
+                        ),
+                        onChanged: (v) =>
+                            setSheetState(() => searchQuery = v),
+                      ),
+                      const SizedBox(height: 10),
+                      Expanded(
+                        child: visible.isEmpty
+                            ? const Center(
+                                child: Text(
+                                  'Nessun medico trovato.',
+                                  style:
+                                      TextStyle(color: AppTheme.textSecondary),
+                                ),
+                              )
+                            : ListView.builder(
+                                controller: scrollCtrl,
+                                itemCount: visible.length,
+                                itemBuilder: (context, index) {
+                                  final m = visible[index];
+                                  final isChecked = selected.contains(m.id);
+                                  final comuniLabel = m.ambulatori
+                                      .map((a) => a.comune)
+                                      .toSet()
+                                      .take(2)
+                                      .join(', ');
+                                  return CheckboxListTile(
+                                    dense: true,
+                                    contentPadding: EdgeInsets.zero,
+                                    value: isChecked,
+                                    title: Text(
+                                      m.displayTitle,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                    subtitle: Text(
+                                      '${m.tipologia.shortLabel} · $comuniLabel · '
+                                      '${m.isAvailable ? "${m.scelteDisponibili} posti" : "Completo"}',
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        color: AppTheme.textSecondary,
+                                      ),
+                                    ),
+                                    onChanged: (checked) {
+                                      setSheetState(() {
+                                        if (checked == true) {
+                                          selected.add(m.id);
+                                        } else {
+                                          selected.remove(m.id);
+                                        }
+                                      });
+                                    },
+                                  );
+                                },
+                              ),
+                      ),
+                      const SizedBox(height: 10),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          style: FilledButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                          ),
+                          onPressed: () {
+                            // If user explicitly picked specific doctors, ensure their types & availability can be seen
+                            var next = filter.copyWith(
+                              selectedDoctorIds: Set<String>.from(selected),
+                            );
+                            if (selected.isNotEmpty) {
+                              final picked = allMedici
+                                  .where((m) => selected.contains(m.id))
+                                  .toList();
+                              if (picked
+                                  .any((m) => m.tipologia == DoctorType.pls)) {
+                                next = next.copyWith(includePls: true);
+                              }
+                              if (picked
+                                  .any((m) => m.tipologia == DoctorType.mmg)) {
+                                next = next.copyWith(includeMmg: true);
+                              }
+                              if (picked.any((m) => !m.isAvailable)) {
+                                next = next.copyWith(onlyAvailable: false);
+                              }
+                            }
+                            onUpdateFilter(next);
+                            Navigator.pop(ctx);
+                          },
+                          child: Text(
+                            selected.isEmpty
+                                ? 'Mostra tutti i medici'
+                                : 'Mostra ${selected.length} ${selected.length == 1 ? "medico" : "medici"}',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        );
+      },
     );
   }
 

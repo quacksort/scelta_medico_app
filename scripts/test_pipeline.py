@@ -78,6 +78,25 @@ class TestAddressCleaningAndBoundingBox(unittest.TestCase):
         self.assertTrue(sync.OsmGeocoder._city_matches(addr, "Arcidosso", disp))
         self.assertFalse(sync.OsmGeocoder._city_matches(addr, "Firenze", disp))
 
+    def test_split_normalized_and_note_preserves_useful_words(self) -> None:
+        addr1, note1 = sync.split_normalized_and_note(
+            "VIALE MORGAGNI, 33/R - Casa della Salute A.P., FIRENZE", "FIRENZE"
+        )
+        self.assertEqual(addr1, "Viale Morgagni 33/R")
+        self.assertIn("Casa della Salute", note1)
+
+        addr2, note2 = sync.split_normalized_and_note(
+            "VIA ROMA 12 - Torretta, FIRENZE", "FIRENZE"
+        )
+        self.assertEqual(addr2, "Via Roma 12")
+        self.assertIn("Torretta", note2)
+
+        addr3, note3 = sync.split_normalized_and_note(
+            "VIA M.P. CONTARDI 13, MONTEMURLO", "MONTEMURLO"
+        )
+        self.assertEqual(addr3, "Via M.P. Contardi 13")
+        self.assertEqual(note3, "")
+
 
 class TestOverridesPrecedence(unittest.TestCase):
     def test_load_overrides_ignores_comment_keys(self) -> None:

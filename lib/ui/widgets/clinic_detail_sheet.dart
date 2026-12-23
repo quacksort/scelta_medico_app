@@ -64,6 +64,30 @@ class ClinicDetailSheet extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                           ),
                         ),
+                        if (clinic.noteIndirizzo != null &&
+                            clinic.noteIndirizzo!.isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.notes_rounded,
+                                size: 14,
+                                color: AppTheme.primaryTeal,
+                              ),
+                              const SizedBox(width: 5),
+                              Expanded(
+                                child: Text(
+                                  clinic.noteIndirizzo!,
+                                  style: const TextStyle(
+                                    fontSize: 12.5,
+                                    color: AppTheme.textSecondary,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ],
                     ),
                   ),

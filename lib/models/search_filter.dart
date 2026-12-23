@@ -35,6 +35,7 @@ class SearchFilter extends Equatable {
   final Weekday? weekday;
   final TimeSlotPeriod timePeriod;
   final bool onlyWalkIn;
+  final Set<String> selectedDoctorIds;
 
   const SearchFilter({
     this.usl,
@@ -47,6 +48,7 @@ class SearchFilter extends Equatable {
     this.weekday,
     this.timePeriod = TimeSlotPeriod.all,
     this.onlyWalkIn = false,
+    this.selectedDoctorIds = const {},
   });
 
   int get activeAdvancedFilterCount {
@@ -74,6 +76,7 @@ class SearchFilter extends Equatable {
     bool clearWeekday = false,
     TimeSlotPeriod? timePeriod,
     bool? onlyWalkIn,
+    Set<String>? selectedDoctorIds,
   }) {
     return SearchFilter(
       usl: clearUsl ? null : (usl ?? this.usl),
@@ -86,6 +89,7 @@ class SearchFilter extends Equatable {
       weekday: clearWeekday ? null : (weekday ?? this.weekday),
       timePeriod: timePeriod ?? this.timePeriod,
       onlyWalkIn: onlyWalkIn ?? this.onlyWalkIn,
+      selectedDoctorIds: selectedDoctorIds ?? this.selectedDoctorIds,
     );
   }
 
@@ -101,5 +105,6 @@ class SearchFilter extends Equatable {
         weekday,
         timePeriod,
         onlyWalkIn,
+        selectedDoctorIds,
       ];
 }

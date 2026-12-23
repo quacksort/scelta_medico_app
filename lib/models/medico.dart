@@ -131,6 +131,8 @@ class FasciaOraria extends Equatable {
 class Ambulatorio extends Equatable {
   final String comune;
   final String ubicazione;
+  final String? indirizzoNormalizzato;
+  final String? noteIndirizzo;
   final bool principale;
   final String orarioRaw;
   final List<FasciaOraria> fasce;
@@ -143,6 +145,8 @@ class Ambulatorio extends Equatable {
   const Ambulatorio({
     required this.comune,
     required this.ubicazione,
+    this.indirizzoNormalizzato,
+    this.noteIndirizzo,
     required this.principale,
     required this.orarioRaw,
     required this.fasce,
@@ -156,8 +160,49 @@ class Ambulatorio extends Equatable {
   bool get hasCoordinates => lat != null && lon != null;
   LatLng? get point => hasCoordinates ? LatLng(lat!, lon!) : null;
 
+  /// Clean, title-cased street address for display.
+  String get displayAddress {
+    final norm = indirizzoNormalizzato?.trim();
+    if (norm != null && norm.isNotEmpty) return norm;
+    return _fallbackPrettyAddress(ubicazione);
+  }
+
+  /// Extra human-useful note preserved from raw ESTAR string (e.g. "Torretta", "Casa della Salute").
+  String? get extraAddressNote {
+    final note = noteIndirizzo?.trim();
+    if (note != null && note.isNotEmpty) return note;
+    return null;
+  }
+
   String get fullAddress =>
-      comune.isEmpty ? ubicazione : '$ubicazione, $comune';
+      comune.isEmpty ? displayAddress : '$displayAddress, $comune';
+
+  static String _fallbackPrettyAddress(String raw) {
+    final s = raw.trim();
+    if (s.isEmpty) return s;
+    // Only title-case if raw looks like ALL CAPS or all lowercase
+    final isAllCaps = s == s.toUpperCase() && s != s.toLowerCase();
+    final isAllLower = s == s.toLowerCase() && s != s.toUpperCase();
+    if (!isAllCaps && !isAllLower) return s;
+    const lowerWords = {
+      'di', 'del', 'della', 'dello', 'dei', 'degli', 'delle',
+      'da', 'in', 'a', 'al', 'alla', 'sul', 'sulla', 'e', 'ed', 'con', 'per', 'c/o',
+    };
+    final words = s.replaceAll(RegExp(r'\s+'), ' ').split(' ');
+    final out = <String>[];
+    for (var i = 0; i < words.length; i++) {
+      final w = words[i];
+      final wl = w.toLowerCase();
+      if (i > 0 && lowerWords.contains(wl)) {
+        out.add(wl);
+      } else if (RegExp(r'^[a-z]\.$').hasMatch(wl)) {
+        out.add(w.toUpperCase());
+      } else if (wl.isNotEmpty) {
+        out.add('${wl[0].toUpperCase()}${wl.substring(1)}');
+      }
+    }
+    return out.join(' ');
+  }
 
   /// Stable key for grouping multiple doctors practicing at the same office.
   String get locationKey {
@@ -172,6 +217,8 @@ class Ambulatorio extends Equatable {
     return Ambulatorio(
       comune: (json['comune'] as String?) ?? '',
       ubicazione: (json['ubicazione'] as String?) ?? '',
+      indirizzoNormalizzato: json['indirizzoNormalizzato'] as String?,
+      noteIndirizzo: json['noteIndirizzo'] as String?,
       principale: (json['principale'] as bool?) ?? false,
       orarioRaw: (json['orario'] as String?) ?? '',
       fasce: fasceRaw
@@ -189,6 +236,8 @@ class Ambulatorio extends Equatable {
   List<Object?> get props => [
         comune,
         ubicazione,
+        indirizzoNormalizzato,
+        noteIndirizzo,
         principale,
         orarioRaw,
         fasce,
@@ -294,6 +343,7 @@ class ClinicGroup extends Equatable {
   final LatLng point;
   final String comune;
   final String ubicazione;
+  final String? noteIndirizzo;
   final GeoPrecision geoPrecision;
   final double? distanceKm;
   final List<OfficeEntry> entries;
@@ -303,6 +353,7 @@ class ClinicGroup extends Equatable {
     required this.point,
     required this.comune,
     required this.ubicazione,
+    this.noteIndirizzo,
     required this.geoPrecision,
     required this.distanceKm,
     required this.entries,
@@ -314,8 +365,16 @@ class ClinicGroup extends Equatable {
   bool get hasAnyAvailable => availableDoctorsCount > 0;
 
   @override
-  List<Object?> get props =>
-      [locationKey, point, comune, ubicazione, geoPrecision, distanceKm, entries];
+  List<Object?> get props => [
+        locationKey,
+        point,
+        comune,
+        ubicazione,
+        noteIndirizzo,
+        geoPrecision,
+        distanceKm,
+        entries,
+      ];
 }
 
 class ToscanaDataset extends Equatable {

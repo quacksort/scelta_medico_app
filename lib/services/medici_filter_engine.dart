@@ -49,6 +49,10 @@ class MediciFilterEngine {
     final results = <OfficeEntry>[];
 
     for (final m in medici) {
+      if (filter.selectedDoctorIds.isNotEmpty &&
+          !filter.selectedDoctorIds.contains(m.id)) {
+        continue;
+      }
       if (m.tipologia == DoctorType.mmg && !filter.includeMmg) continue;
       if (m.tipologia == DoctorType.pls && !filter.includePls) continue;
       if (filter.onlyAvailable && !m.isAvailable) continue;
@@ -63,7 +67,7 @@ class MediciFilterEngine {
 
         if (queryTokens.isNotEmpty) {
           final searchable =
-              '${m.nome} ${m.cognome} ${m.ambito} ${m.aft ?? ''} ${a.comune} ${a.ubicazione}'
+              '${m.nome} ${m.cognome} ${m.ambito} ${m.aft ?? ''} ${a.comune} ${a.displayAddress} ${a.ubicazione} ${a.extraAddressNote ?? ''}'
                   .toLowerCase();
           final matchesAll = queryTokens.every(searchable.contains);
           if (!matchesAll) continue;
@@ -139,11 +143,19 @@ class MediciFilterEngine {
     for (final entry in map.entries) {
       final list = entry.value;
       final first = list.first;
+      // Collect distinct extra address notes (e.g. "Torretta", "Casa della Salute")
+      final notes = list
+          .map((e) => e.ambulatorio.extraAddressNote)
+          .whereType<String>()
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toSet();
       groups.add(ClinicGroup(
         locationKey: entry.key,
         point: first.ambulatorio.point!,
         comune: first.ambulatorio.comune,
-        ubicazione: first.ambulatorio.ubicazione,
+        ubicazione: first.ambulatorio.displayAddress,
+        noteIndirizzo: notes.isEmpty ? null : notes.join(' · '),
         geoPrecision: first.ambulatorio.geoPrecision,
         distanceKm: first.distanceKm,
         entries: list,

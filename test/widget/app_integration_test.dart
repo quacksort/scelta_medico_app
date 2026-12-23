@@ -147,7 +147,7 @@ void main() {
   testWidgets(
       'End-to-end flow: address Enter search, custom N km radius, shared clinic sheet',
       (tester) async {
-    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.physicalSize = const Size(1280, 960);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
@@ -221,7 +221,7 @@ void main() {
   testWidgets('Exposes accessible semantic labels for screen readers',
       (tester) async {
     final handle = tester.ensureSemantics();
-    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.physicalSize = const Size(1280, 960);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 

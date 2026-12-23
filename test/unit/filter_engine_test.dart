@@ -350,5 +350,19 @@ void main() {
       );
       expect(d, inInclusiveRange(65.0, 75.0));
     });
+
+    test('multi-select selectedDoctorIds isolates only chosen doctors', () {
+      final picked = MediciFilterEngine.filterAndSort(
+        medici: sampleMedici,
+        filter: const SearchFilter(
+          includeMmg: true,
+          includePls: true,
+          onlyAvailable: false,
+          radiusKm: null,
+          selectedDoctorIds: {'1', '4'},
+        ),
+      );
+      expect(picked.map((e) => e.medico.id).toSet(), {'1', '4'});
+    });
   });
 }

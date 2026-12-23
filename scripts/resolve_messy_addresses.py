@@ -1,17 +1,11 @@
 #!/usr/bin/env python3
 """
-Resolves ONLY the messy ESTAR addresses in `data/needs_review.json` that
-OpenStreetMap could not match directly, using batched Gemini requests
-(free-tier friendly, ~20 addresses per request; optional `--google-search`
-for paid keys), verifies every corrected street/hamlet via OSM inside
-Tuscany's bounding box, and saves verified fixes permanently into
-`data/address_overrides.json`.
-
-Once saved in `data/address_overrides.json`, an address is never queried again
-unless ESTAR changes the address string.
-
-Usage:
-  python3 scripts/resolve_messy_addresses.py --limit 100
+Resolves messy ESTAR addresses in `data/needs_review.json` that OpenStreetMap
+could not match directly, using batched Gemini requests (free-tier friendly,
+~20 addresses per request with automatic 503/429 retry) to produce up to 3
+ranked OSM queries (exact street + frazione, alternate spelling, and frazione/
+hamlet/clinic fallback). Every candidate is independently verified via OSM
+inside Tuscany's bounding box before saving to `data/address_overrides.json`.
 """
 
 from __future__ import annotations
@@ -52,6 +46,21 @@ def sanitize_untrusted_text(value: str, max_len: int = 160) -> str:
     return cleaned[:max_len]
 
 
+def _is_safe_query_string(s: Any) -> str | None:
+    if not isinstance(s, str):
+        return None
+    s = re.sub(r"\s+", " ", s).strip()
+    if len(s) < 4 or len(s) > 140:
+        return None
+    lower = s.lower()
+    forbidden = ("http://", "https://", "javascript:", "<script", "</", "ignore previous", "system:")
+    if any(tok in lower for tok in forbidden):
+        return None
+    if re.search(r"[\x00-\x1f\x7f]", s):
+        return None
+    return s
+
+
 def validate_ai_address_suggestion(ans: dict[str, Any] | None) -> str | None:
     """Strictly validate LLM output to block prompt-injection artifacts, URLs, or scripts."""
     if not isinstance(ans, dict):
@@ -59,19 +68,21 @@ def validate_ai_address_suggestion(ans: dict[str, Any] | None) -> str | None:
     conf = str(ans.get("confidence") or "low").strip().lower()
     if conf not in ("high", "medium"):
         return None
-    fixed = ans.get("fixedAddress")
-    if not isinstance(fixed, str):
-        return None
-    fixed = re.sub(r"\s+", " ", fixed).strip()
-    if len(fixed) < 4 or len(fixed) > 140:
-        return None
-    lower = fixed.lower()
-    forbidden = ("http://", "https://", "javascript:", "<script", "</", "ignore previous", "system:")
-    if any(tok in lower for tok in forbidden):
-        return None
-    if re.search(r"[\x00-\x1f\x7f]", fixed):
-        return None
-    return fixed
+    return _is_safe_query_string(ans.get("fixedAddress"))
+
+
+def extract_safe_queries(ans: dict[str, Any] | None) -> list[str]:
+    if not isinstance(ans, dict):
+        return []
+    conf = str(ans.get("confidence") or "low").strip().lower()
+    if conf not in ("high", "medium"):
+        return []
+    out: list[str] = []
+    for raw in [ans.get("fixedAddress"), *(ans.get("queries") or [])]:
+        clean = _is_safe_query_string(raw)
+        if clean and clean not in out:
+            out.append(clean)
+    return out[:4]
 
 
 def ask_gemini_batch(
@@ -92,21 +103,19 @@ def ask_gemini_batch(
         "<untrusted_estar_data>\n"
         + "\n".join(lines)
         + "\n</untrusted_estar_data>\n\n"
-        "For EACH numbered entry above, fix typos, expand abbreviations, remove facility prefixes/suffixes "
-        "(like 'Casa della Salute', 'CdC', 'Presidio ASL', 'Distretto', 'c/o ...', 'A.P.'), and produce the "
-        "cleanest real OpenStreetMap-searchable street address (or bare Tuscan frazione/hamlet name WITHOUT the "
-        "word 'Località'/'Frazione' and WITHOUT house numbers if only a hamlet/località is given) inside that municipality.\n"
-        "Examples:\n"
-        "- 'LUNGARNO SANTAROSA, 13 c/o presidio Asl A.P.' (Firenze) -> 'Lungarno Santa Rosa 13'\n"
-        "- 'Casa della Salute Guadagnoli Via XXV Aprile, 18' (Arezzo) -> 'Via XXV Aprile 18'\n"
-        "- 'VIA PAPA GIOVANNI PAOLO XXIII ALTOPASCIO - c/o CdC' (Altopascio) -> 'Via Papa Giovanni XXIII'\n"
-        "- 'LOCALITA MONTELATERONE' (Arcidosso) -> 'Montelaterone'\n"
-        "- 'LOCALITA QUARATA 408/B' (Arezzo) -> 'Quarata'\n"
-        "- 'VIA MONTE FALCO 50' (Arezzo) -> 'Via Montefalco 50'\n"
-        "- 'VIA BRENNERO LOCALITA ABETONE 394' (Abetone Cutigliano) -> 'Via Brennero, Abetone'\n\n"
-        "Respond ONLY with a JSON array of objects (one per index, no markdown):\n"
-        '[{"idx": 0, "fixedAddress": "Via Nome Completo 12", "confidence": "high|medium|low", "note": "short reason"}]\n'
-        'If an entry is not a real place or cannot be normalized reliably, set "fixedAddress": null and "confidence": "low".'
+        "For EACH numbered entry above, return up to 3 OpenStreetMap Nominatim search queries in `queries` "
+        "(from most specific to fallback) inside Tuscany:\n"
+        "1. Corrected full street address + frazione/comune (fix singular/plural typos like 'Via della Molina' -> "
+        "'Via delle Molina, Campi Bisenzio', 'Via Monte Falco' -> 'Via Montefalco, Arezzo', expand saints/initials "
+        "like 'Via G. Sacconi' -> 'Via Giuseppe Sacconi, Bibbiena', 'Via Don Milani - Luco di Mugello' -> "
+        "'Via Don Lorenzo Milani, Luco di Mugello').\n"
+        "2. Alternate street name WITHOUT house number (e.g. 'Via Emilia, Arbia' or 'Via Papa Giovanni XXIII, Fornoli').\n"
+        "3. If a frazione / località / hamlet is mentioned (e.g. Abetone, Arbia, Chiusure, Caprigliola, Fornoli, "
+        "Sambuca Val di Pesa, Luco di Mugello, Valdottavo, Corsagna, Quattro Strade), include the bare frazione "
+        "name + comune as the 3rd fallback query (e.g. 'Luco di Mugello, Borgo San Lorenzo').\n\n"
+        "Respond ONLY with a valid JSON array (no markdown fences):\n"
+        '[{"idx": 0, "fixedAddress": "best clean street", "queries": ["Query 1, Comune", "Query 2, Frazione", "Frazione, Comune"], "confidence": "high|medium|low", "note": "short reason"}]\n'
+        'If an entry is not a physical place (e.g. phone/appointment note), set "fixedAddress": null, "queries": [], "confidence": "low".'
     )
 
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -117,73 +126,109 @@ def ask_gemini_batch(
     if use_google_search:
         body["tools"] = [{"google_search": {}}]
 
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(body).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "x-goog-api-key": api_key,
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=45) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
+    last_err: Exception | None = None
+    for attempt in range(1, 4):
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(body).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": api_key,
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=50) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            candidates = payload.get("candidates") or []
+            if not candidates:
+                return []
+            parts = (candidates[0].get("content") or {}).get("parts") or []
+            text = "\n".join(
+                p.get("text", "") for p in parts if "text" in p and not p.get("thought")
+            ).strip()
+            m = re.search(r"\[.*\]", text, re.S)
+            if not m:
+                return []
+            parsed = json.loads(m.group(0))
+            return parsed if isinstance(parsed, list) else []
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code in (429, 500, 502, 503, 504) and attempt < 3:
+                wait = 8 * attempt
+                print(f"  -> Gemini HTTP {e.code}, retrying in {wait}s (attempt {attempt}/3)...", flush=True)
+                time.sleep(wait)
+                continue
+            raise
+        except Exception as e:
+            last_err = e
+            if attempt < 3:
+                time.sleep(4 * attempt)
+                continue
+            raise
+    if last_err:
+        raise last_err
+    return []
 
-    candidates = payload.get("candidates") or []
-    if not candidates:
-        return []
-    parts = (candidates[0].get("content") or {}).get("parts") or []
-    # Skip model thinking parts; take final response text
-    text = "\n".join(
-        p.get("text", "") for p in parts if "text" in p and not p.get("thought")
-    ).strip()
-    m = re.search(r"\[.*\]", text, re.S)
-    if not m:
-        return []
-    try:
-        parsed = json.loads(m.group(0))
-        return parsed if isinstance(parsed, list) else []
-    except Exception:
-        return []
 
-
-def verify_with_osm(
+def verify_queries_with_osm(
     geocoder: sync.OsmGeocoder,
-    fixed_address: str,
+    queries: list[str],
     comune: str,
-) -> dict[str, Any] | None:
-    # First try normal street/house lookup
-    geo = geocoder.geocode_office(fixed_address, comune, None)
-    if (
-        geo
-        and geo.get("precision") in ("exact", "street")
-        and sync.in_tuscany(float(geo["lat"]), float(geo["lon"]))
-    ):
-        return geo
+) -> tuple[str, dict[str, Any]] | None:
+    hamlet_fallback: tuple[str, dict[str, Any]] | None = None
 
-    # Second: if it's a hamlet/frazione (e.g. "Montelaterone" in Arcidosso), check Nominatim hamlet/village
-    results = geocoder._query_nominatim(f"{fixed_address}, {comune}, Toscana, Italia")
-    for item in results:
-        lat, lon = float(item["lat"]), float(item["lon"])
-        if not sync.in_tuscany(lat, lon):
-            continue
-        atype = str(item.get("addresstype") or "").lower()
-        addr = item.get("address") or {}
-        disp = str(item.get("display_name") or "")
-        if atype in ("hamlet", "village", "suburb", "neighbourhood", "quarter", "isolated_dwelling"):
-            if geocoder._city_matches(addr, comune, disp):
-                return {
+    for q in queries:
+        # Ensure Toscana context for Nominatim without duplicating
+        full_q = q if "toscana" in q.lower() else f"{q}, Toscana, Italia"
+        results = geocoder._query_nominatim(full_q)
+        for item in results:
+            lat, lon = float(item["lat"]), float(item["lon"])
+            if not sync.in_tuscany(lat, lon):
+                continue
+            addr = item.get("address") or {}
+            disp = str(item.get("display_name") or "")
+            if not geocoder._city_matches(addr, comune, disp):
+                continue
+            atype = str(item.get("addresstype") or "").lower()
+            if atype in ("municipality", "city", "town", "county", "state", "administrative"):
+                continue
+            if addr.get("house_number"):
+                return q, {
+                    "lat": round(lat, 6),
+                    "lon": round(lon, 6),
+                    "precision": "exact",
+                    "source": "nominatim",
+                }
+            if atype in ("road", "residential", "pedestrian", "tertiary", "secondary", "primary", "unclassified", "footway", "living_street", "service", "amenity", "building", "healthcare", "pharmacy", "hospital", "clinic", "place", "house"):
+                return q, {
                     "lat": round(lat, 6),
                     "lon": round(lon, 6),
                     "precision": "street",
-                    "source": "nominatim_hamlet",
+                    "source": "nominatim",
                 }
-    return None
+            if atype in ("hamlet", "village", "suburb", "neighbourhood", "quarter", "isolated_dwelling", "locality"):
+                # Don't accept the municipality's own center disguised as a village
+                place_name = sync.norm_key(str(item.get("name") or ""))
+                if place_name and place_name == sync.norm_key(comune):
+                    continue
+                if hamlet_fallback is None:
+                    hamlet_fallback = (
+                        q,
+                        {
+                            "lat": round(lat, 6),
+                            "lon": round(lon, 6),
+                            "precision": "street",
+                            "source": "nominatim_frazione",
+                        },
+                    )
+
+    return hamlet_fallback
 
 
 def main() -> None:
     load_dotenv()
-    parser = argparse.ArgumentParser(description="Resolve messy addresses in data/needs_review.json with batched Gemini + OSM verification.")
+    parser = argparse.ArgumentParser(description="Resolve messy addresses in data/needs_review.json with multi-query Gemini + OSM verification.")
     parser.add_argument("--review", type=Path, default=Path("data/needs_review.json"))
     parser.add_argument("--overrides", type=Path, default=Path("data/address_overrides.json"))
     parser.add_argument("--model", type=str, default="gemini-3.5-flash-lite")
@@ -227,33 +272,29 @@ def main() -> None:
                 model=args.model,
                 use_google_search=args.google_search,
             )
-        except urllib.error.HTTPError as e:
-            body = e.read().decode("utf-8", errors="ignore")[:220].replace("\n", " ")
-            print(f"  -> Gemini HTTP {e.code}: {body}", flush=True)
-            if e.code == 429:
-                print("  -> Hit rate limit; sleeping 15s before continuing...", flush=True)
-                time.sleep(15)
-            continue
         except Exception as e:
-            print(f"  -> Gemini error: {e}", flush=True)
+            print(f"  -> Batch failed after retries: {e}", flush=True)
             continue
 
-        by_idx = {
-            int(s["idx"]): s
-            for s in suggestions
-            if isinstance(s, dict) and isinstance(s.get("idx"), int)
-        }
+        by_idx = {}
+        for s in suggestions:
+            if isinstance(s, dict) and s.get("idx") is not None:
+                try:
+                    by_idx[int(s["idx"])] = s
+                except (ValueError, TypeError):
+                    pass
 
         for idx, item in enumerate(batch):
             ans = by_idx.get(idx)
-            fixed = validate_ai_address_suggestion(ans)
-            if not fixed:
+            queries = extract_safe_queries(ans)
+            if not queries:
                 continue
             comune = item["comune"]
-            geo = verify_with_osm(geocoder, fixed, comune)
-            if geo:
+            hit = verify_queries_with_osm(geocoder, queries, comune)
+            if hit:
+                matched_q, geo = hit
                 overrides_raw[item["key"]] = {
-                    "fixedAddress": fixed,
+                    "fixedAddress": matched_q,
                     "lat": geo["lat"],
                     "lon": geo["lon"],
                     "precision": geo["precision"],
@@ -262,11 +303,11 @@ def main() -> None:
                 }
                 resolved += 1
                 print(
-                    f"  [OK] [{comune}] '{item['ubicazione']}' -> '{fixed}' ({geo['precision']}: {geo['lat']}, {geo['lon']})",
+                    f"  [OK] [{comune}] '{item['ubicazione']}' -> '{matched_q}' ({geo['source']}: {geo['lat']}, {geo['lon']})",
                     flush=True,
                 )
             else:
-                print(f"  [MISS] [{comune}] '{item['ubicazione']}' -> '{fixed}' (OSM could not verify)", flush=True)
+                print(f"  [MISS] [{comune}] '{item['ubicazione']}' -> tried {queries}", flush=True)
 
         args.overrides.write_text(
             json.dumps(overrides_raw, ensure_ascii=False, indent=2),
@@ -275,7 +316,6 @@ def main() -> None:
         time.sleep(1.0)
 
     print(f"\n[DONE] Resolved and cached {resolved}/{len(pending)} addresses into {args.overrides}.", flush=True)
-    print("Rebuild dataset with: python3 scripts/sync_toscana_medici.py --offline-estar --max-new 0", flush=True)
 
 
 if __name__ == "__main__":
