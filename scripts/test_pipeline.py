@@ -46,6 +46,8 @@ class TestAddressCleaningAndBoundingBox(unittest.TestCase):
     def test_detects_non_physical_office_entries(self) -> None:
         self.assertTrue(sync.is_non_physical_office("CONTATTABILITA' TELEFONICA, FIRENZE"))
         self.assertTrue(sync.is_non_physical_office("PER APPUNTAMENTO, FIRENZE"))
+        self.assertTrue(sync.is_non_physical_office("PER PRENOTARE APPUNTAMENTI, FUCECCHIO"))
+        self.assertTrue(sync.is_non_physical_office("VISITE E VACCINI, SESTO FIORENTINO"))
         self.assertTrue(sync.is_non_physical_office("per richiesta visite domiciliari, CASTELFIORENTINO"))
         self.assertFalse(sync.is_non_physical_office("VIA ROMA 65 - 1° e 3° mercoledì del mese, LONDA"))
 
