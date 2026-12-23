@@ -68,6 +68,16 @@ class TestAddressCleaningAndBoundingBox(unittest.TestCase):
         self.assertFalse(sync.in_tuscany(41.9028, 12.4964))  # Roma
         self.assertFalse(sync.in_tuscany(0.0, 0.0))          # Null Island
 
+    def test_city_matches_handles_unione_dei_comuni_via_display_name(self) -> None:
+        addr = {
+            "village": "Montelaterone",
+            "municipality": "Unione dei Comuni Montani Amiata Grossetana",
+            "county": "Grosseto",
+        }
+        disp = "Montelaterone, Arcidosso, Unione dei Comuni Montani Amiata Grossetana, Grosseto, Toscana"
+        self.assertTrue(sync.OsmGeocoder._city_matches(addr, "Arcidosso", disp))
+        self.assertFalse(sync.OsmGeocoder._city_matches(addr, "Firenze", disp))
+
 
 class TestOverridesPrecedence(unittest.TestCase):
     def test_load_overrides_ignores_comment_keys(self) -> None:

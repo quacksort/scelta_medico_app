@@ -456,7 +456,7 @@ class OsmGeocoder:
             return []
 
     @staticmethod
-    def _city_matches(props: dict[str, Any], expected_comune: str) -> bool:
+    def _city_matches(props: dict[str, Any], expected_comune: str, display_name: str = "") -> bool:
         exp = norm_key(expected_comune)
         if not exp:
             return True
@@ -469,6 +469,7 @@ class OsmGeocoder:
             props.get("district", ""),
             props.get("locality", ""),
             props.get("name", ""),
+            display_name,
         ]
         joined = " ".join(norm_key(str(f)) for f in fields if f)
         if exp in joined:
@@ -536,7 +537,8 @@ class OsmGeocoder:
                     if not in_tuscany(lat, lon):
                         continue
                     addr = item.get("address") or {}
-                    if self._city_matches(addr, comune):
+                    disp = str(item.get("display_name") or "")
+                    if self._city_matches(addr, comune, disp):
                         prec = "exact" if addr.get("house_number") else "street"
                         if item.get("addresstype") in ("municipality", "city", "town", "village"):
                             prec = "comune"
