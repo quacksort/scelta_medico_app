@@ -43,7 +43,7 @@ class SearchFilter extends Equatable {
     this.query = '',
     this.includeMmg = true,
     this.includePls = false,
-    this.onlyAvailable = true,
+    this.onlyAvailable = false,
     this.radiusKm = 5.0,
     this.weekday,
     this.timePeriod = TimeSlotPeriod.all,

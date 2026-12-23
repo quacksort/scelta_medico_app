@@ -171,27 +171,51 @@ class MediciFilterEngine {
   }
 
   /// Fast zoom-aware spatial grid clustering for smooth map rendering across
-  /// all ~2,500 Tuscan offices.
+  /// all ~2,500 Tuscan offices. When [minLat]/[maxLat]/[minLon]/[maxLon] are
+  /// provided, off-screen clinics are culled before clustering so zoomed-in views
+  /// only lay out the ~20–60 visible pins instead of all ~2,200 clinics.
   static List<MapCluster> clusterClinics(
     List<ClinicGroup> clinics,
-    double zoom,
-  ) {
+    double zoom, {
+    double? minLat,
+    double? maxLat,
+    double? minLon,
+    double? maxLon,
+  }) {
     if (clinics.isEmpty) return const [];
+
+    final hasBounds = minLat != null &&
+        maxLat != null &&
+        minLon != null &&
+        maxLon != null;
+    final visible = hasBounds
+        ? clinics
+            .where((c) =>
+                c.point.latitude >= minLat &&
+                c.point.latitude <= maxLat &&
+                c.point.longitude >= minLon &&
+                c.point.longitude <= maxLon)
+            .toList(growable: false)
+        : clinics;
+    if (visible.isEmpty) return const [];
+
     // At zoom >= 14.5 show individual clinics without clustering.
     if (zoom >= 14.5) {
-      return clinics
+      return visible
           .map((c) => MapCluster(center: c.point, clinics: [c]))
           .toList(growable: false);
     }
 
     // Cell size in degrees shrinks exponentially with zoom.
-    final cellSize = 60.0 / math.pow(2.0, zoom);
-    final buckets = <String, List<ClinicGroup>>{};
+    final cellSize = 68.0 / math.pow(2.0, zoom);
+    final buckets = <int, List<ClinicGroup>>{};
 
-    for (final c in clinics) {
+    for (final c in visible) {
       final gx = (c.point.longitude / cellSize).floor();
       final gy = (c.point.latitude / cellSize).floor();
-      buckets.putIfAbsent('$gx:$gy', () => []).add(c);
+      // Pack 2D grid coords into one integer key (zero string allocation per clinic)
+      final key = (gx * 1000003) ^ gy;
+      (buckets[key] ??= []).add(c);
     }
 
     return buckets.values.map((list) {

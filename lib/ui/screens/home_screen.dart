@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen>
     with TickerProviderStateMixin {
   final MapController _mapController = MapController();
   late final SmoothMapMover _mapMover;
-  double _mobileSheetExtent = 0.30;
+  final ValueNotifier<double> _mobileSheetExtent = ValueNotifier<double>(0.32);
 
   @override
   void initState() {
@@ -39,6 +39,7 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   void dispose() {
+    _mobileSheetExtent.dispose();
     _mapMover.dispose();
     super.dispose();
   }
@@ -375,11 +376,20 @@ class _HomeScreenState extends State<HomeScreen>
                   ),
                 ),
                 const SizedBox(height: 8),
-                _ResultsSummaryStrip(state: state),
                 Expanded(
-                  child: _OfficesListView(
-                    state: state,
-                    onTapEntry: (e) => _onOfficeCardTapped(context, state, e),
+                  child: SelectionArea(
+                    child: Column(
+                      children: [
+                        _ResultsSummaryStrip(state: state),
+                        Expanded(
+                          child: _OfficesListView(
+                            state: state,
+                            onTapEntry: (e) =>
+                                _onOfficeCardTapped(context, state, e),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -405,12 +415,7 @@ class _HomeScreenState extends State<HomeScreen>
 
   Widget _buildMobileLayout(BuildContext context, MediciState state) {
     final cubit = context.read<MediciCubit>();
-    final mq = MediaQuery.of(context);
-    final topPadding = mq.padding.top;
-    final screenHeight = mq.size.height;
-    final mapBottomPadding =
-        (screenHeight * _mobileSheetExtent.clamp(0.14, 0.50)) + 10;
-    final showMapControls = _mobileSheetExtent <= 0.52;
+    final topPadding = MediaQuery.of(context).padding.top;
 
     return Scaffold(
       body: Stack(
@@ -425,8 +430,7 @@ class _HomeScreenState extends State<HomeScreen>
               selectedUsl: state.filter.usl,
               onSelectClinic: (c) => _onMapPinTapped(context, c),
               onLongPressMap: (pt) => _onMapLongPressed(context, pt),
-              bottomControlPadding: mapBottomPadding,
-              showBottomControls: showMapControls,
+              mobileSheetExtentListenable: _mobileSheetExtent,
             ),
           ),
           Positioned(
@@ -482,53 +486,46 @@ class _HomeScreenState extends State<HomeScreen>
           ),
           NotificationListener<DraggableScrollableNotification>(
             onNotification: (notification) {
-              if ((notification.extent - _mobileSheetExtent).abs() >= 0.005) {
-                setState(() => _mobileSheetExtent = notification.extent);
+              // Update ValueNotifier directly (zero HomeScreen/Map rebuilds during swipe!)
+              if ((notification.extent - _mobileSheetExtent.value).abs() >=
+                  0.004) {
+                _mobileSheetExtent.value = notification.extent;
               }
               return false;
             },
             child: DraggableScrollableSheet(
-              initialChildSize: 0.30,
+              initialChildSize: 0.32,
               minChildSize: 0.14,
               maxChildSize: 0.86,
               snap: true,
-              snapSizes: const [0.14, 0.34, 0.84],
+              snapSizes: const [0.14, 0.36, 0.85],
               builder: (context, scrollController) {
-                return Container(
-                  decoration: const BoxDecoration(
-                    color: AppTheme.surfaceBg,
-                    borderRadius:
-                        BorderRadius.vertical(top: Radius.circular(22)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Color(0x280F172A),
-                        blurRadius: 16,
-                        offset: Offset(0, -4),
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 10),
-                      Container(
-                        width: 40,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFCBD5E1),
-                          borderRadius: BorderRadius.circular(2),
+                return RepaintBoundary(
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: AppTheme.surfaceBg,
+                      borderRadius:
+                          BorderRadius.vertical(top: Radius.circular(22)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Color(0x280F172A),
+                          blurRadius: 16,
+                          offset: Offset(0, -4),
                         ),
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius:
+                          const BorderRadius.vertical(top: Radius.circular(22)),
+                      // Put handle + summary strip inside CustomScrollView so dragging
+                      // ANYWHERE on the sheet (handle, header, or cards) swipes smoothly!
+                      child: _MobileOfficesSheetContent(
+                        state: state,
+                        scrollController: scrollController,
+                        onTapEntry: (e) =>
+                            _onOfficeCardTapped(context, state, e),
                       ),
-                      const SizedBox(height: 8),
-                      _ResultsSummaryStrip(state: state),
-                      Expanded(
-                        child: _OfficesListView(
-                          state: state,
-                          scrollController: scrollController,
-                          onTapEntry: (e) =>
-                              _onOfficeCardTapped(context, state, e),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 );
               },
@@ -694,12 +691,10 @@ class _OfficesListView extends StatelessWidget {
   const _OfficesListView({
     required this.state,
     required this.onTapEntry,
-    this.scrollController,
   });
 
   final MediciState state;
   final ValueChanged<OfficeEntry> onTapEntry;
-  final ScrollController? scrollController;
 
   @override
   Widget build(BuildContext context) {
@@ -707,7 +702,6 @@ class _OfficesListView extends StatelessWidget {
     final items = state.filteredOffices;
     if (items.isEmpty) {
       return ListView(
-        controller: scrollController,
         padding: const EdgeInsets.all(24),
         children: [
           const SizedBox(height: 16),
@@ -753,7 +747,6 @@ class _OfficesListView extends StatelessWidget {
     }
 
     return ListView.separated(
-      controller: scrollController,
       padding: const EdgeInsets.fromLTRB(14, 2, 14, 24),
       itemCount: items.length,
       separatorBuilder: (context, index) => const SizedBox(height: 10),
@@ -767,6 +760,122 @@ class _OfficesListView extends StatelessWidget {
           onTap: () => onTapEntry(entry),
         );
       },
+    );
+  }
+}
+
+/// Unified CustomScrollView for the mobile bottom sheet so swiping ANYWHERE
+/// on the grab handle, summary header, tip banner, or clinic cards smoothly
+/// drags the DraggableScrollableSheet up and down without rebuilding the map.
+class _MobileOfficesSheetContent extends StatelessWidget {
+  const _MobileOfficesSheetContent({
+    required this.state,
+    required this.scrollController,
+    required this.onTapEntry,
+  });
+
+  final MediciState state;
+  final ScrollController scrollController;
+  final ValueChanged<OfficeEntry> onTapEntry;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
+    final items = state.filteredOffices;
+
+    return CustomScrollView(
+      controller: scrollController,
+      physics: const ClampingScrollPhysics(),
+      slivers: [
+        SliverToBoxAdapter(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 10, bottom: 8),
+                child: Center(
+                  child: Container(
+                    width: 44,
+                    height: 4.5,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF94A3B8),
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+                ),
+              ),
+              _ResultsSummaryStrip(state: state),
+            ],
+          ),
+        ),
+        if (items.isEmpty)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                children: [
+                  const SizedBox(height: 12),
+                  const Icon(Icons.search_off_rounded,
+                      size: 44, color: Color(0xFF94A3B8)),
+                  const SizedBox(height: 12),
+                  Text(
+                    s.noOfficesFound,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF334155),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    s.noOfficesHint,
+                    textAlign: TextAlign.center,
+                    style:
+                        const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  ),
+                  const SizedBox(height: 16),
+                  OutlinedButton(
+                    onPressed: () {
+                      final cubit = context.read<MediciCubit>();
+                      if (state.filter.radiusKm != null &&
+                          state.userLocation != null) {
+                        cubit.setRadiusKm(state.filter.radiusKm! * 2);
+                      } else {
+                        cubit.resetFilters();
+                      }
+                    },
+                    child: Text(
+                      (state.filter.radiusKm != null &&
+                              state.userLocation != null)
+                          ? s.doubleRadius(state.filter.radiusKm! * 2)
+                          : s.resetFilters,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(14, 2, 14, 24),
+            sliver: SliverList.builder(
+              itemCount: items.length,
+              itemBuilder: (context, index) {
+                final entry = items[index];
+                final isSelected = state.selectedClinic?.locationKey ==
+                    entry.ambulatorio.locationKey;
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: OfficeCard(
+                    entry: entry,
+                    isSelected: isSelected,
+                    onTap: () => onTapEntry(entry),
+                  ),
+                );
+              },
+            ),
+          ),
+      ],
     );
   }
 }

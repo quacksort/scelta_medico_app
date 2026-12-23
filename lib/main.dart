@@ -1,6 +1,4 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:scelta_medico_app/cubit/medici_cubit.dart';
 import 'package:scelta_medico_app/l10n/app_strings.dart';
@@ -12,9 +10,6 @@ import 'package:scelta_medico_app/ui/theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  if (kIsWeb) {
-    SemanticsBinding.instance.ensureSemantics();
-  }
   runApp(const SceltaMedicoApp());
 }
 
@@ -76,9 +71,7 @@ class _SceltaMedicoAppState extends State<SceltaMedicoApp> {
               locale: lang.locale,
               debugShowCheckedModeBanner: false,
               theme: AppTheme.build(),
-              home: SelectionArea(
-                child: HomeScreen(geocodingService: _geo),
-              ),
+              home: HomeScreen(geocodingService: _geo),
             );
           },
         ),

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -25,7 +26,7 @@ class MediciMap extends StatefulWidget {
     this.selectedUsl,
     this.onLongPressMap,
     this.bottomControlPadding = 16,
-    this.showBottomControls = true,
+    this.mobileSheetExtentListenable,
   });
 
   final MapController mapController;
@@ -37,7 +38,7 @@ class MediciMap extends StatefulWidget {
   final UslArea? selectedUsl;
   final ValueChanged<LatLng>? onLongPressMap;
   final double bottomControlPadding;
-  final bool showBottomControls;
+  final ValueListenable<double>? mobileSheetExtentListenable;
 
   @override
   State<MediciMap> createState() => _MediciMapState();
@@ -47,6 +48,12 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
   static const LatLng _tuscanyCenter = LatLng(43.52, 11.15);
   static Map<UslArea, List<List<LatLng>>>? _cachedUslPolygons;
   double _currentZoom = 8.8;
+  double? _cullMinLat;
+  double? _cullMaxLat;
+  double? _cullMinLon;
+  double? _cullMaxLon;
+  List<MapCluster>? _cachedClusters;
+  List<Polygon>? _cachedBuiltPolygons;
   late final SmoothMapMover _mover;
   Map<UslArea, List<List<LatLng>>>? _uslPolygons;
 
@@ -56,6 +63,7 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
     _mover = SmoothMapMover(vsync: this, mapController: widget.mapController);
     if (_cachedUslPolygons != null) {
       _uslPolygons = _cachedUslPolygons;
+      _rebuildPolygonsCache();
     } else {
       _loadUslBoundaries();
     }
@@ -81,11 +89,43 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
       }
       _cachedUslPolygons = parsed;
       if (mounted) {
-        setState(() => _uslPolygons = parsed);
+        setState(() {
+          _uslPolygons = parsed;
+          _rebuildPolygonsCache();
+        });
       }
     } catch (_) {
       // Optional visual overlay; ignore if unavailable in isolated widget tests
     }
+  }
+
+  void _rebuildPolygonsCache() {
+    _cachedBuiltPolygons = _buildUslPolygons();
+  }
+
+  void _invalidateClusters() {
+    _cachedClusters = null;
+  }
+
+  void _updateCullBounds(LatLngBounds visible) {
+    final latSpan = (visible.north - visible.south).abs();
+    final lonSpan = (visible.east - visible.west).abs();
+    // Generous 40% padding around viewport so panning never causes edge pop-in
+    final padLat = math.max(latSpan * 0.40, 0.04);
+    final padLon = math.max(lonSpan * 0.40, 0.04);
+    _cullMinLat = visible.south - padLat;
+    _cullMaxLat = visible.north + padLat;
+    _cullMinLon = visible.west - padLon;
+    _cullMaxLon = visible.east + padLon;
+  }
+
+  bool _needsBoundsRefresh(LatLngBounds visible) {
+    if (_cullMinLat == null) return true;
+    // Refresh only when the visible viewport approaches/exits the padded window
+    return visible.south < _cullMinLat! ||
+        visible.north > _cullMaxLat! ||
+        visible.west < _cullMinLon! ||
+        visible.east > _cullMaxLon!;
   }
 
   @override
@@ -97,6 +137,12 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
   @override
   void didUpdateWidget(covariant MediciMap oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (!identical(widget.clinics, oldWidget.clinics)) {
+      _invalidateClusters();
+    }
+    if (widget.selectedUsl != oldWidget.selectedUsl) {
+      _rebuildPolygonsCache();
+    }
     if (widget.userLocation != oldWidget.userLocation &&
         widget.userLocation != null) {
       final zoom = _zoomForRadius(widget.radiusKm);
@@ -127,8 +173,14 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
-    final clusters =
-        MediciFilterEngine.clusterClinics(widget.clinics, _currentZoom);
+    final clusters = _cachedClusters ??= MediciFilterEngine.clusterClinics(
+      widget.clinics,
+      _currentZoom,
+      minLat: _cullMinLat,
+      maxLat: _cullMaxLat,
+      minLon: _cullMinLon,
+      maxLon: _cullMaxLon,
+    );
 
     final regularMarkers = <Marker>[];
     Marker? selectedMarker;
@@ -175,47 +227,83 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
         ),
     ];
 
-    return SelectionContainer.disabled(
-      child: Stack(
-        children: [
-        FlutterMap(
-          mapController: widget.mapController,
-          options: MapOptions(
-            initialCenter: widget.userLocation?.point ?? _tuscanyCenter,
-            initialZoom: widget.userLocation != null
-                ? _zoomForRadius(widget.radiusKm)
-                : 8.8,
-            minZoom: 7.0,
-            maxZoom: 18.5,
-            onLongPress: widget.onLongPressMap == null
-                ? null
-                : (_, point) => widget.onLongPressMap!(point),
-            onPositionChanged: (camera, hasGesture) {
-              if ((camera.zoom - _currentZoom).abs() >= 0.25) {
-                setState(() => _currentZoom = camera.zoom);
-              }
-            },
-          ),
-          children: [
-            TileLayer(
-              urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-              userAgentPackageName: 'it.toscana.scelta_medico_app',
+    return Stack(
+      children: [
+        RepaintBoundary(
+          child: FlutterMap(
+            mapController: widget.mapController,
+            options: MapOptions(
+              initialCenter: widget.userLocation?.point ?? _tuscanyCenter,
+              initialZoom: widget.userLocation != null
+                  ? _zoomForRadius(widget.radiusKm)
+                  : 8.8,
+              minZoom: 7.0,
+              maxZoom: 18.5,
+              onLongPress: widget.onLongPressMap == null
+                  ? null
+                  : (_, point) => widget.onLongPressMap!(point),
+              onPositionChanged: (camera, hasGesture) {
+                final zoomChanged = (camera.zoom - _currentZoom).abs() >= 0.35;
+                final bounds = camera.visibleBounds;
+                final boundsChanged = _needsBoundsRefresh(bounds);
+                if (zoomChanged || boundsChanged) {
+                  setState(() {
+                    _currentZoom = camera.zoom;
+                    _updateCullBounds(bounds);
+                    _invalidateClusters();
+                  });
+                }
+              },
             ),
-            if (_uslPolygons != null)
-              PolygonLayer(polygons: _buildUslPolygons()),
-            if (circles.isNotEmpty) CircleLayer(circles: circles),
-            MarkerLayer(markers: markers),
-          ],
+            children: [
+              TileLayer(
+                urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                userAgentPackageName: 'it.toscana.scelta_medico_app',
+              ),
+              if (_cachedBuiltPolygons != null &&
+                  _cachedBuiltPolygons!.isNotEmpty)
+                PolygonLayer(polygons: _cachedBuiltPolygons!),
+              if (circles.isNotEmpty) CircleLayer(circles: circles),
+              MarkerLayer(markers: markers),
+            ],
+          ),
         ),
-        Positioned(
-          left: 10,
-          right: 68,
-          bottom: widget.bottomControlPadding,
-          child: IgnorePointer(
-            ignoring: !widget.showBottomControls,
-            child: AnimatedOpacity(
-              opacity: widget.showBottomControls ? 1.0 : 0.0,
-              duration: const Duration(milliseconds: 160),
+        if (widget.mobileSheetExtentListenable != null)
+          ValueListenableBuilder<double>(
+            valueListenable: widget.mobileSheetExtentListenable!,
+            builder: (context, extent, _) {
+              final screenHeight = MediaQuery.sizeOf(context).height;
+              final pad = (screenHeight * extent.clamp(0.14, 0.50)) + 10;
+              final show = extent <= 0.52;
+              return _buildOverlayControls(s, bottomPadding: pad, show: show);
+            },
+          )
+        else
+          _buildOverlayControls(
+            s,
+            bottomPadding: widget.bottomControlPadding,
+            show: true,
+          ),
+      ],
+    );
+  }
+
+  Widget _buildOverlayControls(
+    AppStrings s, {
+    required double bottomPadding,
+    required bool show,
+  }) {
+    return IgnorePointer(
+      ignoring: !show,
+      child: AnimatedOpacity(
+        opacity: show ? 1.0 : 0.0,
+        duration: const Duration(milliseconds: 140),
+        child: Stack(
+          children: [
+            Positioned(
+              left: 10,
+              right: 68,
+              bottom: bottomPadding,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
@@ -245,16 +333,9 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
                 ],
               ),
             ),
-          ),
-        ),
-        Positioned(
-          right: 12,
-          bottom: widget.bottomControlPadding,
-          child: IgnorePointer(
-            ignoring: !widget.showBottomControls,
-            child: AnimatedOpacity(
-              opacity: widget.showBottomControls ? 1.0 : 0.0,
-              duration: const Duration(milliseconds: 160),
+            Positioned(
+              right: 12,
+              bottom: bottomPadding,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -291,10 +372,9 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
                 ],
               ),
             ),
-          ),
+          ],
         ),
-      ],
-    ),
+      ),
     );
   }
 

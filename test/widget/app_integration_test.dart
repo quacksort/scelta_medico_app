@@ -160,14 +160,20 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Default filters: MMG=true, PLS=false, onlyAvailable=true
+    // Default filters: MMG=true, PLS=false, onlyAvailable=false (shows all MMG including 0-slot)
     expect(find.text('Dott. Giulia Neri'), findsOneWidget);
     expect(find.text('Dott. Marco Verdi'), findsOneWidget);
-    expect(find.text('Dott. Paolo Conti'), findsNothing);
+    expect(find.text('Dott. Paolo Conti'), findsNothing); // PLS is unchecked initially
 
-    // Enable Pediatri & include full doctors -> Prato doctor appears
+    // Enable Pediatri -> full Prato pediatrician appears right away because onlyAvailable=false by default
     await tester.tap(find.text('Pediatri'));
     await tester.pumpAndSettle();
+    expect(find.text('Dott. Paolo Conti'), findsOneWidget);
+
+    // Turning ON "Solo disponibili" hides the 0-slot pediatrician, turning it OFF shows them again
+    await tester.tap(find.text('Solo disponibili'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dott. Paolo Conti'), findsNothing);
     await tester.tap(find.text('Solo disponibili'));
     await tester.pumpAndSettle();
     expect(find.text('Dott. Paolo Conti'), findsOneWidget);

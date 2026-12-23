@@ -259,6 +259,18 @@ void main() {
       // 4 offices with coordinates across 3 unique locations
       expect(clinics.length, 3);
 
+      // Viewport bounds culling excludes off-screen clinics cleanly
+      final culled = MediciFilterEngine.clusterClinics(
+        clinics,
+        15.0,
+        minLat: 43.76,
+        maxLat: 43.78,
+        minLon: 11.24,
+        maxLon: 11.27,
+      );
+      expect(culled.length, 1);
+      expect(culled.first.clinics.first.comune, 'Firenze');
+
       for (final zoom in [8.0, 10.0, 12.0, 15.0, 17.0]) {
         final clusters = MediciFilterEngine.clusterClinics(clinics, zoom);
         final sumDoctors = clusters.fold<int>(0, (s, c) => s + c.totalDoctors);
