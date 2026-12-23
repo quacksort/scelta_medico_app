@@ -18,6 +18,22 @@ void main() {
         ExternalActions.extractDialablePhone('Segreteria: +39 055 123.4567 (lun-ven)'),
         '+390551234567',
       );
+      expect(
+        ExternalActions.extractDialablePhone('055 2048000'),
+        '0552048000',
+      );
+    });
+
+    test('splitDisplayPhones splits pure multi-number lists and keeps notes intact', () {
+      expect(
+        ExternalActions.splitDisplayPhones('050 740374 · 351 9428895'),
+        ['050 740374', '351 9428895'],
+      );
+      expect(
+        ExternalActions.splitDisplayPhones('055 6593712 · per appuntamenti: 389 7682463'),
+        ['055 6593712 · per appuntamenti: 389 7682463'],
+      );
+      expect(ExternalActions.splitDisplayPhones(''), isEmpty);
     });
 
     test('extractDialablePhone blocks URI schemes, injection chars, and invalid lengths', () {

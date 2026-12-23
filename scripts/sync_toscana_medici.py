@@ -90,6 +90,149 @@ STREET_HINTS = (
     "COSTA ", "SALITA ", "SCALA ", "CHIASSO ", "RONCO ", "CAMPO ",
 )
 
+IT_PHONE_PREFIX_2 = ("02", "06")
+IT_PHONE_PREFIX_3 = (
+    "010", "011", "015", "019", "030", "031", "035", "039",
+    "040", "041", "045", "049", "050", "051", "055", "059",
+    "070", "071", "075", "080", "081", "085", "089", "090",
+    "091", "095", "099",
+)
+
+
+def _italian_landline_prefix(digits: str) -> str | None:
+    if not digits.startswith("0") or len(digits) < 7:
+        return None
+    for p in IT_PHONE_PREFIX_2:
+        if digits.startswith(p):
+            return p
+    for p in IT_PHONE_PREFIX_3:
+        if digits.startswith(p) and len(digits) >= 8:
+            return p
+    if len(digits) >= 8:
+        return digits[:4]
+    return None
+
+
+def format_italian_digits(digits: str) -> str:
+    if digits.startswith("0039") and len(digits) >= 10:
+        digits = digits[4:]
+    elif digits.startswith("39") and len(digits) >= 11 and digits[2] in ("0", "3"):
+        digits = digits[2:]
+    if len(digits) < 6:
+        return digits
+    if digits.startswith("3") and 9 <= len(digits) <= 10:
+        return f"{digits[:3]} {digits[3:]}"
+    if digits.startswith(("800", "803", "840", "848", "199")) and len(digits) >= 6:
+        return f"{digits[:3]} {digits[3:]}"
+    prefix = _italian_landline_prefix(digits)
+    if prefix:
+        return f"{prefix} {digits[len(prefix):]}"
+    return digits
+
+
+def _split_concatenated_phones(digits: str) -> list[str]:
+    # Split rare concatenated double Italian numbers like 050938497050938122
+    if len(digits) >= 16:
+        for i in range(8, len(digits) - 7):
+            left, right = digits[:i], digits[i:]
+            left_ok = (left.startswith("3") and len(left) == 10) or (
+                left.startswith("0") and 8 <= len(left) <= 11
+            )
+            right_ok = (right.startswith("3") and len(right) == 10) or (
+                right.startswith("0") and 8 <= len(right) <= 11
+            )
+            if left_ok and right_ok:
+                return [left, right]
+    return [digits]
+
+
+def normalize_phone_text(raw: str) -> str:
+    """Normalize noisy ESTAR phone strings into clean Italian format (e.g. '055 2048000 · 333 9939646').
+
+    Removes stray dashes/slashes/dots and placeholders like '-', expands shorthand
+    second numbers ('055-6934013/6934015' -> '055 6934013 · 055 6934015'), deduplicates
+    repeated numbers, and preserves useful notes (hours, 'interno', Doctolib, emails).
+    """
+    s = norm_text(raw)
+    if not s:
+        return ""
+    if re.fullmatch(r"[\-\–\—\./,\s]+", s) or s.lower() in ("n/d", "nd", "nessuno", "none"):
+        return ""
+    s = re.sub(r"^[\-\–\—/,\.\s]+", "", s)
+    s = re.sub(r"[\-\–\—/,\.\s]+$", "", s)
+    if not s:
+        return ""
+
+    # Normalize prefix separators like "055-2048000", "055 - 8430067", "0565/ 855070", "055. 332881", "351-9428895"
+    s = re.sub(r"(?<!\d)(0\d{1,3})\s*[\-\./]\s*(\d{5,8})(?!\d)", r"\1 \2", s)
+    s = re.sub(r"(?<!\d)(3\d{2})\s*[\-\./]\s*(\d{6,7})(?!\d)", r"\1 \2", s)
+
+    # Expand shorthand slash suffixes on landlines: "055 6934013/6934015", "055 6233422/454"
+    def expand_shorthand(m: re.Match[str]) -> str:
+        full_d = re.sub(r"\D", "", m.group(1))
+        suf = m.group(2)
+        if len(full_d) < 8 or len(suf) >= len(full_d) or suf.startswith("0"):
+            return m.group(0)
+        # If suffix is the same length as subscriber (e.g. 0571 32573 / 489498), attach prefix
+        prefix = _italian_landline_prefix(full_d)
+        if prefix and len(suf) >= len(full_d) - len(prefix):
+            second = prefix + suf
+        else:
+            second = full_d[:-len(suf)] + suf
+        return f"{format_italian_digits(full_d)} · {format_italian_digits(second)}"
+
+    s = re.sub(
+        r"(?<!\d)(0\d{1,3}\s?\d{5,8})\s*/\s*(\d{2,7})(?!\d|\s+\d|\s*[:\.\-]\s*\d)",
+        expand_shorthand,
+        s,
+    )
+
+    # Pure phone-number list (no letters, emails, parentheses, colons, or '+ <ext>')
+    if not re.search(r"[A-Za-z@():]", s) and not re.search(r"\+\s*\d{1,3}(?!\d)", s):
+        tokens: list[str] = []
+        last_prefix: str | None = None
+        for m in re.finditer(
+            r"(?<!\d)(?:\+?39[\s\-]?)?(?:0\d{1,3}[\s\-/\.]?\d{4,8}|3\d{2}[\s\-/\.]?\d{6,7}|8\d{2}[\s\-/\.]?\d{3,7}|\d{5,18})(?!\d)",
+            s,
+        ):
+            d = re.sub(r"\D", "", m.group(0))
+            for part in _split_concatenated_phones(d):
+                if (
+                    last_prefix
+                    and not part.startswith(("0", "3", "8"))
+                    and 5 <= len(part) <= 7
+                ):
+                    part = last_prefix + part
+                pref = _italian_landline_prefix(part)
+                if pref:
+                    last_prefix = pref
+                fmt = format_italian_digits(part)
+                if fmt not in tokens:
+                    tokens.append(fmt)
+        if tokens:
+            return " · ".join(tokens)
+
+    # Mixed text + phone numbers: normalize numbers in-place while preserving notes/hours/emails
+    def repl_inline(m: re.Match[str]) -> str:
+        raw_tok = m.group(0)
+        if re.search(r"\d{1,2}\.\d{2}\s*-\s*\d{1,2}\.\d{2}", raw_tok):
+            return raw_tok
+        d = re.sub(r"\D", "", raw_tok)
+        if len(d) < 7:
+            return raw_tok
+        return " · ".join(format_italian_digits(p) for p in _split_concatenated_phones(d))
+
+    s = re.sub(
+        r"(?<!\d)(?:\+?39[\s\-]?)?(?:0\d{1,3}[\s\-/\.]?\d{5,8}|3\d{2}[\s\-/\.]?\d{6,7}|8\d{2}[\s\-/\.]?\d{5,7})(?!\d)",
+        repl_inline,
+        s,
+    )
+    s = re.sub(r"(\d)\s*[-/]\s*(\d{3,4}\s+\d{4,})", r"\1 · \2", s)
+    s = re.sub(r"(\d)\s*/\s*(?=[A-Za-z])", r"\1 · ", s)
+    s = re.sub(r"(\d)\s+-\s+(?=[A-Za-z])", r"\1 · ", s)
+    s = re.sub(r"\s{2,}", " ", s).strip(" -/,.")
+    return s
+
 
 def in_tuscany(lat: float, lon: float) -> bool:
     min_lon, min_lat, max_lon, max_lat = TUSCANY_BBOX
@@ -858,8 +1001,8 @@ def build_dataset(
             for a in m.get("ambulatori") or []:
                 comune = norm_text(a.get("comune") or "")
                 ubic = norm_text(a.get("ubicazione") or "")
-                tel = norm_text(a.get("telefono") or "")
-                seg = norm_text(a.get("segreteria") or "")
+                tel = normalize_phone_text(a.get("telefono") or "")
+                seg = normalize_phone_text(a.get("segreteria") or "")
                 orario_raw = norm_text(a.get("orario") or "")
 
                 if is_non_physical_office(ubic):

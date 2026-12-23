@@ -100,6 +100,61 @@ class TestAddressCleaningAndBoundingBox(unittest.TestCase):
         self.assertEqual(note3, "")
 
 
+class TestPhoneNormalization(unittest.TestCase):
+    def test_normalizes_separators_placeholders_and_duplicates(self) -> None:
+        self.assertEqual(sync.normalize_phone_text("-"), "")
+        self.assertEqual(sync.normalize_phone_text("- 333 9939646"), "333 9939646")
+        self.assertEqual(sync.normalize_phone_text("055-2048000"), "055 2048000")
+        self.assertEqual(sync.normalize_phone_text("055. 332881"), "055 332881")
+        self.assertEqual(sync.normalize_phone_text("0187/429484"), "0187 429484")
+        self.assertEqual(sync.normalize_phone_text("3491717022."), "349 1717022")
+        self.assertEqual(sync.normalize_phone_text("0550981029 0550981029"), "055 0981029")
+
+    def test_splits_multiple_concatenated_and_shorthand_numbers(self) -> None:
+        self.assertEqual(
+            sync.normalize_phone_text("050 740374 351-9428895"),
+            "050 740374 · 351 9428895",
+        )
+        self.assertEqual(
+            sync.normalize_phone_text("050938497050938122"),
+            "050 938497 · 050 938122",
+        )
+        self.assertEqual(
+            sync.normalize_phone_text("055-6934013/6934015"),
+            "055 6934013 · 055 6934015",
+        )
+        self.assertEqual(
+            sync.normalize_phone_text("055-6233422/454"),
+            "055 6233422 · 055 6233454",
+        )
+        self.assertEqual(
+            sync.normalize_phone_text("055-8406028 / 055 - 8430067"),
+            "055 8406028 · 055 8430067",
+        )
+        self.assertEqual(
+            sync.normalize_phone_text("0577 922291 - 924183"),
+            "0577 922291 · 0577 924183",
+        )
+
+    def test_preserves_notes_hours_and_emails(self) -> None:
+        self.assertEqual(
+            sync.normalize_phone_text("055-2048000 interno 6"),
+            "055 2048000 interno 6",
+        )
+        self.assertEqual(
+            sync.normalize_phone_text("055-6593712 per appuntamenti: 389-7682463"),
+            "055 6593712 per appuntamenti: 389 7682463",
+        )
+        self.assertEqual(
+            sync.normalize_phone_text("0575 295724 (8.00-10.00); 3337841426"),
+            "0575 295724 (8.00-10.00); 333 7841426",
+        )
+        self.assertEqual(
+            sync.normalize_phone_text("0552478544 studiomedicogioberti101@gmail.com"),
+            "055 2478544 studiomedicogioberti101@gmail.com",
+        )
+
+
 class TestOverridesPrecedence(unittest.TestCase):
     def test_load_overrides_ignores_comment_keys(self) -> None:
         with tempfile.TemporaryDirectory() as td:

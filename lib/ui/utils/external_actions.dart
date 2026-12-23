@@ -74,6 +74,25 @@ class ExternalActions {
     await launchUrl(uri);
   }
 
+  /// Splits a normalized multi-number string (e.g. "050 740374 · 351 9428895")
+  /// into individual phone strings when every segment is a pure dialable number.
+  /// If extra notes/hours/emails are present, returns the original string intact.
+  static List<String> splitDisplayPhones(String? raw) {
+    if (raw == null || raw.trim().isEmpty) return const [];
+    final trimmed = raw.trim();
+    if (!trimmed.contains('·')) return [trimmed];
+    final parts = trimmed
+        .split('·')
+        .map((p) => p.trim())
+        .where((p) => p.isNotEmpty)
+        .toList();
+    if (parts.length < 2) return [trimmed];
+    final allPurePhones = parts.every(
+      (p) => RegExp(r'^\+?[\d\s]+$').hasMatch(p) && extractDialablePhone(p) != null,
+    );
+    return allPurePhones ? parts : [trimmed];
+  }
+
   static String formatDistance(double? km) {
     if (km == null || !km.isFinite || km < 0) return '';
     if (km < 1.0) {

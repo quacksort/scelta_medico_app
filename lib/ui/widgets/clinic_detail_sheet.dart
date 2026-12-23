@@ -359,16 +359,11 @@ class _DoctorDetailBlock extends StatelessWidget {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: [
-                if (a.telefono != null && a.telefono!.isNotEmpty)
-                  _PhoneChip(label: 'Studio', raw: a.telefono!),
-                if (a.segreteria != null && a.segreteria!.isNotEmpty)
-                  _PhoneChip(label: 'Segreteria', raw: a.segreteria!),
-                if (m.cellulare != null &&
-                    m.cellulare!.isNotEmpty &&
-                    m.cellulare != a.telefono)
-                  _PhoneChip(label: 'Contattabilità', raw: m.cellulare!),
-              ],
+              children: _buildPhoneChips(
+                telefono: a.telefono,
+                segreteria: a.segreteria,
+                cellulare: m.cellulare,
+              ),
             ),
           ],
           if (m.noteContatti.isNotEmpty) ...[
@@ -419,6 +414,35 @@ class _InfoChip extends StatelessWidget {
       ],
     );
   }
+}
+
+List<Widget> _buildPhoneChips({
+  required String? telefono,
+  required String? segreteria,
+  required String? cellulare,
+}) {
+  final chips = <Widget>[];
+  final seen = <String>{};
+
+  void addGroup(String label, String? raw) {
+    if (raw == null || raw.trim().isEmpty) return;
+    for (final item in ExternalActions.splitDisplayPhones(raw)) {
+      final key = item.trim();
+      if (key.isEmpty || !seen.add(key)) continue;
+      chips.add(_PhoneChip(label: label, raw: key));
+    }
+  }
+
+  final t = telefono?.trim() ?? '';
+  final s = segreteria?.trim() ?? '';
+  if (t.isNotEmpty && s.isNotEmpty && t == s) {
+    addGroup('Studio / Segreteria', t);
+  } else {
+    addGroup('Studio', t);
+    addGroup('Segreteria', s);
+  }
+  addGroup('Contattabilità', cellulare);
+  return chips;
 }
 
 class _PhoneChip extends StatelessWidget {
