@@ -2391,5 +2391,461 @@
     "precision": "street",
     "source": "gemini+nominatim_hamlet",
     "note": "Extracted locality from district facility designation"
+  },
+  "SERAVEZZA||VIA CARLO ALBERTO DALLA CHIESA 158": {
+    "fixedAddress": "Via Carlo Alberto Dalla Chiesa",
+    "lat": 43.951101,
+    "lon": 10.190166,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via Carlo Alberto Dalla Chiesa"
+  },
+  "CORTONA||VIA G. MAZZINI 8": {
+    "fixedAddress": "Piazza Mazzini",
+    "lat": 43.27711,
+    "lon": 11.986479,
+    "precision": "street",
+    "source": "overpass_core_highway",
+    "note": "Core OSM match: Piazza Mazzini"
+  },
+  "CORTONA||VIA MAZZINI 8 MERCATALE": {
+    "fixedAddress": "Piazza Mazzini",
+    "lat": 43.27711,
+    "lon": 11.986479,
+    "precision": "street",
+    "source": "overpass_core_highway",
+    "note": "Core OSM match: Piazza Mazzini"
+  },
+  "SERAVEZZA||VIA F.DONATI 100": {
+    "fixedAddress": "Via Donati",
+    "lat": 43.975158,
+    "lon": 10.168318,
+    "precision": "street",
+    "source": "overpass_core_highway",
+    "note": "Core OSM match: Via Donati"
+  },
+  "ROSIGNANO MARITTIMO||PIAZZA MAZZINI 15 NIBBIAIA": {
+    "fixedAddress": "Piazza Mazzini",
+    "lat": 43.412086,
+    "lon": 10.575306,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Piazza Mazzini"
+  },
+  "ROSIGNANO MARITTIMO||VIA RICASOLI 2": {
+    "fixedAddress": "Via Ricasoli",
+    "lat": 43.482093,
+    "lon": 10.445143,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via Ricasoli"
+  },
+  "ROSIGNANO MARITTIMO||VIALE ITALIA 46": {
+    "fixedAddress": "Viale Italia",
+    "lat": 43.354545,
+    "lon": 10.466091,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Viale Italia"
+  },
+  "ROSIGNANO MARITTIMO||VIALE ITALIA 46 VADA": {
+    "fixedAddress": "Viale Italia",
+    "lat": 43.354545,
+    "lon": 10.466091,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Viale Italia"
+  },
+  "ROSIGNANO MARITTIMO||VIALE ITALIA 67 VADA": {
+    "fixedAddress": "Viale Italia",
+    "lat": 43.354545,
+    "lon": 10.466091,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Viale Italia"
+  },
+  "SOVICILLE||VIA DELLE SCUOLE 1 ROSIA": {
+    "fixedAddress": "Via delle Scuole",
+    "lat": 43.248216,
+    "lon": 11.222713,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via delle Scuole"
+  },
+  "SOVICILLE||VIA DELLE SCUOLE 1/5": {
+    "fixedAddress": "Via delle Scuole",
+    "lat": 43.248216,
+    "lon": 11.222713,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via delle Scuole"
+  },
+  "SOVICILLE||VIA DELLE SCUOLE 5": {
+    "fixedAddress": "Via delle Scuole",
+    "lat": 43.248216,
+    "lon": 11.222713,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via delle Scuole"
+  },
+  "MASSA MARITTIMA||NICCIOLETA": {
+    "fixedAddress": "Niccioleta",
+    "lat": 43.084796,
+    "lon": 10.933227,
+    "precision": "street",
+    "source": "overpass_exact_place",
+    "note": "Exact normalized OSM match: Niccioleta"
+  },
+  "MASSA MARITTIMA||VIA RISOGIMENTO 43": {
+    "fixedAddress": "Viale Risorgimento",
+    "lat": 43.046246,
+    "lon": 10.888995,
+    "precision": "street",
+    "source": "overpass_fuzzy_core_highway",
+    "note": "Fuzzy core OSM match (0.96): Viale Risorgimento"
+  },
+  "VECCHIANO||VIA DI BANDECCA 25": {
+    "fixedAddress": "Via Bandecca",
+    "lat": 43.7804,
+    "lon": 10.387381,
+    "precision": "street",
+    "source": "overpass_core_highway",
+    "note": "Core OSM match: Via Bandecca"
+  },
+  "VECCHIANO||VIA DI BANDECCA N 25": {
+    "fixedAddress": "Via Bandecca",
+    "lat": 43.7804,
+    "lon": 10.387381,
+    "precision": "street",
+    "source": "overpass_fuzzy_core_highway",
+    "note": "Fuzzy core OSM match (0.89): Via Bandecca"
+  },
+  "AREZZO||LOCALITA CASANUOVA DI CECILIANO 73/2": {
+    "fixedAddress": "Case Nuove di Ceciliano",
+    "lat": 43.494317,
+    "lon": 11.87486,
+    "precision": "street",
+    "source": "overpass_fuzzy_core_place",
+    "note": "Fuzzy core OSM match (0.89): Case Nuove di Ceciliano"
+  },
+  "AREZZO||LOCALITA QUARATA 408/B": {
+    "fixedAddress": "Quarata",
+    "lat": 43.500341,
+    "lon": 11.823983,
+    "precision": "street",
+    "source": "overpass_core_place",
+    "note": "Core OSM match: Quarata"
+  },
+  "AREZZO||QUARATA 408/B": {
+    "fixedAddress": "Quarata",
+    "lat": 43.500341,
+    "lon": 11.823983,
+    "precision": "street",
+    "source": "overpass_exact_place",
+    "note": "Exact normalized OSM match: Quarata"
+  },
+  "AREZZO||QUARATA 41/C": {
+    "fixedAddress": "Quarata",
+    "lat": 43.500341,
+    "lon": 11.823983,
+    "precision": "street",
+    "source": "overpass_exact_place",
+    "note": "Exact normalized OSM match: Quarata"
+  },
+  "AREZZO||VIA MONTE FALCO 50": {
+    "fixedAddress": "Via Montefalco",
+    "lat": 43.467378,
+    "lon": 11.870996,
+    "precision": "street",
+    "source": "overpass_fuzzy_core_highway",
+    "note": "Fuzzy core OSM match (0.95): Via Montefalco"
+  },
+  "BIENTINA||VIA DEL MONTE EST 63/11": {
+    "fixedAddress": "Via del Monte Ovest",
+    "lat": 43.707904,
+    "lon": 10.64019,
+    "precision": "street",
+    "source": "overpass_fuzzy_core_highway",
+    "note": "Fuzzy core OSM match (0.90): Via del Monte Ovest"
+  },
+  "BIENTINA||VIA DEL MONTE EST 63/11 BIENTI": {
+    "fixedAddress": "Via del Monte Ovest",
+    "lat": 43.707904,
+    "lon": 10.64019,
+    "precision": "street",
+    "source": "overpass_fuzzy_core_highway",
+    "note": "Fuzzy core OSM match (0.90): Via del Monte Ovest"
+  },
+  "BIENTINA||VIA DEL MONTE EST 90 QUATTRO STRADE": {
+    "fixedAddress": "Via del Monte Ovest",
+    "lat": 43.707904,
+    "lon": 10.64019,
+    "precision": "street",
+    "source": "overpass_fuzzy_core_highway",
+    "note": "Fuzzy core OSM match (0.90): Via del Monte Ovest"
+  },
+  "BIENTINA||VIA DEL MONTE EST 90- QUATTRO STRADE": {
+    "fixedAddress": "Via del Monte Ovest",
+    "lat": 43.707904,
+    "lon": 10.64019,
+    "precision": "street",
+    "source": "overpass_fuzzy_core_highway",
+    "note": "Fuzzy core OSM match (0.90): Via del Monte Ovest"
+  },
+  "CORTONA||VIALE RESISTENZA 3": {
+    "fixedAddress": "Via della Resistenza",
+    "lat": 43.210587,
+    "lon": 12.011632,
+    "precision": "street",
+    "source": "overpass_core_highway",
+    "note": "Core OSM match: Via della Resistenza"
+  },
+  "FUCECCHIO||CORSO GIACOMO MATTEOTTI 63": {
+    "fixedAddress": "Via Giacomo Matteotti",
+    "lat": 43.727749,
+    "lon": 10.81,
+    "precision": "street",
+    "source": "overpass_core_highway",
+    "note": "Core OSM match: Via Giacomo Matteotti"
+  },
+  "POMARANCE||VIA ROMA 5": {
+    "fixedAddress": "Via Roma",
+    "lat": 43.212334,
+    "lon": 10.902772,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via Roma"
+  },
+  "PONSACCO||VIA F.GUICCIARDINI 146": {
+    "fixedAddress": "Via Guicciardini",
+    "lat": 43.639417,
+    "lon": 10.649332,
+    "precision": "street",
+    "source": "overpass_core_highway",
+    "note": "Core OSM match: Via Guicciardini"
+  },
+  "ARCIDOSSO||LOCALITA' MONTELATERONE": {
+    "fixedAddress": "Montelaterone",
+    "lat": 42.888278,
+    "lon": 11.51258,
+    "precision": "street",
+    "source": "overpass_core_place",
+    "note": "Core OSM match: Montelaterone"
+  },
+  "ARCIDOSSO||LOCALITA' STRIBUGLIANO": {
+    "fixedAddress": "Stribugliano",
+    "lat": 42.849187,
+    "lon": 11.460808,
+    "precision": "street",
+    "source": "overpass_core_place",
+    "note": "Core OSM match: Stribugliano"
+  },
+  "ARCIDOSSO||VIA DEGLI OLMI 26": {
+    "fixedAddress": "Via degli Olmi",
+    "lat": 42.872178,
+    "lon": 11.537002,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via degli Olmi"
+  },
+  "ARCIDOSSO||VIA RICASOLI 2": {
+    "fixedAddress": "Via Ricasoli",
+    "lat": 42.872877,
+    "lon": 11.537045,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via Ricasoli"
+  },
+  "CALCINAIA||VIA TOSCO ROMAGNOLA OVEST 131": {
+    "fixedAddress": "Via Tosco Romagnola Est",
+    "lat": 43.661951,
+    "lon": 10.669293,
+    "precision": "street",
+    "source": "overpass_fuzzy_core_highway",
+    "note": "Fuzzy core OSM match (0.95): Via Tosco Romagnola Est"
+  },
+  "CALCINAIA||VIA TOSCO ROMAGNOLA OVEST 131 FORNAC": {
+    "fixedAddress": "Via Tosco Romagnola Est",
+    "lat": 43.661951,
+    "lon": 10.669293,
+    "precision": "street",
+    "source": "overpass_fuzzy_core_highway",
+    "note": "Fuzzy core OSM match (0.95): Via Tosco Romagnola Est"
+  },
+  "CALCINAIA||VIA TOSCO ROMAGNOLA OVEST 131 FORNACETTE": {
+    "fixedAddress": "Via Tosco Romagnola Est",
+    "lat": 43.661951,
+    "lon": 10.669293,
+    "precision": "street",
+    "source": "overpass_fuzzy_core_highway",
+    "note": "Fuzzy core OSM match (0.95): Via Tosco Romagnola Est"
+  },
+  "FIRENZUOLA||VIA BRUSCOLI CHIESA 56": {
+    "fixedAddress": "Via Bruscoli - Chiesa",
+    "lat": 44.142599,
+    "lon": 11.242585,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via Bruscoli - Chiesa"
+  },
+  "FIRENZUOLA||VIA PIANCALDOLI 357": {
+    "fixedAddress": "Via Piancaldoli",
+    "lat": 44.215243,
+    "lon": 11.445234,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via Piancaldoli"
+  },
+  "FIRENZUOLA||VIA PIETRAMALA MULINO 226": {
+    "fixedAddress": "Via Pietramala Mulino",
+    "lat": 44.164218,
+    "lon": 11.333982,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via Pietramala Mulino"
+  },
+  "FIRENZUOLA||VIA TRAVERSA 165": {
+    "fixedAddress": "Traversa",
+    "lat": 44.109752,
+    "lon": 11.283919,
+    "precision": "street",
+    "source": "overpass_core_place",
+    "note": "Core OSM match: Traversa"
+  },
+  "MONTALCINO||CATELNUOVO DELL'ABATE": {
+    "fixedAddress": "Castelnuovo dell'Abate",
+    "lat": 42.995203,
+    "lon": 11.516511,
+    "precision": "street",
+    "source": "overpass_fuzzy_core_place",
+    "note": "Fuzzy core OSM match (0.98): Castelnuovo dell'Abate"
+  },
+  "MONTALCINO||SANT'ANGELO SCALO": {
+    "fixedAddress": "Sant'Angelo Scalo",
+    "lat": 42.96586,
+    "lon": 11.428023,
+    "precision": "street",
+    "source": "overpass_exact_place",
+    "note": "Exact normalized OSM match: Sant'Angelo Scalo"
+  },
+  "SERRAVALLE PISTOIESE||PIAZZA SALVO D'ACQUISTO": {
+    "fixedAddress": "Piazza Salvo D'Acquisto",
+    "lat": 43.816477,
+    "lon": 10.897814,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Piazza Salvo D'Acquisto"
+  },
+  "SERRAVALLE PISTOIESE||VIA LUCCHESE 22": {
+    "fixedAddress": "Via Lucchese",
+    "lat": 43.912848,
+    "lon": 10.861805,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via Lucchese"
+  },
+  "SERRAVALLE PISTOIESE||VIA LUCCHESE 435": {
+    "fixedAddress": "Via Lucchese",
+    "lat": 43.912848,
+    "lon": 10.861805,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via Lucchese"
+  },
+  "BAGNI DI LUCCA||VIA PAPA GIOVANNI XXIII 21": {
+    "fixedAddress": "Via Papa Giovanni XXIII",
+    "lat": 44.074404,
+    "lon": 10.474124,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via Papa Giovanni XXIII"
+  },
+  "BAGNI DI LUCCA||VIA PAPA GIOVANNI XXIII 21/E FORNOLI": {
+    "fixedAddress": "Via Papa Giovanni XXIII",
+    "lat": 44.074404,
+    "lon": 10.474124,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via Papa Giovanni XXIII"
+  },
+  "CAPANNOLI||VIA DEL COMMERCIO 10-S.PIETRO": {
+    "fixedAddress": "Via del Commercio",
+    "lat": 43.587274,
+    "lon": 10.629589,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via del Commercio"
+  },
+  "CASOLE D'ELSA||PIAZZA ARINGHIERI 5": {
+    "fixedAddress": "Via N. Aringhieri",
+    "lat": 43.34266,
+    "lon": 11.043376,
+    "precision": "street",
+    "source": "overpass_core_highway",
+    "note": "Core OSM match: Via N. Aringhieri"
+  },
+  "FAUGLIA||VIA DELLA REPUBBLICA 190": {
+    "fixedAddress": "Via della Repubblica",
+    "lat": 43.624314,
+    "lon": 10.579505,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via della Repubblica"
+  },
+  "FAUGLIA||VIA GARIBALDI 9": {
+    "fixedAddress": "Piazza Garibaldi",
+    "lat": 43.527611,
+    "lon": 10.617406,
+    "precision": "street",
+    "source": "overpass_core_highway",
+    "note": "Core OSM match: Piazza Garibaldi"
+  },
+  "FAUGLIA||VIA KAROL WOJTYLA 4": {
+    "fixedAddress": "Via Karol Wojtyla",
+    "lat": 43.547674,
+    "lon": 10.520007,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via Karol Wojtyla"
+  },
+  "MARLIANA||VIA SAN ROCCO 10": {
+    "fixedAddress": "Via San Rocco",
+    "lat": 43.954749,
+    "lon": 10.718689,
+    "precision": "street",
+    "source": "overpass_exact_highway",
+    "note": "Exact normalized OSM match: Via San Rocco"
+  },
+  "MONTE ARGENTARIO||VIA BARELLAI 42": {
+    "fixedAddress": "Viale Barellai",
+    "lat": 42.436498,
+    "lon": 11.120113,
+    "precision": "street",
+    "source": "overpass_core_highway",
+    "note": "Core OSM match: Viale Barellai"
+  },
+  "MONTE ARGENTARIO||VIA CARAVAGGIO 78": {
+    "fixedAddress": "Viale Caravaggio",
+    "lat": 42.396181,
+    "lon": 11.20222,
+    "precision": "street",
+    "source": "overpass_core_highway",
+    "note": "Core OSM match: Viale Caravaggio"
+  },
+  "MONTE ARGENTARIO||VIA CARAVAGGIO 78 P.ERCOLE": {
+    "fixedAddress": "Viale Caravaggio",
+    "lat": 42.396181,
+    "lon": 11.20222,
+    "precision": "street",
+    "source": "overpass_core_highway",
+    "note": "Core OSM match: Viale Caravaggio"
+  },
+  "MONTEPULCIANO||TRE BERTE": {
+    "fixedAddress": "Tre Berte",
+    "lat": 43.096555,
+    "lon": 11.890957,
+    "precision": "street",
+    "source": "overpass_exact_place",
+    "note": "Exact normalized OSM match: Tre Berte"
   }
 }

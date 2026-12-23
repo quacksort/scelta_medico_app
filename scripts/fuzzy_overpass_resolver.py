@@ -32,6 +32,10 @@ STREET_PREFIX_RE = re.compile(
     r"^(?:via|viale|v\.le|piazza|piazzale|p\.zza|p\.za|corso|c\.so|largo|borgo|vicolo|strada|lungarno|lungomare|traversa|localita|loc\.?|frazione|fraz\.?)\s+",
     re.IGNORECASE,
 )
+ARTICLE_PREFIX_RE = re.compile(
+    r"^(?:del|della|dello|delle|dei|degli|di|da|d|de|la|le|il|lo|i|gli)\s+",
+    re.IGNORECASE,
+)
 
 ROMAN_NUM_MAP = {
     " i ": " primo ",
@@ -69,10 +73,13 @@ def norm_road(s: str) -> str:
 
 def core_name(s: str) -> str:
     n = norm_road(s)
-    # Remove house numbers and trailing notes
+    # Remove house numbers and single-letter initials (e.g. "f donati" -> "donati")
     n = re.sub(r"\b\d+[a-z]?\b", " ", n)
     n = re.sub(r"\s+", " ", n).strip()
     stripped = STREET_PREFIX_RE.sub("", n).strip()
+    stripped = ARTICLE_PREFIX_RE.sub("", stripped).strip()
+    # Strip leading single-letter initials like "g verdi" or "f donati"
+    stripped = re.sub(r"^(?:[a-z]\s+)+", "", stripped).strip()
     return stripped if len(stripped) >= 4 else n
 
 
@@ -175,32 +182,14 @@ def match_item_to_overpass(
                 "note": f"Core OSM match: {name}",
             }
 
-    # 3. High-confidence fuzzy match (cutoff >= 0.84) on full normalized road name
-    full_keys = list(by_full.keys())
-    for cand in candidates:
-        fn = norm_road(re.sub(r"\b\d+[A-Za-z/\-]*\b", " ", cand))
-        if len(fn) < 7:
-            continue
-        close = difflib.get_close_matches(fn, full_keys, n=1, cutoff=0.84)
-        if close:
-            name, lat, lon, kind, _ = by_full[close[0]]
-            ratio = difflib.SequenceMatcher(None, fn, close[0]).ratio()
-            return {
-                "fixedAddress": name,
-                "lat": round(lat, 6),
-                "lon": round(lon, 6),
-                "precision": "street",
-                "source": f"overpass_fuzzy_{kind}",
-                "note": f"Fuzzy OSM match ({ratio:.2f}): {name}",
-            }
-
-    # 4. High-confidence fuzzy match on core name (cutoff >= 0.86, min length 7)
+    # 3. High-confidence fuzzy match ONLY on stripped core name (cutoff >= 0.88, min length 8)
+    # Prevents prefix inflation like "via delle contrade" vs "via delle prade"
     core_keys = list(by_core.keys())
     for cand in candidates:
         cn = core_name(cand)
-        if len(cn) < 7:
+        if len(cn) < 8:
             continue
-        close = difflib.get_close_matches(cn, core_keys, n=1, cutoff=0.86)
+        close = difflib.get_close_matches(cn, core_keys, n=1, cutoff=0.88)
         if close:
             name, lat, lon, kind, _ = by_core[close[0]]
             ratio = difflib.SequenceMatcher(None, cn, close[0]).ratio()
@@ -265,7 +254,7 @@ def main() -> None:
             args.overrides.write_text(json.dumps(overrides, ensure_ascii=False, indent=2), encoding="utf-8")
         if idx % 10 == 0 or idx == len(comuni_list):
             print(f"[OVERPASS] Progress {idx}/{len(comuni_list)} comuni — {resolved} resolved so far", flush=True)
-        time.sleep(1.2)
+        time.sleep(2.5)
 
     print(f"\n[DONE] Overpass fuzzy resolver added {resolved} verified overrides to {args.overrides}.", flush=True)
 
