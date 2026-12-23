@@ -1,3 +1,4 @@
+import 'package:scelta_medico_app/l10n/app_strings.dart';
 import 'package:scelta_medico_app/models/medico.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -6,6 +7,23 @@ class ExternalActions {
       'https://cambiomedico.sanita.toscana.it/portale/scrivania';
   static const String repositoryUrl =
       'https://github.com/quacksort/scelta_medico_app';
+  static const String contactEmail = 'quacksort@gmail.com';
+
+  static Uri buildContactEmailUri({String? subject}) {
+    return Uri(
+      scheme: 'mailto',
+      path: contactEmail,
+      queryParameters: {
+        if (subject != null && subject.trim().isNotEmpty)
+          'subject': subject.trim(),
+      },
+    );
+  }
+
+  static Future<void> openContactEmail({String? subject}) async {
+    final uri = buildContactEmailUri(subject: subject);
+    await launchUrl(uri);
+  }
 
   /// Builds a pre-filled GitHub Issue URI for reporting bugs or wrong clinic data.
   static Uri buildBugReportUri({
@@ -127,13 +145,19 @@ class ExternalActions {
     return allPurePhones ? parts : [trimmed];
   }
 
-  static String formatDistance(double? km) {
+  static String formatDistance(
+    double? km, {
+    AppLanguage lang = AppLanguage.it,
+  }) {
     if (km == null || !km.isFinite || km < 0) return '';
     if (km < 1.0) {
       final meters = (km * 1000).round();
       return '$meters m';
     }
-    return '${km.toStringAsFixed(1).replaceAll('.', ',')} km';
+    final formatted = lang == AppLanguage.en
+        ? km.toStringAsFixed(1)
+        : km.toStringAsFixed(1).replaceAll('.', ',');
+    return '$formatted km';
   }
 
   static String formatDateIt(DateTime? dt) {
@@ -146,20 +170,25 @@ class ExternalActions {
     return '$d/$m/${local.year} $h:$min';
   }
 
-  static String summarizeSchedule(Ambulatorio a) {
+  static String summarizeSchedule(
+    Ambulatorio a, {
+    AppStrings strings = const AppStrings(AppLanguage.it),
+  }) {
     if (a.fasce.isEmpty) {
-      return a.orarioRaw.isEmpty ? 'Orari non disponibili' : a.orarioRaw;
+      return a.orarioRaw.isEmpty ? strings.hoursNotAvailable : a.orarioRaw;
     }
     final byDay = <Weekday, List<String>>{};
     for (final f in a.fasce) {
-      final tag = f.appuntamento ? ' (App.)' : '';
+      final tag = f.appuntamento
+          ? (strings.isEn ? ' (Appt.)' : ' (App.)')
+          : '';
       byDay.putIfAbsent(f.giorno, () => []).add('${f.start}-${f.end}$tag');
     }
     final parts = <String>[];
     for (final day in Weekday.values) {
       final slots = byDay[day];
       if (slots != null && slots.isNotEmpty) {
-        parts.add('${day.shortLabel} ${slots.join(", ")}');
+        parts.add('${strings.weekdayShort(day)} ${slots.join(", ")}');
       }
     }
     return parts.join(' · ');

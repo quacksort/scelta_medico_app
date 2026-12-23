@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:scelta_medico_app/l10n/app_strings.dart';
 import 'package:scelta_medico_app/models/search_filter.dart';
 import 'package:scelta_medico_app/services/geocoding_service.dart';
 import 'package:scelta_medico_app/ui/theme.dart';
@@ -91,7 +92,11 @@ class _AddressSearchBarState extends State<AddressSearchBar> {
       _searchedEmpty = false;
     });
 
-    final results = await widget.geocodingService.searchAddresses(trimmed);
+    final isEn = mounted && AppStrings.of(context).isEn;
+    final results = await widget.geocodingService.searchAddresses(
+      trimmed,
+      english: isEn,
+    );
     if (!mounted || seq != _searchSeq) return;
 
     if (autoPickFirst && results.isNotEmpty) {
@@ -147,6 +152,7 @@ class _AddressSearchBarState extends State<AddressSearchBar> {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -170,7 +176,7 @@ class _AddressSearchBarState extends State<AddressSearchBar> {
               const SizedBox(width: 8),
               Expanded(
                 child: Semantics(
-                  label: 'Cerca il tuo indirizzo in Toscana',
+                  label: s.searchAddressSemantic,
                   textField: true,
                   child: TextField(
                     controller: _controller,
@@ -178,16 +184,15 @@ class _AddressSearchBarState extends State<AddressSearchBar> {
                     onChanged: _onQueryChanged,
                     textInputAction: TextInputAction.search,
                     onSubmitted: _onSubmit,
-                    decoration: const InputDecoration(
-                      hintText:
-                          'Inserisci il tuo indirizzo (es. Via Cavour, Firenze)',
-                      hintStyle:
-                          TextStyle(fontSize: 14, color: AppTheme.textMuted),
+                    decoration: InputDecoration(
+                      hintText: s.searchAddressHint,
+                      hintStyle: const TextStyle(
+                          fontSize: 14, color: AppTheme.textMuted),
                       border: InputBorder.none,
                       enabledBorder: InputBorder.none,
                       focusedBorder: InputBorder.none,
                       filled: false,
-                      contentPadding: EdgeInsets.symmetric(vertical: 13),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 13),
                     ),
                   ),
                 ),
@@ -203,7 +208,7 @@ class _AddressSearchBarState extends State<AddressSearchBar> {
                 ),
               if (_controller.text.isNotEmpty || widget.userLocation != null)
                 IconButton(
-                  tooltip: 'Rimuovi indirizzo',
+                  tooltip: s.clearAddressTooltip,
                   onPressed: _clear,
                   icon: const Icon(Icons.close_rounded, size: 20),
                 ),
@@ -213,7 +218,7 @@ class _AddressSearchBarState extends State<AddressSearchBar> {
                 color: const Color(0xFFE2E8F0),
               ),
               IconButton(
-                tooltip: 'Usa la mia posizione GPS',
+                tooltip: s.useGpsTooltip,
                 onPressed: widget.locatingGps ? null : widget.onTapGps,
                 icon: widget.locatingGps
                     ? const SizedBox(
@@ -235,8 +240,7 @@ class _AddressSearchBarState extends State<AddressSearchBar> {
         if (_suggestions.isNotEmpty)
           Semantics(
             liveRegion: true,
-            label:
-                '${_suggestions.length} indirizzi suggeriti trovati',
+            label: s.suggestionsFoundSemantic(_suggestions.length),
             child: Container(
               margin: const EdgeInsets.only(top: 6),
               constraints: const BoxConstraints(maxHeight: 240),
@@ -303,15 +307,15 @@ class _AddressSearchBarState extends State<AddressSearchBar> {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: const Color(0xFFCBD5E1)),
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.info_outline_rounded,
+                  const Icon(Icons.info_outline_rounded,
                       size: 16, color: AppTheme.textSecondary),
-                  SizedBox(width: 8),
+                  const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'Nessun indirizzo trovato. Prova aggiungendo il comune o senza numero civico.',
-                      style: TextStyle(
+                      s.noAddressFound,
+                      style: const TextStyle(
                         fontSize: 12.5,
                         color: AppTheme.textSecondary,
                       ),

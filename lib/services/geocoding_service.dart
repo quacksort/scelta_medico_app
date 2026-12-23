@@ -45,7 +45,10 @@ class GeocodingService {
   /// Searches Tuscany addresses via Nominatim + Photon (free OSM, no API key).
   /// Uses simple CORS requests (no custom headers) so browser fetches never stall
   /// on preflights, and automatically strips house numbers as a fallback.
-  Future<List<AddressSuggestion>> searchAddresses(String query) async {
+  Future<List<AddressSuggestion>> searchAddresses(
+    String query, {
+    bool english = false,
+  }) async {
     final q = query.trim();
     if (q.length < 3) return const [];
 
@@ -53,17 +56,21 @@ class GeocodingService {
     if (_canUsePhoton) {
       final photonResults = await _searchPhoton(q);
       if (photonResults.isNotEmpty) {
-        return _annotateStreetFallback(q, photonResults);
+        return _annotateStreetFallback(q, photonResults, english: english);
       }
     }
 
     // Nominatim exact query inside Tuscany
     final nomExact = await _searchNominatim('$q, Toscana', bounded: true);
-    if (nomExact.isNotEmpty) return _annotateStreetFallback(q, nomExact);
+    if (nomExact.isNotEmpty) {
+      return _annotateStreetFallback(q, nomExact, english: english);
+    }
 
     // Fallback 1: without appending ", Toscana" (in case user already wrote region/province)
     final nomRaw = await _searchNominatim(q, bounded: true);
-    if (nomRaw.isNotEmpty) return _annotateStreetFallback(q, nomRaw);
+    if (nomRaw.isNotEmpty) {
+      return _annotateStreetFallback(q, nomRaw, english: english);
+    }
 
     // Fallback 2: strip house number (e.g. "via lavagnini 17 sieci" -> "via lavagnini sieci")
     final withoutNumber = q
@@ -74,7 +81,7 @@ class GeocodingService {
       final nomStreet =
           await _searchNominatim('$withoutNumber, Toscana', bounded: true);
       if (nomStreet.isNotEmpty) {
-        return _annotateStreetFallback(q, nomStreet);
+        return _annotateStreetFallback(q, nomStreet, english: english);
       }
     }
 
@@ -97,15 +104,18 @@ class GeocodingService {
   /// the user knows selecting it places them on that street (and they can long-press the map).
   static List<AddressSuggestion> _annotateStreetFallback(
     String query,
-    List<AddressSuggestion> items,
-  ) {
+    List<AddressSuggestion> items, {
+    bool english = false,
+  }) {
     final typedNum = _extractTypedHouseNumber(query);
     if (typedNum == null) return items;
 
     return items.map((item) {
       final hasNumber = RegExp(r'\b\d+[A-Za-z0-9/\-]*\b').hasMatch(item.title);
       if (hasNumber) return item;
-      final hint = 'civico $typedNum non su OSM · centro via';
+      final hint = english
+          ? 'no. $typedNum not on OSM · street center'
+          : 'civico $typedNum non su OSM · centro via';
       final nextSub = item.subtitle.isEmpty ? hint : '${item.subtitle} · $hint';
       return AddressSuggestion(
         title: item.title,

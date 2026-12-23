@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:scelta_medico_app/l10n/app_strings.dart';
 import 'package:scelta_medico_app/models/medico.dart';
 import 'package:scelta_medico_app/models/search_filter.dart';
 import 'package:scelta_medico_app/ui/theme.dart';
@@ -27,9 +28,10 @@ class FilterBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radiusLabel = filter.radiusKm != null
-        ? 'Entro ${_fmtKm(filter.radiusKm!)} km'
-        : 'Raggio: tutti';
+    final s = AppStrings.of(context);
+    final radiusLabel = s.radiusChipLabel(
+      filter.radiusKm != null ? _fmtKm(filter.radiusKm!) : null,
+    );
 
     final selectedDocCount = filter.selectedDoctorIds.length;
     final advCount = filter.activeAdvancedFilterCount +
@@ -37,11 +39,11 @@ class FilterBar extends StatelessWidget {
 
     final chips = <Widget>[
       Semantics(
-        label: 'Medici di Medicina Generale',
+        label: s.mmgTooltip,
         toggled: filter.includeMmg,
         child: FilterChip(
-          label: const Text('MMG'),
-          tooltip: 'Medici di Medicina Generale (medici di famiglia)',
+          label: Text(s.mmgShort),
+          tooltip: s.mmgTooltip,
           selected: filter.includeMmg,
           showCheckmark: false,
           selectedColor: AppTheme.primaryLight,
@@ -56,11 +58,11 @@ class FilterBar extends StatelessWidget {
         ),
       ),
       Semantics(
-        label: 'Pediatri di Libera Scelta',
+        label: s.pediatriTooltip,
         toggled: filter.includePls,
         child: FilterChip(
-          label: const Text('Pediatri'),
-          tooltip: 'Pediatri di Libera Scelta',
+          label: Text(s.pediatriShort),
+          tooltip: s.pediatriTooltip,
           selected: filter.includePls,
           showCheckmark: false,
           selectedColor: AppTheme.plsBg,
@@ -74,11 +76,11 @@ class FilterBar extends StatelessWidget {
         ),
       ),
       Semantics(
-        label: 'Mostra solo medici con posti disponibili',
+        label: s.onlyAvailableSemantic,
         toggled: filter.onlyAvailable,
         child: FilterChip(
-          label: const Text('Solo disponibili'),
-          tooltip: 'Mostra solo medici con posti liberi',
+          label: Text(s.onlyAvailable),
+          tooltip: s.onlyAvailableTooltip,
           selected: filter.onlyAvailable,
           showCheckmark: false,
           selectedColor: AppTheme.availableBg,
@@ -95,7 +97,7 @@ class FilterBar extends StatelessWidget {
       ),
       ActionChip(
         label: Text(radiusLabel),
-        tooltip: 'Imposta la distanza massima in chilometri',
+        tooltip: s.radiusTooltip,
         backgroundColor: (hasUserLocation && filter.radiusKm != null)
             ? AppTheme.primaryLight
             : Colors.white,
@@ -109,10 +111,8 @@ class FilterBar extends StatelessWidget {
         onPressed: () => _openRadiusDialog(context),
       ),
       ActionChip(
-        label: Text(
-          selectedDocCount > 0 ? 'Medici ($selectedDocCount)' : 'Medici',
-        ),
-        tooltip: 'Seleziona uno o più medici specifici da confrontare',
+        label: Text(s.doctorsChipLabel(selectedDocCount)),
+        tooltip: s.doctorsTooltip,
         backgroundColor:
             selectedDocCount > 0 ? AppTheme.primaryLight : Colors.white,
         avatar: Icon(
@@ -125,8 +125,8 @@ class FilterBar extends StatelessWidget {
         onPressed: () => _openDoctorPickerSheet(context),
       ),
       ActionChip(
-        label: Text(advCount > 0 ? 'Filtri ($advCount)' : 'Filtri'),
-        tooltip: 'Apri filtri avanzati: USL, comune, nome medico e orari',
+        label: Text(s.filtersChipLabel(advCount)),
+        tooltip: s.filtersTooltip,
         backgroundColor: advCount > 0 ? AppTheme.primaryLight : Colors.white,
         avatar: Icon(
           Icons.tune_rounded,
@@ -139,7 +139,7 @@ class FilterBar extends StatelessWidget {
 
     return Semantics(
       container: true,
-      label: 'Filtri di ricerca medici',
+      label: s.filtersSemantic,
       child: wrap
           ? SizedBox(
               width: double.infinity,
@@ -179,6 +179,7 @@ class FilterBar extends StatelessWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) {
+        final s = AppStrings.of(ctx);
         return StatefulBuilder(
           builder: (ctx, setSheetState) {
             final tokens = searchQuery
@@ -219,9 +220,7 @@ class FilterBar extends StatelessWidget {
                             child: Semantics(
                               header: true,
                               child: Text(
-                                selected.isEmpty
-                                    ? 'Filtra per medico'
-                                    : 'Medici selezionati (${selected.length})',
+                                s.doctorPickerTitle(selected.length),
                                 style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w700,
@@ -235,15 +234,15 @@ class FilterBar extends StatelessWidget {
                                 selected.clear();
                                 showOnlySelected = false;
                               }),
-                              child: const Text('Deseleziona tutti'),
+                              child: Text(s.clearSelection),
                             ),
                         ],
                       ),
                       const SizedBox(height: 8),
                       TextField(
-                        decoration: const InputDecoration(
-                          hintText: 'Cerca cognome, nome o comune...',
-                          prefixIcon: Icon(Icons.person_search_rounded),
+                        decoration: InputDecoration(
+                          hintText: s.searchDoctorHint,
+                          prefixIcon: const Icon(Icons.person_search_rounded),
                         ),
                         onChanged: (v) =>
                             setSheetState(() => searchQuery = v),
@@ -251,7 +250,7 @@ class FilterBar extends StatelessWidget {
                       if (selected.isNotEmpty) ...[
                         const SizedBox(height: 8),
                         FilterChip(
-                          label: Text('Solo selezionati (${selected.length})'),
+                          label: Text(s.onlySelectedCount(selected.length)),
                           selected: showOnlySelected,
                           selectedColor: AppTheme.primaryLight,
                           onSelected: (v) =>
@@ -261,11 +260,11 @@ class FilterBar extends StatelessWidget {
                       const SizedBox(height: 10),
                       Expanded(
                         child: visible.isEmpty
-                            ? const Center(
+                            ? Center(
                                 child: Text(
-                                  'Nessun medico trovato.',
-                                  style:
-                                      TextStyle(color: AppTheme.textSecondary),
+                                  s.noDoctorFound,
+                                  style: const TextStyle(
+                                      color: AppTheme.textSecondary),
                                 ),
                               )
                             : ListView.builder(
@@ -290,8 +289,8 @@ class FilterBar extends StatelessWidget {
                                       ),
                                     ),
                                     subtitle: Text(
-                                      '${m.tipologia.shortLabel} · $comuniLabel · '
-                                      '${m.isAvailable ? "${m.scelteDisponibili} posti" : "Completo"}',
+                                      '${s.doctorTypeShort(m.tipologia)} · $comuniLabel · '
+                                      '${m.isAvailable ? s.slotsCount(m.scelteDisponibili) : s.fullStatus}',
                                       style: const TextStyle(
                                         fontSize: 12,
                                         color: AppTheme.textSecondary,
@@ -341,11 +340,7 @@ class FilterBar extends StatelessWidget {
                             onUpdateFilter(next);
                             Navigator.pop(ctx);
                           },
-                          child: Text(
-                            selected.isEmpty
-                                ? 'Mostra tutti i medici'
-                                : 'Mostra ${selected.length} ${selected.length == 1 ? "medico" : "medici"}',
-                          ),
+                          child: Text(s.showDoctorsAction(selected.length)),
                         ),
                       ),
                     ],
@@ -377,6 +372,7 @@ class FilterBar extends StatelessWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) {
+        final s = AppStrings.of(ctx);
         return Padding(
           padding: EdgeInsets.only(
             left: 20,
@@ -390,16 +386,15 @@ class FilterBar extends StatelessWidget {
             children: [
               Semantics(
                 header: true,
-                child: const Text(
-                  'Mostra ambulatori entro N km',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                child: Text(
+                  s.radiusModalTitle,
+                  style: const TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.w700),
                 ),
               ),
               const SizedBox(height: 6),
               Text(
-                hasUserLocation
-                    ? 'Filtra gli ambulatori in linea d\'aria rispetto al tuo indirizzo.'
-                    : 'Imposta un raggio ora: verrà applicato appena inserisci il tuo indirizzo o attivi il GPS.',
+                s.radiusModalSubtitle(hasUserLocation),
                 style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
               ),
               const SizedBox(height: 14),
@@ -418,7 +413,7 @@ class FilterBar extends StatelessWidget {
                       },
                     ),
                   ChoiceChip(
-                    label: const Text('Nessun limite'),
+                    label: Text(s.noLimit),
                     selected: filter.radiusKm == null,
                     selectedColor: AppTheme.primaryLight,
                     onSelected: (_) {
@@ -437,9 +432,9 @@ class FilterBar extends StatelessWidget {
                       keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
                       ),
-                      decoration: const InputDecoration(
-                        labelText: 'Distanza personalizzata (km)',
-                        hintText: 'es. 3.5',
+                      decoration: InputDecoration(
+                        labelText: s.customDistanceLabel,
+                        hintText: s.customDistanceHint,
                         suffixText: 'km',
                       ),
                       onSubmitted: (val) {
@@ -460,7 +455,7 @@ class FilterBar extends StatelessWidget {
                           parsed != null && parsed > 0 ? parsed : null);
                       Navigator.pop(ctx);
                     },
-                    child: const Text('Applica'),
+                    child: Text(s.apply),
                   ),
                 ],
               ),
@@ -484,6 +479,7 @@ class FilterBar extends StatelessWidget {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) {
+        final s = AppStrings.of(ctx);
         return StatefulBuilder(
           builder: (ctx, setSheetState) {
             return DraggableScrollableSheet(
@@ -505,9 +501,9 @@ class FilterBar extends StatelessWidget {
                       children: [
                         Semantics(
                           header: true,
-                          child: const Text(
-                            'Filtri avanzati',
-                            style: TextStyle(
+                          child: Text(
+                            s.advancedFiltersTitle,
+                            style: const TextStyle(
                               fontSize: 19,
                               fontWeight: FontWeight.w700,
                             ),
@@ -518,24 +514,24 @@ class FilterBar extends StatelessWidget {
                             onResetFilters();
                             Navigator.pop(ctx);
                           },
-                          child: const Text('Ripristina'),
+                          child: Text(s.reset),
                         ),
                       ],
                     ),
                     const SizedBox(height: 12),
                     TextField(
                       controller: queryCtrl,
-                      decoration: const InputDecoration(
-                        labelText: 'Cerca medico, ambito, AFT o via',
-                        prefixIcon: Icon(Icons.person_search_rounded),
+                      decoration: InputDecoration(
+                        labelText: s.searchTextLabel,
+                        prefixIcon: const Icon(Icons.person_search_rounded),
                       ),
                       onChanged: (v) =>
                           setSheetState(() => draft = draft.copyWith(query: v)),
                     ),
                     const SizedBox(height: 18),
-                    const Text(
-                      'Azienda USL',
-                      style: TextStyle(fontWeight: FontWeight.w600),
+                    Text(
+                      s.uslLabel,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 8),
                     Wrap(
@@ -543,7 +539,7 @@ class FilterBar extends StatelessWidget {
                       runSpacing: 8,
                       children: [
                         ChoiceChip(
-                          label: const Text('Tutta la Toscana'),
+                          label: Text(s.allTuscany),
                           selected: draft.usl == null,
                           selectedColor: AppTheme.primaryLight,
                           onSelected: (_) => setSheetState(
@@ -562,22 +558,22 @@ class FilterBar extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 18),
-                    const Text(
-                      'Comune',
-                      style: TextStyle(fontWeight: FontWeight.w600),
+                    Text(
+                      s.comuneLabel,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 8),
                     DropdownButtonFormField<String?>(
                       initialValue:
                           comuni.contains(draft.comune) ? draft.comune : null,
                       isExpanded: true,
-                      decoration: const InputDecoration(
-                        hintText: 'Tutti i comuni',
+                      decoration: InputDecoration(
+                        hintText: s.allComuni,
                       ),
                       items: [
-                        const DropdownMenuItem<String?>(
+                        DropdownMenuItem<String?>(
                           value: null,
-                          child: Text('Tutti i comuni'),
+                          child: Text(s.allComuni),
                         ),
                         for (final c in comuni)
                           DropdownMenuItem<String?>(
@@ -592,9 +588,9 @@ class FilterBar extends StatelessWidget {
                       }),
                     ),
                     const SizedBox(height: 18),
-                    const Text(
-                      'Orari di ricevimento',
-                      style: TextStyle(fontWeight: FontWeight.w600),
+                    Text(
+                      s.hoursLabel,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 8),
                     Wrap(
@@ -602,7 +598,7 @@ class FilterBar extends StatelessWidget {
                       runSpacing: 6,
                       children: [
                         ChoiceChip(
-                          label: const Text('Tutti i giorni'),
+                          label: Text(s.allDays),
                           selected: draft.weekday == null,
                           selectedColor: AppTheme.primaryLight,
                           onSelected: (_) => setSheetState(
@@ -611,7 +607,7 @@ class FilterBar extends StatelessWidget {
                         ),
                         for (final day in Weekday.values.take(6))
                           ChoiceChip(
-                            label: Text(day.shortLabel),
+                            label: Text(s.weekdayShort(day)),
                             selected: draft.weekday == day,
                             selectedColor: AppTheme.primaryLight,
                             onSelected: (_) => setSheetState(
@@ -627,7 +623,7 @@ class FilterBar extends StatelessWidget {
                       children: [
                         for (final p in TimeSlotPeriod.values)
                           ChoiceChip(
-                            label: Text(p.label),
+                            label: Text(s.timePeriodLabel(p)),
                             selected: draft.timePeriod == p,
                             selectedColor: AppTheme.primaryLight,
                             onSelected: (_) => setSheetState(
@@ -639,7 +635,7 @@ class FilterBar extends StatelessWidget {
                     const SizedBox(height: 8),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text('Solo accesso libero (senza appuntamento)'),
+                      title: Text(s.walkInOnly),
                       value: draft.onlyWalkIn,
                       onChanged: (v) => setSheetState(
                         () => draft = draft.copyWith(onlyWalkIn: v),
@@ -656,7 +652,7 @@ class FilterBar extends StatelessWidget {
                           onUpdateFilter(draft);
                           Navigator.pop(ctx);
                         },
-                        child: const Text('Applica filtri'),
+                        child: Text(s.applyFilters),
                       ),
                     ),
                   ],

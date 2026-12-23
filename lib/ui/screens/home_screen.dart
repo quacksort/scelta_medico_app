@@ -4,6 +4,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:scelta_medico_app/cubit/medici_cubit.dart';
 import 'package:scelta_medico_app/cubit/medici_state.dart';
+import 'package:scelta_medico_app/l10n/app_strings.dart';
 import 'package:scelta_medico_app/models/medico.dart';
 import 'package:scelta_medico_app/services/geocoding_service.dart';
 import 'package:scelta_medico_app/ui/theme.dart';
@@ -47,6 +48,7 @@ class _HomeScreenState extends State<HomeScreen>
   }
 
   void _onMapLongPressed(BuildContext context, LatLng point) {
+    final s = AppStrings.of(context);
     context.read<MediciCubit>().setCustomMapLocation(
           point.latitude,
           point.longitude,
@@ -54,9 +56,9 @@ class _HomeScreenState extends State<HomeScreen>
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        const SnackBar(
-          content: Text('Posizione di riferimento aggiornata sulla mappa'),
-          duration: Duration(seconds: 2),
+        SnackBar(
+          content: Text(s.mapPinUpdated),
+          duration: const Duration(seconds: 2),
         ),
       );
   }
@@ -95,89 +97,121 @@ class _HomeScreenState extends State<HomeScreen>
 
   void _showInfoDialog(BuildContext context, MediciState state) {
     final ds = state.dataset;
+    final s = AppStrings.of(context);
     showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Scelta Medico Toscana'),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-            const Text(
-              'Mappa interattiva per trovare il medico di famiglia (MMG) o pediatra (PLS) più vicino in tutta la Toscana.',
-            ),
-            const SizedBox(height: 12),
-            Text(
-              'Fonte dati: ESTAR ADIBA (Regione Toscana)\n'
-              'Ultimo aggiornamento: ${ExternalActions.formatDateIt(ds?.generatedAt)}\n'
-              'Medici nel catalogo: ${ds?.medici.length ?? 0}\n'
-              'Ambulatori: ${ds?.totalAmbulatori ?? 0}',
-              style: const TextStyle(fontSize: 13, color: Color(0xFF475569)),
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              'Suggerimento: puoi tenere premuto un punto sulla mappa per impostare manualmente la tua posizione di riferimento.',
-              style: TextStyle(fontSize: 12.5, color: Color(0xFF475569)),
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              'Per confermare ufficialmente il cambio medico usa il portale regionale con SPID/CIE/CNS.',
-              style: TextStyle(fontSize: 12.5, color: Color(0xFF64748B)),
-            ),
-            const SizedBox(height: 14),
-            const Divider(height: 1),
-            const SizedBox(height: 12),
-            const Text(
-              'Contatti e segnalazioni',
-              style: TextStyle(
-                fontSize: 13.5,
-                fontWeight: FontWeight.w700,
-                color: AppTheme.textPrimary,
-              ),
-            ),
-            const SizedBox(height: 4),
-            const Text(
-              'Hai trovato un indirizzo sbagliato, un numero errato o un bug del sito? Segnalalo su GitHub (o direttamente dalla scheda di un ambulatorio).',
-              style: TextStyle(fontSize: 12.5, color: Color(0xFF64748B)),
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
+      builder: (ctx) => SelectionArea(
+        child: AlertDialog(
+          title: Text(s.appTitle),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                OutlinedButton.icon(
-                  onPressed: () => ExternalActions.openBugReport(
-                    title: 'Segnalazione bug / errore dati',
-                    body: '### Tipo di problema\n'
-                        '- [ ] Indirizzo o pin errato\n'
-                        '- [ ] Numero di telefono errato\n'
-                        '- [ ] Bug del sito\n\n'
-                        '### Dettagli\n',
+                Text(s.infoDescription),
+                const SizedBox(height: 12),
+                Text(
+                  s.infoMeta(
+                    updatedDate: ExternalActions.formatDateIt(ds?.generatedAt),
+                    doctorsCount: ds?.medici.length ?? 0,
+                    clinicsCount: ds?.totalAmbulatori ?? 0,
                   ),
-                  icon: const Icon(Icons.bug_report_outlined, size: 17),
-                  label: const Text('Segnala bug o errore'),
+                  style: const TextStyle(
+                      fontSize: 13, color: Color(0xFF475569)),
                 ),
-                TextButton.icon(
-                  onPressed: ExternalActions.openRepository,
-                  icon: const Icon(Icons.code_rounded, size: 17),
-                  label: const Text('Progetto su GitHub'),
+                const SizedBox(height: 12),
+                Text(
+                  s.longPressTip,
+                  style: const TextStyle(
+                      fontSize: 12.5, color: Color(0xFF475569)),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  s.officialPortalNote,
+                  style: const TextStyle(
+                      fontSize: 12.5, color: Color(0xFF64748B)),
+                ),
+                const SizedBox(height: 14),
+                const Divider(height: 1),
+                const SizedBox(height: 12),
+                Text(
+                  s.contactsAndReportsTitle,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  s.contactsAndReportsDesc,
+                  style: const TextStyle(
+                      fontSize: 12.5, color: Color(0xFF64748B)),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Email: ${ExternalActions.contactEmail}',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: AppTheme.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: () => ExternalActions.openContactEmail(
+                        subject: s.isEn
+                            ? 'Tuscany Doctor Finder - Feedback / Error Report'
+                            : 'Scelta Medico Toscana - Segnalazione',
+                      ),
+                      icon: const Icon(Icons.email_outlined, size: 17),
+                      label: Text(s.emailContact),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => ExternalActions.openBugReport(
+                        title: s.isEn
+                            ? 'Bug / data error report'
+                            : 'Segnalazione bug / errore dati',
+                        body: s.isEn
+                            ? '### Issue type\n'
+                                '- [ ] Wrong address or pin\n'
+                                '- [ ] Wrong phone number\n'
+                                '- [ ] Website bug\n\n'
+                                '### Details\n'
+                            : '### Tipo di problema\n'
+                                '- [ ] Indirizzo o pin errato\n'
+                                '- [ ] Numero di telefono errato\n'
+                                '- [ ] Bug del sito\n\n'
+                                '### Dettagli\n',
+                      ),
+                      icon: const Icon(Icons.bug_report_outlined, size: 17),
+                      label: Text(s.reportBugOrError),
+                    ),
+                    TextButton.icon(
+                      onPressed: ExternalActions.openRepository,
+                      icon: const Icon(Icons.code_rounded, size: 17),
+                      label: Text(s.githubProject),
+                    ),
+                  ],
                 ),
               ],
             ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: ExternalActions.openCambioMedico,
+              child: Text(s.openCambioMedico),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(s.close),
+            ),
           ],
         ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: ExternalActions.openCambioMedico,
-            child: const Text('Apri Cambio Medico'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Chiudi'),
-          ),
-        ],
       ),
     );
   }
@@ -197,16 +231,17 @@ class _HomeScreenState extends State<HomeScreen>
         );
       },
       builder: (context, state) {
+        final s = AppStrings.of(context);
         if (state.status == LoadStatus.loading ||
             state.status == LoadStatus.initial) {
-          return const Scaffold(
+          return Scaffold(
             body: Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  CircularProgressIndicator(),
-                  SizedBox(height: 16),
-                  Text('Caricamento medici della Toscana…'),
+                  const CircularProgressIndicator(),
+                  const SizedBox(height: 16),
+                  Text(s.loadingLabel),
                 ],
               ),
             ),
@@ -231,7 +266,7 @@ class _HomeScreenState extends State<HomeScreen>
                     const SizedBox(height: 16),
                     FilledButton(
                       onPressed: () => context.read<MediciCubit>().loadData(),
-                      child: const Text('Riprova'),
+                      child: Text(s.retry),
                     ),
                   ],
                 ),
@@ -254,39 +289,50 @@ class _HomeScreenState extends State<HomeScreen>
 
   Widget _buildDesktopLayout(BuildContext context, MediciState state) {
     final cubit = context.read<MediciCubit>();
+    final s = AppStrings.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.local_hospital_rounded,
+            const Icon(Icons.local_hospital_rounded,
                 color: AppTheme.primaryTeal, size: 24),
-            SizedBox(width: 10),
+            const SizedBox(width: 10),
             Text(
-              'Scelta Medico Toscana',
-              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
+              s.appTitle,
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
             ),
           ],
         ),
         actions: [
+          const _LanguageSwitchPill(),
+          const SizedBox(width: 6),
           TextButton.icon(
             onPressed: () => ExternalActions.openBugReport(
-              title: 'Segnalazione bug / errore dati',
-              body: '### Tipo di problema\n'
-                  '- [ ] Indirizzo o pin errato\n'
-                  '- [ ] Numero di telefono errato\n'
-                  '- [ ] Bug del sito\n\n'
-                  '### Dettagli\n',
+              title: s.isEn
+                  ? 'Bug / data error report'
+                  : 'Segnalazione bug / errore dati',
+              body: s.isEn
+                  ? '### Issue type\n'
+                      '- [ ] Wrong address or pin\n'
+                      '- [ ] Wrong phone number\n'
+                      '- [ ] Website bug\n\n'
+                      '### Details\n'
+                  : '### Tipo di problema\n'
+                      '- [ ] Indirizzo o pin errato\n'
+                      '- [ ] Numero di telefono errato\n'
+                      '- [ ] Bug del sito\n\n'
+                      '### Dettagli\n',
             ),
             icon: const Icon(Icons.bug_report_outlined, size: 17),
-            label: const Text('Segnala bug'),
+            label: Text(s.reportBug),
           ),
           TextButton.icon(
             onPressed: ExternalActions.openCambioMedico,
             icon: const Icon(Icons.open_in_new_rounded, size: 17),
-            label: const Text('Portale Cambio Medico'),
+            label: Text(s.cambioMedicoPortal),
           ),
           IconButton(
-            tooltip: 'Informazioni e fonte dati',
+            tooltip: s.infoTooltip,
             onPressed: () => _showInfoDialog(context, state),
             icon: const Icon(Icons.info_outline_rounded),
           ),
@@ -394,14 +440,16 @@ class _HomeScreenState extends State<HomeScreen>
                         onTapGps: cubit.locateWithGps,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: 6),
+                    const _LanguageSwitchPill(compact: true),
+                    const SizedBox(width: 6),
                     Material(
                       color: Colors.white,
                       elevation: 2,
                       shadowColor: Colors.black12,
                       borderRadius: BorderRadius.circular(14),
                       child: IconButton(
-                        tooltip: 'Informazioni',
+                        tooltip: AppStrings.of(context).infoShortTooltip,
                         onPressed: () => _showInfoDialog(context, state),
                         icon: const Icon(Icons.info_outline_rounded,
                             color: AppTheme.primaryTeal),
@@ -474,12 +522,70 @@ class _HomeScreenState extends State<HomeScreen>
   }
 }
 
+class _LanguageSwitchPill extends StatelessWidget {
+  const _LanguageSwitchPill({this.compact = false});
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = LocaleScope.languageOf(context);
+    final s = AppStrings.of(context);
+    return Semantics(
+      button: true,
+      label: s.languageTooltip,
+      child: Tooltip(
+        message: s.languageTooltip,
+        child: Material(
+          color: Colors.white,
+          elevation: compact ? 2 : 0,
+          shadowColor: Colors.black12,
+          borderRadius: BorderRadius.circular(compact ? 14 : 10),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(compact ? 14 : 10),
+            onTap: () => LocaleScope.toggleLanguage(context),
+            child: Container(
+              height: compact ? 48 : 34,
+              padding: EdgeInsets.symmetric(horizontal: compact ? 10 : 10),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(compact ? 14 : 10),
+                border: compact
+                    ? null
+                    : Border.all(color: const Color(0xFFCBD5E1)),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.language_rounded,
+                    size: 16,
+                    color: AppTheme.primaryTeal,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    lang == AppLanguage.it ? 'IT' : 'EN',
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppTheme.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _ResultsSummaryStrip extends StatelessWidget {
   const _ResultsSummaryStrip({required this.state});
   final MediciState state;
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     final offices = state.filteredOffices.length;
     final doctors = state.uniqueDoctorsCount;
     final hasLoc = state.userLocation != null;
@@ -496,7 +602,7 @@ class _ResultsSummaryStrip extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    '$doctors ${doctors == 1 ? "medico" : "medici"} · $offices ${offices == 1 ? "ambulatorio" : "ambulatori"}',
+                    s.resultsCount(doctors, offices),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -509,7 +615,7 @@ class _ResultsSummaryStrip extends StatelessWidget {
                 const SizedBox(width: 8),
                 Flexible(
                   child: Text(
-                    hasLoc ? 'Per distanza' : 'Per posti liberi',
+                    s.sortLabel(hasLoc),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.end,
@@ -524,7 +630,7 @@ class _ResultsSummaryStrip extends StatelessWidget {
             if (updatedAt != null) ...[
               const SizedBox(height: 2),
               Text(
-                'Dati aggiornati al ${ExternalActions.formatDateIt(updatedAt)}',
+                s.dataUpdatedAt(ExternalActions.formatDateIt(updatedAt)),
                 style: const TextStyle(
                   fontSize: 11.5,
                   color: AppTheme.textMuted,
@@ -540,15 +646,15 @@ class _ResultsSummaryStrip extends StatelessWidget {
                   color: AppTheme.primaryLight.withValues(alpha: 0.65),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
-                    Icon(Icons.tips_and_updates_outlined,
+                    const Icon(Icons.tips_and_updates_outlined,
                         size: 16, color: AppTheme.primaryTeal),
-                    SizedBox(width: 8),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Inserisci il tuo indirizzo o premi il GPS per ordinare per distanza e filtrare entro N km.',
-                        style: TextStyle(
+                        s.enterAddressTip,
+                        style: const TextStyle(
                           fontSize: 12,
                           color: AppTheme.primaryTeal,
                           fontWeight: FontWeight.w600,
@@ -579,6 +685,7 @@ class _OfficesListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     final items = state.filteredOffices;
     if (items.isEmpty) {
       return ListView(
@@ -589,20 +696,20 @@ class _OfficesListView extends StatelessWidget {
           const Icon(Icons.search_off_rounded,
               size: 44, color: Color(0xFF94A3B8)),
           const SizedBox(height: 12),
-          const Text(
-            'Nessun ambulatorio trovato con i filtri attuali.',
+          Text(
+            s.noOfficesFound,
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
               color: Color(0xFF334155),
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
-            'Prova ad aumentare il raggio in km, disattivare "Solo disponibili" o ampliare gli orari.',
+          Text(
+            s.noOfficesHint,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+            style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
           ),
           const SizedBox(height: 16),
           Center(
@@ -618,8 +725,8 @@ class _OfficesListView extends StatelessWidget {
               },
               child: Text(
                 (state.filter.radiusKm != null && state.userLocation != null)
-                    ? 'Raddoppia il raggio (${(state.filter.radiusKm! * 2).toStringAsFixed(0)} km)'
-                    : 'Ripristina filtri',
+                    ? s.doubleRadius(state.filter.radiusKm! * 2)
+                    : s.resetFilters,
               ),
             ),
           ),

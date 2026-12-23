@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:scelta_medico_app/l10n/app_strings.dart';
 import 'package:scelta_medico_app/models/medico.dart';
 import 'package:scelta_medico_app/models/search_filter.dart';
 import 'package:scelta_medico_app/services/medici_filter_engine.dart';
@@ -85,6 +86,7 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     final clusters =
         MediciFilterEngine.clusterClinics(widget.clinics, _currentZoom);
 
@@ -96,7 +98,7 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
         final clinic = cluster.clinics.first;
         final isSelected =
             widget.selectedClinic?.locationKey == clinic.locationKey;
-        final marker = _buildClinicMarker(clinic, isSelected: isSelected);
+        final marker = _buildClinicMarker(clinic, s, isSelected: isSelected);
         if (isSelected) {
           selectedMarker = marker;
         } else {
@@ -201,7 +203,7 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
             children: [
               if (widget.userLocation != null) ...[
                 _MapControlButton(
-                  tooltip: 'Centra sul tuo indirizzo',
+                  tooltip: s.mapCenterTooltip,
                   icon: Icons.center_focus_strong_rounded,
                   onTap: () => _mover.animateTo(
                     widget.userLocation!.point,
@@ -211,7 +213,7 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
                 const SizedBox(height: 8),
               ],
               _MapControlButton(
-                tooltip: 'Zoom avanti',
+                tooltip: s.mapZoomInTooltip,
                 icon: Icons.add_rounded,
                 onTap: () => _mover.animateTo(
                   widget.mapController.camera.center,
@@ -221,7 +223,7 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
               ),
               const SizedBox(height: 6),
               _MapControlButton(
-                tooltip: 'Zoom indietro',
+                tooltip: s.mapZoomOutTooltip,
                 icon: Icons.remove_rounded,
                 onTap: () => _mover.animateTo(
                   widget.mapController.camera.center,
@@ -237,7 +239,11 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
     );
   }
 
-  Marker _buildClinicMarker(ClinicGroup clinic, {required bool isSelected}) {
+  Marker _buildClinicMarker(
+    ClinicGroup clinic,
+    AppStrings s, {
+    required bool isSelected,
+  }) {
     final hasAvail = clinic.hasAnyAvailable;
     final count = clinic.entries.length;
     final availCount = clinic.availableDoctorsCount;
@@ -245,10 +251,12 @@ class _MediciMapState extends State<MediciMap> with TickerProviderStateMixin {
         ? AppTheme.selectedPin
         : (hasAvail ? AppTheme.availableGreen : AppTheme.fullSlate);
 
-    final semanticLabel =
-        'Ambulatorio in ${clinic.ubicazione}, ${clinic.comune}. '
-        '$count ${count == 1 ? "medico" : "medici"}, '
-        '$availCount con posti disponibili.';
+    final semanticLabel = s.mapClinicSemantic(
+      address: clinic.ubicazione,
+      comune: clinic.comune,
+      count: count,
+      availCount: availCount,
+    );
 
     return Marker(
       point: clinic.point,
@@ -427,13 +435,18 @@ class _MapLegendPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     return Semantics(
       container: true,
-      label:
-          'Legenda mappa: cerchio verde ambulatorio disponibile, '
-          'riquadro indaco gruppo di ambulatori, '
-          'cerchio arancione ambulatorio selezionato, '
-          'cerchio grigio completo, punto blu la tua posizione',
+      label: s.isEn
+          ? 'Map legend: green circle available clinic, '
+              'indigo square clinic cluster, '
+              'orange circle selected clinic, '
+              'grey circle full clinic, blue dot your location'
+          : 'Legenda mappa: cerchio verde ambulatorio disponibile, '
+              'riquadro indaco gruppo di ambulatori, '
+              'cerchio arancione ambulatorio selezionato, '
+              'cerchio grigio completo, punto blu la tua posizione',
       child: ExcludeSemantics(
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -449,33 +462,33 @@ class _MapLegendPill extends StatelessWidget {
               ),
             ],
           ),
-          child: const Wrap(
+          child: Wrap(
             spacing: 10,
             runSpacing: 4,
             children: [
               _LegendItem(
                 color: AppTheme.availableGreen,
-                label: 'Ambulatorio',
+                label: s.mapLegendClinic,
                 isSquare: false,
               ),
               _LegendItem(
                 color: AppTheme.clusterIndigo,
-                label: 'Gruppo',
+                label: s.mapLegendCluster,
                 isSquare: true,
               ),
               _LegendItem(
                 color: AppTheme.selectedPin,
-                label: 'Selezionato',
+                label: s.mapLegendSelected,
                 isSquare: false,
               ),
               _LegendItem(
                 color: AppTheme.fullSlate,
-                label: 'Completo',
+                label: s.mapLegendFull,
                 isSquare: false,
               ),
               _LegendItem(
                 color: AppTheme.userLocationBlue,
-                label: 'Tu',
+                label: s.mapLegendYou,
                 isSquare: false,
               ),
             ],

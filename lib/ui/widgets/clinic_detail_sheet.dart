@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:scelta_medico_app/l10n/app_strings.dart';
 import 'package:scelta_medico_app/models/medico.dart';
 import 'package:scelta_medico_app/ui/theme.dart';
 import 'package:scelta_medico_app/ui/utils/external_actions.dart';
@@ -26,6 +27,7 @@ class ClinicDetailSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     final fullAddress = '${clinic.ubicazione}, ${clinic.comune}';
 
     return DraggableScrollableSheet(
@@ -103,7 +105,10 @@ class ClinicDetailSheet extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
-                      ExternalActions.formatDistance(clinic.distanceKm),
+                      ExternalActions.formatDistance(
+                        clinic.distanceKm,
+                        lang: s.lang,
+                      ),
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         color: AppTheme.primaryTeal,
@@ -120,16 +125,16 @@ class ClinicDetailSheet extends StatelessWidget {
                   color: AppTheme.lowBg,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
-                    Icon(Icons.info_outline_rounded,
+                    const Icon(Icons.info_outline_rounded,
                         size: 16, color: AppTheme.lowAmber),
-                    SizedBox(width: 8),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Indirizzo non trovato esattamente su OpenStreetMap: il pin è posizionato sul centro del comune.',
-                        style:
-                            TextStyle(fontSize: 12.5, color: AppTheme.lowAmber),
+                        s.approxLocationDetail,
+                        style: const TextStyle(
+                            fontSize: 12.5, color: AppTheme.lowAmber),
                       ),
                     ),
                   ],
@@ -147,7 +152,7 @@ class ClinicDetailSheet extends StatelessWidget {
                       address: fullAddress,
                     ),
                     icon: const Icon(Icons.directions_rounded, size: 18),
-                    label: const Text('Apri su Google Maps'),
+                    label: Text(s.openInGoogleMaps),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -155,7 +160,7 @@ class ClinicDetailSheet extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: ExternalActions.openCambioMedico,
                     icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                    label: const Text('Cambio Medico'),
+                    label: Text(s.cambioMedicoShort),
                   ),
                 ),
               ],
@@ -164,9 +169,7 @@ class ClinicDetailSheet extends StatelessWidget {
             Semantics(
               header: true,
               child: Text(
-                clinic.entries.length == 1
-                    ? 'Medico in questo ambulatorio'
-                    : '${clinic.entries.length} medici in questo ambulatorio',
+                s.doctorsInClinicHeader(clinic.entries.length),
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -207,7 +210,7 @@ class ClinicDetailSheet extends StatelessWidget {
                   );
                 },
                 icon: const Icon(Icons.flag_outlined, size: 17),
-                label: const Text('Segnala errore indirizzo o telefono'),
+                label: Text(s.reportDataError),
               ),
             ),
           ],
@@ -223,6 +226,7 @@ class _DoctorDetailBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     final m = entry.medico;
     final a = entry.ambulatorio;
 
@@ -261,8 +265,8 @@ class _DoctorDetailBlock extends StatelessWidget {
                 ),
                 child: Text(
                   m.isAvailable
-                      ? '${m.scelteDisponibili} posti liberi'
-                      : 'Completo',
+                      ? s.openSlotsCount(m.scelteDisponibili)
+                      : s.fullStatus,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -281,7 +285,7 @@ class _DoctorDetailBlock extends StatelessWidget {
             children: [
               _InfoChip(
                 icon: Icons.badge_outlined,
-                text: m.tipologia.label,
+                text: s.doctorTypeLabel(m.tipologia),
               ),
               _InfoChip(
                 icon: Icons.account_balance_outlined,
@@ -290,7 +294,7 @@ class _DoctorDetailBlock extends StatelessWidget {
               if (m.ambito.isNotEmpty)
                 _InfoChip(
                   icon: Icons.map_outlined,
-                  text: 'Ambito: ${m.ambito}',
+                  text: s.ambitoChip(m.ambito),
                 ),
               if (m.aft != null && m.aft!.isNotEmpty)
                 _InfoChip(
@@ -298,16 +302,16 @@ class _DoctorDetailBlock extends StatelessWidget {
                   text: 'AFT: ${m.aft!}',
                 ),
               if (a.principale)
-                const _InfoChip(
+                _InfoChip(
                   icon: Icons.star_outline_rounded,
-                  text: 'Ambulatorio principale',
+                  text: s.mainClinic,
                 ),
             ],
           ),
           const SizedBox(height: 12),
-          const Text(
-            'Orari di ricevimento',
-            style: TextStyle(
+          Text(
+            s.hoursLabel,
+            style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
               color: Color(0xFF334155),
@@ -325,9 +329,9 @@ class _DoctorDetailBlock extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SizedBox(
-                            width: 82,
+                            width: 86,
                             child: Text(
-                              day.fullLabel,
+                              s.weekdayFull(day),
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
@@ -354,7 +358,7 @@ class _DoctorDetailBlock extends StatelessWidget {
                                       ),
                                     ),
                                     child: Text(
-                                      '${slot.start}–${slot.end}${slot.appuntamento ? " · App." : " · Libero"}',
+                                      '${slot.start}–${slot.end}${slot.appuntamento ? s.byAppointmentTag : s.walkInTag}',
                                       style: const TextStyle(
                                         fontSize: 12,
                                         color: Color(0xFF1E293B),
@@ -371,16 +375,16 @@ class _DoctorDetailBlock extends StatelessWidget {
             )
           else
             Text(
-              a.orarioRaw.isEmpty ? 'Orari non comunicati' : a.orarioRaw,
+              a.orarioRaw.isEmpty ? s.hoursNotProvided : a.orarioRaw,
               style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
             ),
           if (a.telefono != null ||
               a.segreteria != null ||
               m.cellulare != null) ...[
             const SizedBox(height: 12),
-            const Text(
-              'Contatti',
-              style: TextStyle(
+            Text(
+              s.contactsHeader,
+              style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: Color(0xFF334155),
@@ -391,6 +395,7 @@ class _DoctorDetailBlock extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: _buildPhoneChips(
+                strings: s,
                 telefono: a.telefono,
                 segreteria: a.segreteria,
                 cellulare: m.cellulare,
@@ -414,7 +419,7 @@ class _DoctorDetailBlock extends StatelessWidget {
           if (m.codiceRegionale.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
-              'Codice regionale: ${m.codiceRegionale}',
+              s.regionalCode(m.codiceRegionale),
               style: const TextStyle(fontSize: 12, color: AppTheme.textMuted),
             ),
           ],
@@ -448,6 +453,7 @@ class _InfoChip extends StatelessWidget {
 }
 
 List<Widget> _buildPhoneChips({
+  required AppStrings strings,
   required String? telefono,
   required String? segreteria,
   required String? cellulare,
@@ -467,12 +473,12 @@ List<Widget> _buildPhoneChips({
   final t = telefono?.trim() ?? '';
   final s = segreteria?.trim() ?? '';
   if (t.isNotEmpty && s.isNotEmpty && t == s) {
-    addGroup('Studio / Segreteria', t);
+    addGroup(strings.studioAndDeskLabel, t);
   } else {
-    addGroup('Studio', t);
-    addGroup('Segreteria', s);
+    addGroup(strings.studioLabel, t);
+    addGroup(strings.segreteriaLabel, s);
   }
-  addGroup('Contattabilità', cellulare);
+  addGroup(strings.contactabilityLabel, cellulare);
   return chips;
 }
 

@@ -248,11 +248,45 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.bySemanticsLabel(RegExp('Apri indicazioni su Google Maps')),
+        find.bySemanticsLabel(RegExp('Apri su Google Maps')),
         findsWidgets,
       );
     } finally {
       handle.dispose();
     }
+  });
+
+  testWidgets('Switches UI between Italian and English and displays contact email',
+      (tester) async {
+    tester.view.physicalSize = const Size(1280, 960);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      SceltaMedicoApp(
+        repository: _FakeDatasetRepository(),
+        geocodingService: _fakeGeocoding(),
+        locationService: LocationService(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Scelta Medico Toscana'), findsOneWidget);
+    expect(find.text('Solo disponibili'), findsOneWidget);
+
+    // Toggle to English
+    await tester.tap(find.text('IT'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tuscany Doctor Finder'), findsOneWidget);
+    expect(find.text('Available only'), findsOneWidget);
+    expect(find.text('Pediatricians'), findsOneWidget);
+    expect(find.text('Report bug'), findsOneWidget);
+
+    // Open info dialog and verify email + English copy
+    await tester.tap(find.byIcon(Icons.info_outline_rounded));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('quacksort@gmail.com'), findsOneWidget);
+    expect(find.text('Contact & bug reports'), findsOneWidget);
   });
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:scelta_medico_app/l10n/app_strings.dart';
 import 'package:scelta_medico_app/models/medico.dart';
 import 'package:scelta_medico_app/ui/theme.dart';
 import 'package:scelta_medico_app/ui/utils/external_actions.dart';
@@ -17,6 +18,7 @@ class OfficeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     final m = entry.medico;
     final a = entry.ambulatorio;
     final phone = a.telefono ?? a.segreteria ?? m.cellulare;
@@ -26,10 +28,10 @@ class OfficeCard extends StatelessWidget {
       container: true,
       selected: isSelected,
       label:
-          '${m.displayTitle}, ${m.tipologia.label}, '
-          '${m.isAvailable ? "${m.scelteDisponibili} posti disponibili" : "nessun posto disponibile"}, '
+          '${m.displayTitle}, ${s.doctorTypeLabel(m.tipologia)}, '
+          '${m.isAvailable ? s.openSlotsCount(m.scelteDisponibili) : s.noSlots}, '
           '${a.fullAddress}'
-          '${entry.distanceKm != null ? ", a ${ExternalActions.formatDistance(entry.distanceKm)}" : ""}',
+          '${entry.distanceKm != null ? ", ${ExternalActions.formatDistance(entry.distanceKm, lang: s.lang)}" : ""}',
       child: Card(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
@@ -92,7 +94,10 @@ class OfficeCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            ExternalActions.formatDistance(entry.distanceKm),
+                            ExternalActions.formatDistance(
+                              entry.distanceKm,
+                              lang: s.lang,
+                            ),
                             style: const TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
@@ -149,17 +154,20 @@ class OfficeCard extends StatelessWidget {
               ),
               if (a.geoPrecision == GeoPrecision.comune) ...[
                 const SizedBox(height: 4),
-                const Row(
+                Row(
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.info_outline_rounded,
                       size: 13,
                       color: AppTheme.lowAmber,
                     ),
-                    SizedBox(width: 4),
-                    Text(
-                      'Posizione indicativa sul centro del comune',
-                      style: TextStyle(fontSize: 11.5, color: AppTheme.lowAmber),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Text(
+                        s.approxLocationWarning,
+                        style: const TextStyle(
+                            fontSize: 11.5, color: AppTheme.lowAmber),
+                      ),
                     ),
                   ],
                 ),
@@ -179,7 +187,7 @@ class OfficeCard extends StatelessWidget {
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      ExternalActions.summarizeSchedule(a),
+                      ExternalActions.summarizeSchedule(a, strings: s),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
@@ -198,7 +206,7 @@ class OfficeCard extends StatelessWidget {
                 children: [
                   Semantics(
                     button: true,
-                    label: 'Apri indicazioni su Google Maps per ${m.displayTitle}',
+                    label: '${s.openInGoogleMaps}: ${m.displayTitle}',
                     child: OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(
@@ -213,13 +221,14 @@ class OfficeCard extends StatelessWidget {
                         address: a.fullAddress,
                       ),
                       icon: const Icon(Icons.directions_rounded, size: 16),
-                      label: const Text('Maps', style: TextStyle(fontSize: 12.5)),
+                      label: Text(s.mapsButton,
+                          style: const TextStyle(fontSize: 12.5)),
                     ),
                   ),
                   if (dialable != null)
                     Semantics(
                       button: true,
-                      label: 'Chiama ${m.displayTitle} al numero $dialable',
+                      label: '${s.callButton} ${m.displayTitle} $dialable',
                       child: OutlinedButton.icon(
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
@@ -230,20 +239,20 @@ class OfficeCard extends StatelessWidget {
                         ),
                         onPressed: () => ExternalActions.callPhone(phone!),
                         icon: const Icon(Icons.call_outlined, size: 16),
-                        label: const Text('Chiama',
-                            style: TextStyle(fontSize: 12.5)),
+                        label: Text(s.callButton,
+                            style: const TextStyle(fontSize: 12.5)),
                       ),
                     ),
                   Semantics(
                     button: true,
-                    label: 'Apri scheda dettagliata di ${m.displayTitle}',
+                    label: '${s.detailsButton}: ${m.displayTitle}',
                     child: TextButton(
                       style: TextButton.styleFrom(
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                         visualDensity: VisualDensity.compact,
                       ),
                       onPressed: onTap,
-                      child: const Text('Dettagli'),
+                      child: Text(s.detailsButton),
                     ),
                   ),
                 ],
@@ -263,6 +272,7 @@ class _TypeBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     final isPls = type == DoctorType.pls;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -271,7 +281,7 @@ class _TypeBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
-        isPls ? 'Pediatra' : 'MMG',
+        s.doctorTypeShort(type),
         style: TextStyle(
           fontSize: 11.5,
           fontWeight: FontWeight.w700,
@@ -288,6 +298,7 @@ class _AvailabilityBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     final Color fg;
     final Color bg;
     final String label;
@@ -295,15 +306,15 @@ class _AvailabilityBadge extends StatelessWidget {
     if (slots <= 0) {
       fg = AppTheme.fullSlate;
       bg = AppTheme.fullBg;
-      label = 'Nessun posto';
+      label = s.noSlots;
     } else if (slots < 20) {
       fg = AppTheme.lowAmber;
       bg = AppTheme.lowBg;
-      label = '$slots ${slots == 1 ? "posto" : "posti"}';
+      label = s.slotsCount(slots);
     } else {
       fg = AppTheme.availableGreen;
       bg = AppTheme.availableBg;
-      label = '$slots posti';
+      label = s.slotsCount(slots);
     }
 
     return Container(

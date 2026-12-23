@@ -90,6 +90,13 @@ void main() {
       expect(uri.queryParameters['title'], 'Errore dati: Via Roma 1, Firenze');
       expect(uri.toString(), isNot(contains('<script>')));
     });
+
+    test('buildContactEmailUri targets quacksort@gmail.com safely', () {
+      final uri = ExternalActions.buildContactEmailUri(subject: 'Bug report');
+      expect(uri.scheme, 'mailto');
+      expect(uri.path, 'quacksort@gmail.com');
+      expect(uri.queryParameters['subject'], 'Bug report');
+    });
   });
 
   group('Resilience: Malformed & untrusted JSON payloads', () {
