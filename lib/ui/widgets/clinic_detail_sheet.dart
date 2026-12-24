@@ -218,13 +218,9 @@ class ClinicDetailSheet extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 10),
-            for (final entry in clinic.entries) ...[
-              _DoctorDetailBlock(entry: entry),
-              const SizedBox(height: 12),
-            ],
+            const SizedBox(height: 8),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
               decoration: BoxDecoration(
                 color: const Color(0xFFF1F5F9),
                 borderRadius: BorderRadius.circular(10),
@@ -261,7 +257,7 @@ class ClinicDetailSheet extends StatelessWidget {
                         Text(
                           s.indicativeAvailabilityNote,
                           style: const TextStyle(
-                            fontSize: 12,
+                            fontSize: 11.5,
                             color: AppTheme.textSecondary,
                           ),
                         ),
@@ -271,7 +267,15 @@ class ClinicDetailSheet extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
+            for (final entry in clinic.entries) ...[
+              _DoctorDetailBlock(
+                entry: entry,
+                dataUpdatedAt: dataUpdatedAt,
+              ),
+              const SizedBox(height: 12),
+            ],
+            const SizedBox(height: 4),
             Center(
               child: TextButton.icon(
                 onPressed: () {
@@ -310,14 +314,30 @@ class ClinicDetailSheet extends StatelessWidget {
 }
 
 class _DoctorDetailBlock extends StatelessWidget {
-  const _DoctorDetailBlock({required this.entry});
+  const _DoctorDetailBlock({
+    required this.entry,
+    this.dataUpdatedAt,
+  });
+
   final OfficeEntry entry;
+  final DateTime? dataUpdatedAt;
 
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
     final m = entry.medico;
     final a = entry.ambulatorio;
+    final isLow =
+        m.isAvailable && m.scelteDisponibili < AppStrings.lowSlotsThreshold;
+    final badgeBg = !m.isAvailable
+        ? AppTheme.fullBg
+        : (isLow ? AppTheme.lowBg : AppTheme.availableBg);
+    final badgeFg = !m.isAvailable
+        ? AppTheme.fullSlate
+        : (isLow ? AppTheme.lowAmber : AppTheme.availableGreen);
+    final updatedTooltip = dataUpdatedAt != null
+        ? '${s.dataUpdatedAt(ExternalActions.formatDateIt(dataUpdatedAt))}\n${s.indicativeAvailabilityNote}'
+        : s.indicativeAvailabilityNote;
 
     final byDay = <Weekday, List<FasciaOraria>>{};
     for (final f in a.fasce) {
@@ -346,22 +366,37 @@ class _DoctorDetailBlock extends StatelessWidget {
                   ),
                 ),
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                decoration: BoxDecoration(
-                  color: m.isAvailable ? AppTheme.availableBg : AppTheme.fullBg,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  m.isAvailable
-                      ? s.openSlotsCount(m.scelteDisponibili)
-                      : s.fullStatus,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: m.isAvailable
-                        ? AppTheme.availableGreen
-                        : AppTheme.fullSlate,
+              Tooltip(
+                message: updatedTooltip,
+                triggerMode: TooltipTriggerMode.tap,
+                showDuration: const Duration(seconds: 5),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: badgeBg,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        m.isAvailable
+                            ? s.openSlotsCount(m.scelteDisponibili)
+                            : s.fullStatus,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: badgeFg,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Icon(
+                        Icons.info_outline_rounded,
+                        size: 13.5,
+                        color: badgeFg.withValues(alpha: 0.85),
+                      ),
+                    ],
                   ),
                 ),
               ),

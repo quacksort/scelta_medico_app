@@ -315,27 +315,13 @@ void main() {
     // Summary strip displays data freshness timestamp
     expect(find.textContaining('Dati aggiornati al'), findsOneWidget);
 
-    // Tap Dott. Giulia Neri card -> opens detail sheet with timestamp & guide CTA
+    // Tap Dott. Giulia Neri card -> opens detail sheet with timestamp immediately visible (no scroll!) & guide CTA
     await tester.tap(find.text('Dott. Giulia Neri'));
     await tester.pumpAndSettle();
+    expect(find.textContaining('Dati aggiornati al'), findsNWidgets(2));
+    expect(find.textContaining('indicativa'), findsOneWidget);
     expect(find.textContaining('Come fare il cambio medico?'), findsOneWidget);
 
-    // Scroll down inside the clinic detail sheet to verify the data-updated note
-    await tester.scrollUntilVisible(
-      find.textContaining('indicativa'),
-      200,
-      scrollable: find.byType(Scrollable).last,
-    );
-    await tester.pumpAndSettle();
-    expect(find.textContaining('Dati aggiornati al'), findsNWidgets(2));
-
-    // Scroll back up to tap the guide CTA inside the clinic detail sheet
-    await tester.scrollUntilVisible(
-      find.textContaining('Come fare il cambio medico?'),
-      -200,
-      scrollable: find.byType(Scrollable).last,
-    );
-    await tester.pumpAndSettle();
     await tester.tap(find.textContaining('Come fare il cambio medico?'));
     await tester.pumpAndSettle();
 
