@@ -376,5 +376,39 @@ void main() {
       );
       expect(picked.map((e) => e.medico.id).toSet(), {'1', '4'});
     });
+
+    test('explicit sortOrder sorts by name (A-Z) and by availability even with location set', () {
+      final byName = MediciFilterEngine.filterAndSort(
+        medici: sampleMedici,
+        filter: const SearchFilter(
+          includeMmg: true,
+          includePls: true,
+          onlyAvailable: false,
+          radiusKm: null,
+          sortOrder: SortOrder.name,
+        ),
+      );
+      expect(
+        byName.map((e) => e.medico.cognome).toList(),
+        ['Bianchi', 'Coordinate', 'Fiesolani', 'Rossi', 'Verdi'],
+      );
+
+      // Even with a location set, SortOrder.availability puts most-available first
+      final byAvailWithLoc = MediciFilterEngine.filterAndSort(
+        medici: sampleMedici,
+        userLocation: firenzeDuomo,
+        filter: const SearchFilter(
+          includeMmg: true,
+          includePls: true,
+          onlyAvailable: false,
+          radiusKm: 10.0,
+          sortOrder: SortOrder.availability,
+        ),
+      );
+      expect(
+        byAvailWithLoc.map((e) => e.medico.cognome).toList(),
+        ['Bianchi', 'Rossi', 'Fiesolani'],
+      );
+    });
   });
 }

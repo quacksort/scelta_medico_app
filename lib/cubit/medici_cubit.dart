@@ -62,11 +62,23 @@ class MediciCubit extends Cubit<MediciState> {
     _recompute(filter: next, userLocation: state.userLocation);
   }
 
+  void setSortOrder(SortOrder sortOrder) {
+    if (sortOrder == SortOrder.distance && state.userLocation == null) return;
+    _recompute(
+      filter: state.filter.copyWith(sortOrder: sortOrder),
+      userLocation: state.userLocation,
+    );
+  }
+
   void setUserLocation(UserLocation location) {
-    // Default to 5 km radius if none was set yet so user sees nearby results clearly
-    final nextFilter = state.filter.radiusKm == null
+    // Default to 5 km radius if none was set yet, and auto-switch to distance
+    // when transitioning from no location -> has location.
+    var nextFilter = state.filter.radiusKm == null
         ? state.filter.copyWith(radiusKm: 5.0)
         : state.filter;
+    if (state.userLocation == null) {
+      nextFilter = nextFilter.copyWith(clearSortOrder: true);
+    }
     _recompute(
       filter: nextFilter,
       userLocation: location,
@@ -75,8 +87,11 @@ class MediciCubit extends Cubit<MediciState> {
   }
 
   void clearUserLocation() {
+    final nextFilter = state.filter.sortOrder == SortOrder.distance
+        ? state.filter.copyWith(clearSortOrder: true)
+        : state.filter;
     _recompute(
-      filter: state.filter,
+      filter: nextFilter,
       userLocation: null,
       clearUserLocation: true,
       clearLocationError: true,
@@ -94,9 +109,12 @@ class MediciCubit extends Cubit<MediciState> {
         label: label,
         isGps: true,
       );
-      final nextFilter = state.filter.radiusKm == null
+      var nextFilter = state.filter.radiusKm == null
           ? state.filter.copyWith(radiusKm: 5.0)
           : state.filter;
+      if (state.userLocation == null) {
+        nextFilter = nextFilter.copyWith(clearSortOrder: true);
+      }
       _recompute(
         filter: nextFilter,
         userLocation: loc,
@@ -118,9 +136,12 @@ class MediciCubit extends Cubit<MediciState> {
       lon: lon,
       label: fallbackLabel,
     );
-    final nextFilter = state.filter.radiusKm == null
+    var nextFilter = state.filter.radiusKm == null
         ? state.filter.copyWith(radiusKm: 5.0)
         : state.filter;
+    if (state.userLocation == null) {
+      nextFilter = nextFilter.copyWith(clearSortOrder: true);
+    }
     _recompute(
       filter: nextFilter,
       userLocation: initialLoc,

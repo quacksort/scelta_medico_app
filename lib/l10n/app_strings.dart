@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:scelta_medico_app/models/medico.dart';
+import 'package:scelta_medico_app/models/search_filter.dart';
 
 enum AppLanguage {
   it('it', 'IT', 'Italiano'),
@@ -325,9 +326,21 @@ class AppStrings {
   String resultsCount(int doctors, int offices) => isEn
       ? '$doctors ${doctors == 1 ? "doctor" : "doctors"} · $offices ${offices == 1 ? "clinic" : "clinics"}'
       : '$doctors ${doctors == 1 ? "medico" : "medici"} · $offices ${offices == 1 ? "ambulatorio" : "ambulatori"}';
-  String sortLabel(bool hasLoc) => hasLoc
-      ? _t('Per distanza', 'By distance')
-      : _t('Per posti liberi', 'By open slots');
+  String sortLabel(bool hasLoc) =>
+      sortLabelFor(hasLoc ? SortOrder.distance : SortOrder.availability);
+  String sortLabelFor(SortOrder order) => switch (order) {
+        SortOrder.distance => _t('Per distanza', 'By distance'),
+        SortOrder.availability => _t('Per posti liberi', 'By open slots'),
+        SortOrder.name => _t('Per nome (A–Z)', 'By name (A–Z)'),
+      };
+  String sortOptionTitle(SortOrder order) => switch (order) {
+        SortOrder.distance => _t('Distanza (più vicini)', 'Distance (nearest)'),
+        SortOrder.availability => _t('Posti liberi', 'Open slots'),
+        SortOrder.name => _t('Nome (A–Z)', 'Name (A–Z)'),
+      };
+  String get sortDistanceNeedsAddress =>
+      _t('Inserisci prima un indirizzo', 'Enter an address first');
+  String get sortMenuTooltip => _t('Ordina elenco', 'Sort list');
   String dataUpdatedAt(String formatted) => isEn
       ? 'Data updated on $formatted'
       : 'Dati aggiornati al $formatted';

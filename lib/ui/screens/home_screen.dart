@@ -6,6 +6,7 @@ import 'package:scelta_medico_app/cubit/medici_cubit.dart';
 import 'package:scelta_medico_app/cubit/medici_state.dart';
 import 'package:scelta_medico_app/l10n/app_strings.dart';
 import 'package:scelta_medico_app/models/medico.dart';
+import 'package:scelta_medico_app/models/search_filter.dart';
 import 'package:scelta_medico_app/services/geocoding_service.dart';
 import 'package:scelta_medico_app/ui/theme.dart';
 import 'package:scelta_medico_app/ui/utils/external_actions.dart';
@@ -429,6 +430,7 @@ class _HomeScreenState extends State<HomeScreen>
                       children: [
                         _ResultsSummaryStrip(
                           state: state,
+                          onSelectSort: cubit.setSortOrder,
                           onTapInfo: () => _showInfoDialog(context, state),
                           onTapHowToSwitch: () =>
                               HowToSwitchSheet.show(context),
@@ -576,6 +578,7 @@ class _HomeScreenState extends State<HomeScreen>
                         scrollController: scrollController,
                         onTapEntry: (e) =>
                             _onOfficeCardTapped(context, state, e),
+                        onSelectSort: cubit.setSortOrder,
                         onTapInfo: () => _showInfoDialog(context, state),
                         onTapHowToSwitch: () =>
                             HowToSwitchSheet.show(context),
@@ -652,11 +655,13 @@ class _LanguageSwitchPill extends StatelessWidget {
 class _ResultsSummaryStrip extends StatelessWidget {
   const _ResultsSummaryStrip({
     required this.state,
+    this.onSelectSort,
     this.onTapInfo,
     this.onTapHowToSwitch,
   });
 
   final MediciState state;
+  final ValueChanged<SortOrder>? onSelectSort;
   final VoidCallback? onTapInfo;
   final VoidCallback? onTapHowToSwitch;
 
@@ -667,6 +672,7 @@ class _ResultsSummaryStrip extends StatelessWidget {
     final doctors = state.uniqueDoctorsCount;
     final hasLoc = state.userLocation != null;
     final updatedAt = state.dataset?.generatedAt;
+    final effectiveSort = state.filter.effectiveSortOrder(hasLocation: hasLoc);
 
     return Semantics(
       liveRegion: true,
@@ -690,17 +696,10 @@ class _ResultsSummaryStrip extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Flexible(
-                  child: Text(
-                    s.sortLabel(hasLoc),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.end,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppTheme.textSecondary,
-                    ),
-                  ),
+                _SortOrderMenu(
+                  effectiveSort: effectiveSort,
+                  hasLocation: hasLoc,
+                  onSelectSort: onSelectSort,
                 ),
               ],
             ),
@@ -822,6 +821,113 @@ class _ResultsSummaryStrip extends StatelessWidget {
   }
 }
 
+class _SortOrderMenu extends StatelessWidget {
+  const _SortOrderMenu({
+    required this.effectiveSort,
+    required this.hasLocation,
+    required this.onSelectSort,
+  });
+
+  final SortOrder effectiveSort;
+  final bool hasLocation;
+  final ValueChanged<SortOrder>? onSelectSort;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
+
+    return PopupMenuButton<SortOrder>(
+      tooltip: s.sortMenuTooltip,
+      initialValue: effectiveSort,
+      onSelected: (order) => onSelectSort?.call(order),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      color: Colors.white,
+      itemBuilder: (_) => [
+        for (final order in SortOrder.values)
+          PopupMenuItem<SortOrder>(
+            value: order,
+            enabled: order != SortOrder.distance || hasLocation,
+            child: Row(
+              children: [
+                Icon(
+                  order == effectiveSort
+                      ? Icons.check_rounded
+                      : Icons.circle_outlined,
+                  size: 16,
+                  color: order == effectiveSort
+                      ? AppTheme.primaryTeal
+                      : Colors.transparent,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        s.sortOptionTitle(order),
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: order == effectiveSort
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                          color: (order == SortOrder.distance && !hasLocation)
+                              ? AppTheme.textMuted
+                              : AppTheme.textPrimary,
+                        ),
+                      ),
+                      if (order == SortOrder.distance && !hasLocation)
+                        Text(
+                          s.sortDistanceNeedsAddress,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppTheme.textMuted,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: const Color(0xFFCBD5E1)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.swap_vert_rounded,
+              size: 14,
+              color: AppTheme.primaryTeal,
+            ),
+            const SizedBox(width: 3),
+            Text(
+              s.sortLabelFor(effectiveSort),
+              style: const TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w600,
+                color: AppTheme.textPrimary,
+              ),
+            ),
+            const SizedBox(width: 1),
+            const Icon(
+              Icons.keyboard_arrow_down_rounded,
+              size: 15,
+              color: AppTheme.textSecondary,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _OfficesListView extends StatelessWidget {
   const _OfficesListView({
     required this.state,
@@ -907,6 +1013,7 @@ class _MobileOfficesSheetContent extends StatelessWidget {
     required this.state,
     required this.scrollController,
     required this.onTapEntry,
+    required this.onSelectSort,
     required this.onTapInfo,
     required this.onTapHowToSwitch,
   });
@@ -914,6 +1021,7 @@ class _MobileOfficesSheetContent extends StatelessWidget {
   final MediciState state;
   final ScrollController scrollController;
   final ValueChanged<OfficeEntry> onTapEntry;
+  final ValueChanged<SortOrder> onSelectSort;
   final VoidCallback onTapInfo;
   final VoidCallback onTapHowToSwitch;
 
@@ -944,6 +1052,7 @@ class _MobileOfficesSheetContent extends StatelessWidget {
               ),
               _ResultsSummaryStrip(
                 state: state,
+                onSelectSort: onSelectSort,
                 onTapInfo: onTapInfo,
                 onTapHowToSwitch: onTapHowToSwitch,
               ),

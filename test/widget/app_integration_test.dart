@@ -338,4 +338,43 @@ void main() {
     expect(find.textContaining('3. Hai un familiare convivente'), findsOneWidget);
     expect(find.textContaining('4. Studenti fuorisede'), findsOneWidget);
   });
+
+  testWidgets('Sort dropdown lets user switch between Open slots, Name (A-Z), and Distance',
+      (tester) async {
+    tester.view.physicalSize = const Size(1280, 960);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      SceltaMedicoApp(
+        repository: _FakeDatasetRepository(),
+        geocodingService: _fakeGeocoding(),
+        locationService: LocationService(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Default without address: Per posti liberi (Neri 80 before Verdi 35)
+    expect(find.text('Per posti liberi'), findsOneWidget);
+
+    // Open sort menu and switch to Nome (A–Z)
+    await tester.tap(find.text('Per posti liberi'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nome (A–Z)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Per nome (A–Z)'), findsOneWidget);
+
+    // Entering an address auto-switches back to Per distanza
+    await tester.enterText(find.byType(TextField).first, 'via roma 1 firenze');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(find.text('Per distanza'), findsOneWidget);
+
+    // User can override to Per posti liberi while keeping the address radius
+    await tester.tap(find.text('Per distanza'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Posti liberi'));
+    await tester.pumpAndSettle();
+    expect(find.text('Per posti liberi'), findsOneWidget);
+  });
 }

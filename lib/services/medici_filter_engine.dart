@@ -87,24 +87,55 @@ class MediciFilterEngine {
       }
     }
 
-    if (userPoint != null) {
-      results.sort((a, b) {
-        final da = a.distanceKm ?? double.infinity;
-        final db = b.distanceKm ?? double.infinity;
-        final cmp = da.compareTo(db);
-        if (cmp != 0) return cmp;
-        final availCmp =
-            b.medico.scelteDisponibili.compareTo(a.medico.scelteDisponibili);
-        if (availCmp != 0) return availCmp;
-        return a.medico.cognome.compareTo(b.medico.cognome);
-      });
-    } else {
-      results.sort((a, b) {
-        final availCmp =
-            b.medico.scelteDisponibili.compareTo(a.medico.scelteDisponibili);
-        if (availCmp != 0) return availCmp;
-        return a.medico.cognome.compareTo(b.medico.cognome);
-      });
+    final sortOrder =
+        filter.effectiveSortOrder(hasLocation: userPoint != null);
+
+    int compareName(OfficeEntry a, OfficeEntry b) {
+      final cCmp =
+          a.medico.cognome.toLowerCase().compareTo(b.medico.cognome.toLowerCase());
+      if (cCmp != 0) return cCmp;
+      return a.medico.nome.toLowerCase().compareTo(b.medico.nome.toLowerCase());
+    }
+
+    int compareDistance(OfficeEntry a, OfficeEntry b) {
+      final da = a.distanceKm ?? double.infinity;
+      final db = b.distanceKm ?? double.infinity;
+      return da.compareTo(db);
+    }
+
+    switch (sortOrder) {
+      case SortOrder.distance:
+        results.sort((a, b) {
+          final cmp = compareDistance(a, b);
+          if (cmp != 0) return cmp;
+          final availCmp =
+              b.medico.scelteDisponibili.compareTo(a.medico.scelteDisponibili);
+          if (availCmp != 0) return availCmp;
+          return compareName(a, b);
+        });
+      case SortOrder.availability:
+        results.sort((a, b) {
+          final availCmp =
+              b.medico.scelteDisponibili.compareTo(a.medico.scelteDisponibili);
+          if (availCmp != 0) return availCmp;
+          if (userPoint != null) {
+            final distCmp = compareDistance(a, b);
+            if (distCmp != 0) return distCmp;
+          }
+          return compareName(a, b);
+        });
+      case SortOrder.name:
+        results.sort((a, b) {
+          final nameCmp = compareName(a, b);
+          if (nameCmp != 0) return nameCmp;
+          if (userPoint != null) {
+            final distCmp = compareDistance(a, b);
+            if (distCmp != 0) return distCmp;
+          }
+          return a.ambulatorio.comune
+              .toLowerCase()
+              .compareTo(b.ambulatorio.comune.toLowerCase());
+        });
     }
 
     return results;

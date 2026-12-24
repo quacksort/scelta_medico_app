@@ -2,6 +2,12 @@ import 'package:equatable/equatable.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:scelta_medico_app/models/medico.dart';
 
+enum SortOrder {
+  distance,
+  availability,
+  name,
+}
+
 class UserLocation extends Equatable {
   final double lat;
   final double lon;
@@ -37,6 +43,10 @@ class SearchFilter extends Equatable {
   final bool onlyWalkIn;
   final Set<String> selectedDoctorIds;
 
+  /// Explicit sort order chosen by the user. When null (default), automatically
+  /// sorts by distance if a location is set, otherwise by open slots.
+  final SortOrder? sortOrder;
+
   const SearchFilter({
     this.usl,
     this.comune,
@@ -49,7 +59,16 @@ class SearchFilter extends Equatable {
     this.timePeriod = TimeSlotPeriod.all,
     this.onlyWalkIn = false,
     this.selectedDoctorIds = const {},
+    this.sortOrder,
   });
+
+  SortOrder effectiveSortOrder({required bool hasLocation}) {
+    if (sortOrder == SortOrder.distance && !hasLocation) {
+      return SortOrder.availability;
+    }
+    if (sortOrder != null) return sortOrder!;
+    return hasLocation ? SortOrder.distance : SortOrder.availability;
+  }
 
   int get activeAdvancedFilterCount {
     var c = 0;
@@ -77,6 +96,8 @@ class SearchFilter extends Equatable {
     TimeSlotPeriod? timePeriod,
     bool? onlyWalkIn,
     Set<String>? selectedDoctorIds,
+    SortOrder? sortOrder,
+    bool clearSortOrder = false,
   }) {
     return SearchFilter(
       usl: clearUsl ? null : (usl ?? this.usl),
@@ -90,6 +111,7 @@ class SearchFilter extends Equatable {
       timePeriod: timePeriod ?? this.timePeriod,
       onlyWalkIn: onlyWalkIn ?? this.onlyWalkIn,
       selectedDoctorIds: selectedDoctorIds ?? this.selectedDoctorIds,
+      sortOrder: clearSortOrder ? null : (sortOrder ?? this.sortOrder),
     );
   }
 
@@ -106,5 +128,6 @@ class SearchFilter extends Equatable {
         timePeriod,
         onlyWalkIn,
         selectedDoctorIds,
+        sortOrder,
       ];
 }
