@@ -1,6 +1,6 @@
 # Scelta Medico Toscana
 
-**Live Web App:** https://quacksort.github.io/scelta_medico_app/
+**Live Web App:** https://medicitoscana.it/
 
 App Flutter (Web + Mobile, **Italiano / English**) per cercare **Medici di Medicina Generale (MMG)** e **Pediatri di Libera Scelta (PLS)** in tutta la **Toscana** (AUSL Toscana Centro, Nord-Ovest e Sud-Est) su mappa interattiva e ordinarli per distanza dal proprio indirizzo.
 
@@ -44,7 +44,7 @@ flutter run -d chrome   # oppure su Android / iOS / Linux
 Per puntare a un JSON aggiornato ospitato altrove su build mobile:
 
 ```bash
-flutter run --dart-define=DATA_URL=https://quacksort.github.io/scelta_medico_app/toscana_medici.json
+flutter run --dart-define=DATA_URL=https://medicitoscana.it/toscana_medici.json
 ```
 
 ## Licenze, fonti dati e contatti

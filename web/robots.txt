@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quacksort.github.io/scelta_medico_app/sitemap.xml
+Sitemap: https://medicitoscana.it/sitemap.xml

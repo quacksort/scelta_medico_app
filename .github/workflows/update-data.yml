@@ -86,7 +86,7 @@ jobs:
       - name: Install dependencies and build Flutter Web
         run: |
           flutter pub get
-          flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+          flutter build web --release --base-href "/"
           cp assets/data/toscana_medici.json build/web/toscana_medici.json
 
       - name: Upload Pages artifact
