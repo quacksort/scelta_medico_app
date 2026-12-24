@@ -307,7 +307,7 @@ class _AvailabilityBadge extends StatelessWidget {
       fg = AppTheme.fullSlate;
       bg = AppTheme.fullBg;
       label = s.fullStatus;
-    } else if (slots < 20) {
+    } else if (slots < AppStrings.lowSlotsThreshold) {
       fg = AppTheme.lowAmber;
       bg = AppTheme.lowBg;
       label = s.limitedSlotsStatus;
