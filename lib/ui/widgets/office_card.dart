@@ -29,7 +29,7 @@ class OfficeCard extends StatelessWidget {
       selected: isSelected,
       label:
           '${m.displayTitle}, ${s.doctorTypeLabel(m.tipologia)}, '
-          '${m.isAvailable ? s.openSlotsCount(m.scelteDisponibili) : s.noSlots}, '
+          '${s.availabilityTier(m.scelteDisponibili)}, '
           '${a.fullAddress}'
           '${entry.distanceKm != null ? ", ${ExternalActions.formatDistance(entry.distanceKm, lang: s.lang)}" : ""}',
       child: Card(
@@ -306,15 +306,15 @@ class _AvailabilityBadge extends StatelessWidget {
     if (slots <= 0) {
       fg = AppTheme.fullSlate;
       bg = AppTheme.fullBg;
-      label = s.noSlots;
+      label = s.fullStatus;
     } else if (slots < 20) {
       fg = AppTheme.lowAmber;
       bg = AppTheme.lowBg;
-      label = s.slotsCount(slots);
+      label = s.limitedSlotsStatus;
     } else {
       fg = AppTheme.availableGreen;
       bg = AppTheme.availableBg;
-      label = s.slotsCount(slots);
+      label = s.availableStatus;
     }
 
     return Container(

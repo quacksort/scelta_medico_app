@@ -394,7 +394,7 @@ class FilterBar extends StatelessWidget {
                                     ),
                                     subtitle: Text(
                                       '${s.doctorTypeShort(m.tipologia)} · $comuniLabel · '
-                                      '${m.isAvailable ? s.slotsCount(m.scelteDisponibili) : s.fullStatus}',
+                                      '${s.availabilityTier(m.scelteDisponibili)}',
                                       style: const TextStyle(
                                         fontSize: 12,
                                         color: AppTheme.textSecondary,

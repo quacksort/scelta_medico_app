@@ -314,8 +314,19 @@ class AppStrings {
       _t('Apri su Google Maps', 'Open in Google Maps');
   String get callButton => _t('Chiama', 'Call');
   String get detailsButton => _t('Dettagli', 'Details');
-  String get noSlots => _t('Nessun posto', 'Full');
+  String get noSlots => _t('Completo', 'Full');
   String get fullStatus => _t('Completo', 'Full');
+  String get availableStatus => _t('Disponibile', 'Available');
+  String get limitedSlotsStatus => _t('Pochi posti', 'Limited slots');
+  String availabilityTier(int slots) {
+    if (slots <= 0) return fullStatus;
+    if (slots < 20) return limitedSlotsStatus;
+    return availableStatus;
+  }
+  String get indicativeAvailabilityNote => _t(
+        'Disponibilità indicativa da dati ESTAR aggiornati più volte al giorno: conferma sempre i posti effettivi (ed eventuali deroghe familiari) sul portale ufficiale Cambio Medico.',
+        'Indicative availability from ESTAR data synced multiple times daily: always confirm live slots (and family exceptions) on the official Cambio Medico portal.',
+      );
   String slotsCount(int slots) {
     if (slots <= 0) return noSlots;
     if (isEn) return '$slots ${slots == 1 ? "slot" : "slots"}';
