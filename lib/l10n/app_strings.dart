@@ -127,6 +127,53 @@ class AppStrings {
   String get githubProject => _t('Progetto su GitHub', 'GitHub project');
   String get openCambioMedico =>
       _t('Apri Cambio Medico', 'Open Change Doctor Portal');
+  String get howToSwitchButton =>
+      _t('Come cambiare medico', 'How to switch');
+  String get howToSwitchDetailLink => _t(
+        'Come fare il cambio medico? (anche fuori comune, familiari o fuorisede)',
+        'How to switch doctors? (out-of-area, family or temporary residence)',
+      );
+  String get howToSwitchTitle =>
+      _t('Come fare il cambio medico in Toscana', 'How to switch doctors in Tuscany');
+  String get howToSwitchSubtitle => _t(
+        'La procedura cambia a seconda che il medico sia nel tuo comune/ambito o in un caso speciale.',
+        'The procedure depends on whether the doctor is in your residence district or a special case.',
+      );
+  String clinicBelongsToUsl(String uslLabel) => isEn
+      ? 'This clinic belongs to AUSL $uslLabel.'
+      : 'Questo ambulatorio appartiene all\'AUSL $uslLabel.';
+  String get guideStandardTitle =>
+      _t('1. Cambio standard (stesso comune / ambito)', '1. Standard switch (same municipality / district)');
+  String get guideStandardBody => _t(
+        'Se sei residente nello stesso ambito territoriale del medico e risultano posti liberi, puoi fare il cambio subito online con SPID, CIE o Tessera Sanitaria (CNS) sul Portale Cambio Medico o sull\'App Toscana Salute. In alternativa puoi recarti in una farmacia convenzionata, a un Totem PuntoSì o allo sportello Anagrafe Sanitaria della tua AUSL.',
+        'If you live in the same health district as the doctor and slots are open, switch online right away with SPID, CIE, or Tessera Sanitaria (CNS) via the Change Doctor Portal or the Toscana Salute app. You can also do it at participating pharmacies, PuntoSì kiosks, or your AUSL Anagrafe Sanitaria desk.',
+      );
+  String get guideOutOfAreaTitle =>
+      _t('2. Medico fuori comune / fuori ambito (scelta in deroga)', '2. Doctor outside your town / district (deroga)');
+  String get guideOutOfAreaBody => _t(
+        'Non si può fare dal portale online standard. Serve la procedura di "scelta in deroga" (ammessa per vicinanza/viabilità, continuità di cura o ricongiungimento familiare): 1) chiedi al medico la firma di accettazione sul modulo aziendale della tua AUSL; 2) invia il modulo con documento d\'identità e tessera sanitaria all\'Anagrafe Sanitaria della tua Zona-Distretto (via email/PEC o allo sportello su appuntamento).',
+        'This cannot be done via the standard online portal. Use the "scelta in deroga" request (allowed for proximity/commute, continuity of care, or family reunification): 1) ask the doctor to sign acceptance on your AUSL form; 2) send the form with ID and health card (Tessera Sanitaria) to your district Anagrafe Sanitaria office via email/PEC or in person.',
+      );
+  String get guideFamilyTitle =>
+      _t('3. Hai un familiare convivente con quel medico (ricongiungimento)', '3. Living with a relative who has that doctor (family reunification)');
+  String get guideFamilyBody => _t(
+        'Coniuge, convivente e figli nello stesso stato di famiglia possono richiedere lo stesso medico di famiglia anche se risulta "Completo" (massimale raggiunto). Anche questo caso non è gestibile sul portale online né in farmacia: va inviata la richiesta all\'Anagrafe Sanitaria della tua AUSL allegando il modulo con accettazione del medico e i documenti.',
+        'Spouses, partners, and children in the same household can request the same family doctor even if the doctor shows as "Full". This also cannot be done online or at a pharmacy: submit the AUSL form with the doctor\'s acceptance and ID/health card to your AUSL Anagrafe Sanitaria office.',
+      );
+  String get guideTemporaryTitle =>
+      _t('4. Studenti fuorisede, lavoratori o motivi di salute (domicilio sanitario)', '4. Students, workers, or medical stay (temporary health domicile)');
+  String get guideTemporaryBody => _t(
+        'Se vivi temporaneamente in un comune toscano diverso dalla residenza per studio, lavoro o motivi di salute, puoi richiedere il domicilio sanitario da 3 mesi fino a 1 anno (rinnovabile). Presenta domanda all\'Anagrafe Sanitaria della AUSL del domicilio allegando la documentazione (iscrizione universitaria, contratto di lavoro o certificazione medica) insieme a documento e tessera sanitaria.',
+        'If you temporarily live in a different Tuscan town for study, work, or health reasons, you can apply for temporary health domicile ("domicilio sanitario") for 3 months to 1 year (renewable). Apply at the local AUSL Anagrafe Sanitaria with proof (university enrollment, job contract, or medical note), ID, and health card.',
+      );
+  String get guideWhereToGoTitle =>
+      _t('Dove trovare moduli, email e sportelli della tua AUSL', 'Where to find your AUSL forms, emails & offices');
+  String get guideWhereToGoBody => _t(
+        'Cerca "Scelta e revoca medico" o "Anagrafe Sanitaria" sul sito della tua Azienda USL per scaricare il modulo di deroga/domicilio e trovare l\'email o lo sportello della tua Zona-Distretto:',
+        'Search "Scelta e revoca medico" or "Anagrafe Sanitaria" on your AUSL website to download the deroga/domicilio form and find your district email or desk:',
+      );
+  String get dataInfoTooltip =>
+      _t('Dettagli aggiornamento dati', 'Data freshness & source info');
 
   // Address search bar
   String get searchAddressSemantic =>

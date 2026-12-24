@@ -290,9 +290,66 @@ void main() {
     expect(find.text('Report bug'), findsOneWidget);
 
     // Open info dialog and verify email + English copy
-    await tester.tap(find.byIcon(Icons.info_outline_rounded));
+    await tester.tap(find.byIcon(Icons.info_outline_rounded).first);
     await tester.pumpAndSettle();
     expect(find.textContaining('quacksort@gmail.com'), findsOneWidget);
     expect(find.text('Contact & bug reports'), findsOneWidget);
+  });
+
+  testWidgets(
+      'Shows data update timestamp and opens How to switch doctor guide with all 4 cases',
+      (tester) async {
+    tester.view.physicalSize = const Size(1280, 960);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      SceltaMedicoApp(
+        repository: _FakeDatasetRepository(),
+        geocodingService: _fakeGeocoding(),
+        locationService: LocationService(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Summary strip displays data freshness timestamp
+    expect(find.textContaining('Dati aggiornati al'), findsOneWidget);
+
+    // Tap Dott. Giulia Neri card -> opens detail sheet with timestamp & guide CTA
+    await tester.tap(find.text('Dott. Giulia Neri'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Come fare il cambio medico?'), findsOneWidget);
+
+    // Scroll down inside the clinic detail sheet to verify the data-updated note
+    await tester.scrollUntilVisible(
+      find.textContaining('indicativa'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Dati aggiornati al'), findsNWidgets(2));
+
+    // Scroll back up to tap the guide CTA inside the clinic detail sheet
+    await tester.scrollUntilVisible(
+      find.textContaining('Come fare il cambio medico?'),
+      -200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Come fare il cambio medico?'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Come fare il cambio medico in Toscana'), findsOneWidget);
+    expect(find.textContaining('Toscana Centro'), findsWidgets);
+    expect(find.textContaining('1. Cambio standard'), findsOneWidget);
+    expect(find.textContaining('2. Medico fuori comune'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.textContaining('4. Studenti fuorisede'),
+      250,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('3. Hai un familiare convivente'), findsOneWidget);
+    expect(find.textContaining('4. Studenti fuorisede'), findsOneWidget);
   });
 }

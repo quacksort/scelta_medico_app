@@ -3,16 +3,23 @@ import 'package:scelta_medico_app/l10n/app_strings.dart';
 import 'package:scelta_medico_app/models/medico.dart';
 import 'package:scelta_medico_app/ui/theme.dart';
 import 'package:scelta_medico_app/ui/utils/external_actions.dart';
+import 'package:scelta_medico_app/ui/widgets/how_to_switch_sheet.dart';
 
 class ClinicDetailSheet extends StatelessWidget {
   const ClinicDetailSheet({
     super.key,
     required this.clinic,
+    this.dataUpdatedAt,
   });
 
   final ClinicGroup clinic;
+  final DateTime? dataUpdatedAt;
 
-  static Future<void> show(BuildContext context, ClinicGroup clinic) {
+  static Future<void> show(
+    BuildContext context,
+    ClinicGroup clinic, {
+    DateTime? dataUpdatedAt,
+  }) {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -21,7 +28,12 @@ class ClinicDetailSheet extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
-      builder: (_) => SelectionArea(child: ClinicDetailSheet(clinic: clinic)),
+      builder: (_) => SelectionArea(
+        child: ClinicDetailSheet(
+          clinic: clinic,
+          dataUpdatedAt: dataUpdatedAt,
+        ),
+      ),
     );
   }
 
@@ -165,7 +177,36 @@ class ClinicDetailSheet extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: TextButton.icon(
+                style: TextButton.styleFrom(
+                  backgroundColor: AppTheme.primaryLight.withValues(alpha: 0.55),
+                  foregroundColor: AppTheme.primaryTeal,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                onPressed: () {
+                  final usl = clinic.entries.isNotEmpty
+                      ? clinic.entries.first.medico.usl
+                      : null;
+                  HowToSwitchSheet.show(context, highlightUsl: usl);
+                },
+                icon: const Icon(Icons.help_outline_rounded, size: 17),
+                label: Text(
+                  s.howToSwitchDetailLink,
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
             Semantics(
               header: true,
               child: Text(
@@ -201,12 +242,30 @@ class ClinicDetailSheet extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(
-                      s.indicativeAvailabilityNote,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppTheme.textSecondary,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (dataUpdatedAt != null) ...[
+                          Text(
+                            s.dataUpdatedAt(
+                              ExternalActions.formatDateIt(dataUpdatedAt),
+                            ),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: AppTheme.textPrimary,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                        ],
+                        Text(
+                          s.indicativeAvailabilityNote,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppTheme.textSecondary,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

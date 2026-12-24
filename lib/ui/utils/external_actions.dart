@@ -97,6 +97,16 @@ class ExternalActions {
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
+  static Uri uslPortalUri(UslArea usl) => switch (usl) {
+        UslArea.centro => Uri.parse('https://www.uslcentro.toscana.it/'),
+        UslArea.nordOvest => Uri.parse('https://www.uslnordovest.toscana.it/'),
+        UslArea.sudEst => Uri.parse('https://www.uslsudest.toscana.it/'),
+      };
+
+  static Future<void> openUslPortal(UslArea usl) async {
+    await launchUrl(uslPortalUri(usl), mode: LaunchMode.externalApplication);
+  }
+
   /// Extracts a safe, dialable phone number (digits only, optional leading '+').
   /// Prevents tel: URI injection characters (such as ';', ',', '#', '*', or schemes).
   static String? extractDialablePhone(String? raw) {

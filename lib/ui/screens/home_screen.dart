@@ -13,6 +13,7 @@ import 'package:scelta_medico_app/ui/utils/map_animator.dart';
 import 'package:scelta_medico_app/ui/widgets/address_search_bar.dart';
 import 'package:scelta_medico_app/ui/widgets/clinic_detail_sheet.dart';
 import 'package:scelta_medico_app/ui/widgets/filter_bar.dart';
+import 'package:scelta_medico_app/ui/widgets/how_to_switch_sheet.dart';
 import 'package:scelta_medico_app/ui/widgets/medici_map.dart';
 import 'package:scelta_medico_app/ui/widgets/office_card.dart';
 
@@ -45,8 +46,13 @@ class _HomeScreenState extends State<HomeScreen>
   }
 
   void _onMapPinTapped(BuildContext context, ClinicGroup clinic) {
-    context.read<MediciCubit>().selectClinic(clinic);
-    ClinicDetailSheet.show(context, clinic);
+    final cubit = context.read<MediciCubit>();
+    cubit.selectClinic(clinic);
+    ClinicDetailSheet.show(
+      context,
+      clinic,
+      dataUpdatedAt: cubit.state.dataset?.generatedAt,
+    );
   }
 
   void _onMapLongPressed(BuildContext context, LatLng point) {
@@ -81,7 +87,11 @@ class _HomeScreenState extends State<HomeScreen>
         matchingClinic.point,
         currentZoom < 14.5 ? 15.0 : currentZoom,
       );
-      ClinicDetailSheet.show(context, matchingClinic);
+      ClinicDetailSheet.show(
+        context,
+        matchingClinic,
+        dataUpdatedAt: state.dataset?.generatedAt,
+      );
     } else if (entry.ambulatorio.point != null) {
       final synthetic = ClinicGroup(
         locationKey: entry.ambulatorio.locationKey,
@@ -93,7 +103,11 @@ class _HomeScreenState extends State<HomeScreen>
         distanceKm: entry.distanceKm,
         entries: [entry],
       );
-      ClinicDetailSheet.show(context, synthetic);
+      ClinicDetailSheet.show(
+        context,
+        synthetic,
+        dataUpdatedAt: state.dataset?.generatedAt,
+      );
     }
   }
 
@@ -210,6 +224,14 @@ class _HomeScreenState extends State<HomeScreen>
             ),
           ),
           actions: [
+            TextButton.icon(
+              onPressed: () {
+                Navigator.pop(ctx);
+                HowToSwitchSheet.show(context);
+              },
+              icon: const Icon(Icons.help_outline_rounded, size: 17),
+              label: Text(s.howToSwitchButton),
+            ),
             TextButton(
               onPressed: ExternalActions.openCambioMedico,
               child: Text(s.openCambioMedico),
@@ -305,16 +327,32 @@ class _HomeScreenState extends State<HomeScreen>
             const Icon(Icons.local_hospital_rounded,
                 color: AppTheme.primaryTeal, size: 24),
             const SizedBox(width: 10),
-            Text(
-              s.appTitle,
-              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
+            Flexible(
+              child: Text(
+                s.appTitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style:
+                    const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
+              ),
             ),
           ],
         ),
         actions: [
           const _LanguageSwitchPill(),
-          const SizedBox(width: 6),
+          const SizedBox(width: 4),
           TextButton.icon(
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+            ),
+            onPressed: () => HowToSwitchSheet.show(context),
+            icon: const Icon(Icons.help_outline_rounded, size: 17),
+            label: Text(s.howToSwitchButton),
+          ),
+          TextButton.icon(
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+            ),
             onPressed: () => ExternalActions.openBugReport(
               title: s.isEn
                   ? 'Bug / data error report'
@@ -335,6 +373,9 @@ class _HomeScreenState extends State<HomeScreen>
             label: Text(s.reportBug),
           ),
           TextButton.icon(
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+            ),
             onPressed: ExternalActions.openCambioMedico,
             icon: const Icon(Icons.open_in_new_rounded, size: 17),
             label: Text(s.cambioMedicoPortal),
@@ -344,7 +385,7 @@ class _HomeScreenState extends State<HomeScreen>
             onPressed: () => _showInfoDialog(context, state),
             icon: const Icon(Icons.info_outline_rounded),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 6),
         ],
       ),
       body: Row(
@@ -386,7 +427,12 @@ class _HomeScreenState extends State<HomeScreen>
                   child: SelectionArea(
                     child: Column(
                       children: [
-                        _ResultsSummaryStrip(state: state),
+                        _ResultsSummaryStrip(
+                          state: state,
+                          onTapInfo: () => _showInfoDialog(context, state),
+                          onTapHowToSwitch: () =>
+                              HowToSwitchSheet.show(context),
+                        ),
                         Expanded(
                           child: _OfficesListView(
                             state: state,
@@ -530,6 +576,9 @@ class _HomeScreenState extends State<HomeScreen>
                         scrollController: scrollController,
                         onTapEntry: (e) =>
                             _onOfficeCardTapped(context, state, e),
+                        onTapInfo: () => _showInfoDialog(context, state),
+                        onTapHowToSwitch: () =>
+                            HowToSwitchSheet.show(context),
                       ),
                     ),
                   ),
@@ -601,8 +650,15 @@ class _LanguageSwitchPill extends StatelessWidget {
 }
 
 class _ResultsSummaryStrip extends StatelessWidget {
-  const _ResultsSummaryStrip({required this.state});
+  const _ResultsSummaryStrip({
+    required this.state,
+    this.onTapInfo,
+    this.onTapHowToSwitch,
+  });
+
   final MediciState state;
+  final VoidCallback? onTapInfo;
+  final VoidCallback? onTapHowToSwitch;
 
   @override
   Widget build(BuildContext context) {
@@ -648,14 +704,87 @@ class _ResultsSummaryStrip extends StatelessWidget {
                 ),
               ],
             ),
-            if (updatedAt != null) ...[
-              const SizedBox(height: 2),
-              Text(
-                s.dataUpdatedAt(ExternalActions.formatDateIt(updatedAt)),
-                style: const TextStyle(
-                  fontSize: 11.5,
-                  color: AppTheme.textMuted,
-                ),
+            if (updatedAt != null || onTapHowToSwitch != null) ...[
+              const SizedBox(height: 3),
+              Wrap(
+                spacing: 10,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (updatedAt != null)
+                    Tooltip(
+                      message: s.dataInfoTooltip,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(6),
+                        onTap: onTapInfo,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 2,
+                            horizontal: 2,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  s.dataUpdatedAt(
+                                      ExternalActions.formatDateIt(updatedAt)),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 11.5,
+                                    color: AppTheme.textMuted,
+                                  ),
+                                ),
+                              ),
+                              if (onTapInfo != null) ...[
+                                const SizedBox(width: 4),
+                                const Icon(
+                                  Icons.info_outline_rounded,
+                                  size: 14,
+                                  color: AppTheme.textMuted,
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  if (onTapHowToSwitch != null)
+                    InkWell(
+                      borderRadius: BorderRadius.circular(6),
+                      onTap: onTapHowToSwitch,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 2,
+                          horizontal: 2,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.help_outline_rounded,
+                              size: 13.5,
+                              color: AppTheme.primaryTeal,
+                            ),
+                            const SizedBox(width: 3),
+                            Flexible(
+                              child: Text(
+                                s.howToSwitchButton,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppTheme.primaryTeal,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ],
             if (!hasLoc) ...[
@@ -778,11 +907,15 @@ class _MobileOfficesSheetContent extends StatelessWidget {
     required this.state,
     required this.scrollController,
     required this.onTapEntry,
+    required this.onTapInfo,
+    required this.onTapHowToSwitch,
   });
 
   final MediciState state;
   final ScrollController scrollController;
   final ValueChanged<OfficeEntry> onTapEntry;
+  final VoidCallback onTapInfo;
+  final VoidCallback onTapHowToSwitch;
 
   @override
   Widget build(BuildContext context) {
@@ -809,7 +942,11 @@ class _MobileOfficesSheetContent extends StatelessWidget {
                   ),
                 ),
               ),
-              _ResultsSummaryStrip(state: state),
+              _ResultsSummaryStrip(
+                state: state,
+                onTapInfo: onTapInfo,
+                onTapHowToSwitch: onTapHowToSwitch,
+              ),
             ],
           ),
         ),
