@@ -1,10 +1,21 @@
-name: Sync Tuscany Doctors Data & Deploy Web
+name: Sync Tuscany Doctors Data & AI Address Resolver
 
+# Note: ESTAR ADIBA (servizi.estar.toscana.it) geo-blocks non-Italian IPs, so
+# scheduled 3x/day sync runs outbound-only from an Italian Raspberry Pi via
+# scripts/pi_sync.sh using a repo-scoped SSH Deploy Key.
+# This workflow stays available for manual runs (e.g. AI resolution of any new
+# addresses in data/needs_review.json using GitHub's GEMINI_API_KEY secret).
 on:
-  schedule:
-    # 3x daily at 05:15, 11:15, 17:15 UTC (~06:15/07:15, 12:15/13:15, 18:15/19:15 Rome time)
-    - cron: "15 5,11,17 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Sync mode"
+        required: true
+        default: "ai_resolve_only"
+        type: choice
+        options:
+          - ai_resolve_only
+          - full_live_sync
 
 permissions:
   contents: write
@@ -40,7 +51,8 @@ jobs:
           )
           "
 
-      - name: Sync ESTAR ADIBA and geocode new addresses
+      - name: Sync ESTAR ADIBA (live, requires Italian/unblocked network)
+        if: ${{ inputs.mode == 'full_live_sync' }}
         run: |
           python3 scripts/sync_toscana_medici.py \
             --require-live \
@@ -51,7 +63,7 @@ jobs:
             --workers 1 \
             --photon-rps 1.5
 
-      - name: Optional AI resolution for newly failed addresses
+      - name: AI resolution for addresses in data/needs_review.json
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -87,7 +99,7 @@ jobs:
             git add assets/data/toscana_medici.json data/needs_review.json
           fi
           if ! git diff --cached --quiet; then
-            git commit -m "chore(data): sync ESTAR Tuscany doctors snapshot"
+            git commit -m "chore(data): update ESTAR dataset / AI address overrides"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
@@ -97,7 +109,7 @@ jobs:
 
   build-web:
     needs: sync-data
-    if: needs.sync-data.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.sync-data.outputs.changed == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
