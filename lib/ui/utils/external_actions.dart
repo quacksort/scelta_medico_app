@@ -98,13 +98,59 @@ class ExternalActions {
   }
 
   static Uri uslPortalUri(UslArea usl) => switch (usl) {
-        UslArea.centro => Uri.parse('https://www.uslcentro.toscana.it/'),
-        UslArea.nordOvest => Uri.parse('https://www.uslnordovest.toscana.it/'),
-        UslArea.sudEst => Uri.parse('https://www.uslsudest.toscana.it/'),
+        UslArea.centro => Uri.parse(
+            'https://www.uslcentro.toscana.it/medico-di-famiglia-e-pediatra-scelta/scelta-e-cambio-del-medico-di-famiglia-o-del-pediatra',
+          ),
+        UslArea.nordOvest => Uri.parse(
+            'https://www.uslnordovest.toscana.it/come-fare-per/scegliere-medico-o-pediatra-di-famiglia',
+          ),
+        UslArea.sudEst => Uri.parse(
+            'https://www.uslsudest.toscana.it/come-fare-per/scegliere-il-medico-o-il-pediatra',
+          ),
       };
 
+  static Uri uslDerogaUri(UslArea usl) => switch (usl) {
+        UslArea.centro => Uri.parse(
+            'https://www.uslcentro.toscana.it/medico-di-famiglia-e-pediatra-scelta/scelta-e-cambio-del-medico-di-famiglia-o-del-pediatra/cose-e-la-scelta-in-deroga',
+          ),
+        UslArea.nordOvest => Uri.parse(
+            'https://www.uslnordovest.toscana.it/moduli/227-medico/9192-scelta-medico-in-deroga',
+          ),
+        UslArea.sudEst => Uri.parse(
+            'https://www.uslsudest.toscana.it/come-fare-per/scegliere-il-medico-o-il-pediatra/scelta-in-deroga-territoriale-del-medico-pediatra-di-famiglia',
+          ),
+      };
+
+  static Uri uslDomicilioUri(UslArea usl) => switch (usl) {
+        UslArea.centro => Uri.parse(
+            'https://www.uslcentro.toscana.it/medico-di-famiglia-e-pediatra-scelta/scelta-e-cambio-del-medico-di-famiglia-o-del-pediatra/cambio-medico-pediatra-via-email',
+          ),
+        UslArea.nordOvest => Uri.parse(
+            'https://www.uslnordovest.toscana.it/come-fare-per/982-avere-il-domicilio-sanitario',
+          ),
+        UslArea.sudEst => Uri.parse(
+            'https://www.uslsudest.toscana.it/come-fare-per/scegliere-il-medico-o-il-pediatra/domicilio-sanitario-temporaneo',
+          ),
+      };
+
+  static Uri uslAnagrafeUri(UslArea usl) => switch (usl) {
+        UslArea.centro => Uri.parse(
+            'https://www.uslcentro.toscana.it/medico-di-famiglia-e-pediatra-scelta/scelta-e-cambio-del-medico-di-famiglia-o-del-pediatra/cambio-medico-pediatra-via-email',
+          ),
+        UslArea.nordOvest => Uri.parse(
+            'https://www.uslnordovest.toscana.it/come-fare-per/scegliere-medico-o-pediatra-di-famiglia',
+          ),
+        UslArea.sudEst => Uri.parse(
+            'https://www.uslsudest.toscana.it/come-fare-per/scegliere-il-medico-o-il-pediatra',
+          ),
+      };
+
+  static Future<void> openExternalUri(Uri uri) async {
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+
   static Future<void> openUslPortal(UslArea usl) async {
-    await launchUrl(uslPortalUri(usl), mode: LaunchMode.externalApplication);
+    await openExternalUri(uslPortalUri(usl));
   }
 
   /// Extracts a safe, dialable phone number (digits only, optional leading '+').

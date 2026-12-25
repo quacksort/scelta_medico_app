@@ -329,13 +329,27 @@ void main() {
     expect(find.textContaining('Toscana Centro'), findsWidgets);
     expect(find.textContaining('1. Cambio standard'), findsOneWidget);
     expect(find.textContaining('2. Medico fuori comune'), findsOneWidget);
+    expect(find.textContaining('TPX 2199'), findsOneWidget);
+
+    // Switching AUSL chip updates the form guidance and deep link labels
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Toscana Sud-Est'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('non residenti'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.textContaining('3. Hai un familiare convivente'),
+      250,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('3. Hai un familiare convivente'), findsOneWidget);
+
     await tester.scrollUntilVisible(
       find.textContaining('4. Studenti fuorisede'),
       250,
       scrollable: find.byType(Scrollable).last,
     );
     await tester.pumpAndSettle();
-    expect(find.textContaining('3. Hai un familiare convivente'), findsOneWidget);
     expect(find.textContaining('4. Studenti fuorisede'), findsOneWidget);
   });
 

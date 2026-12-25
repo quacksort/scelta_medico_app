@@ -43,6 +43,7 @@ jobs:
       - name: Sync ESTAR ADIBA and geocode new addresses
         run: |
           python3 scripts/sync_toscana_medici.py \
+            --require-live \
             --cache data/geocode_cache.json \
             --overrides data/address_overrides.json \
             --review data/needs_review.json \

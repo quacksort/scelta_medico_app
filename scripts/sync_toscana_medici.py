@@ -273,14 +273,17 @@ def is_non_physical_office(ubicazione: str) -> bool:
 
 def clean_address_for_display(ubicazione: str, comune: str) -> str:
     s = norm_text(ubicazione)
-    # Remove trailing ", COMUNE" duplication if present
+    # Remove repeated trailing ", COMUNE" / " COMUNE" duplications from live ESTAR
     if comune:
-        s = re.sub(
-            rf",?\s*{re.escape(comune.strip())}\s*$",
-            "",
-            s,
+        pattern = re.compile(
+            rf"(?:,\s*|\s+){re.escape(comune.strip())}\s*$",
             flags=re.IGNORECASE,
-        ).strip(" ,;-")
+        )
+        for _ in range(3):
+            nxt = pattern.sub("", s).strip(" ,;-")
+            if not nxt or nxt == s:
+                break
+            s = nxt
     return s or norm_text(ubicazione)
 
 
@@ -446,6 +449,7 @@ def fetch_all_estar(
     raw_cache_path: Path = Path("data/estar_raw_cache.json"),
     existing_output_path: Path | None = None,
     offline: bool = False,
+    require_live: bool = False,
 ) -> tuple[dict[str, list[dict]], dict[str, Any]]:
     by_usl: dict[str, list[dict]] = {}
     sources_meta: dict[str, Any] = {}
@@ -475,6 +479,8 @@ def fetch_all_estar(
             )
             return by_usl, sources_meta
         except Exception as e:
+            if require_live:
+                raise RuntimeError(f"ESTAR live fetch failed (--require-live): {e}") from e
             print(f"[ESTAR] Live fetch failed ({e}); checking local snapshot fallback...", file=sys.stderr, flush=True)
 
     if raw_cache_path.exists():
@@ -1051,6 +1057,32 @@ def address_cache_key(comune: str, ubicazione: str) -> str:
     return f"{comune.upper()}||{primary.upper()}"
 
 
+def lookup_override(
+    overrides: dict[str, Any],
+    comune: str,
+    ubicazione: str,
+) -> dict[str, Any] | None:
+    """Match an override against raw, cleaned, comma-normalized, and variant keys."""
+    cu = comune.upper()
+    cleaned = clean_address_for_display(ubicazione, comune)
+    comma_free = re.sub(r"\s*,\s*", " ", cleaned).strip()
+    candidates = [
+        raw_office_key(comune, ubicazione),
+        address_cache_key(comune, ubicazione),
+        raw_office_key(comune, cleaned),
+        f"{cu}||{comma_free.upper()}",
+    ]
+    for v in extract_street_variants(cleaned, comune):
+        candidates.append(f"{cu}||{v.upper()}")
+        v_cf = re.sub(r"\s*,\s*", " ", v).strip()
+        if v_cf != v:
+            candidates.append(f"{cu}||{v_cf.upper()}")
+    for k in candidates:
+        if k in overrides:
+            return overrides[k]
+    return None
+
+
 def build_dataset(
     cache_path: Path,
     output_path: Path,
@@ -1063,10 +1095,12 @@ def build_dataset(
     priority_comuni: list[str] | None = None,
     retry_comune: bool = False,
     offline_estar: bool = False,
+    require_live_estar: bool = False,
 ) -> None:
     by_usl, sources_meta = fetch_all_estar(
         existing_output_path=output_path,
         offline=offline_estar,
+        require_live=require_live_estar,
     )
     cache = load_cache(cache_path)
     overrides = load_overrides(overrides_path)
@@ -1087,9 +1121,8 @@ def build_dataset(
                 if comune:
                     all_comuni.add(comune.upper())
                 if ubic and not is_non_physical_office(ubic):
-                    rkey = raw_office_key(comune, ubic)
                     ckey = address_cache_key(comune, ubic)
-                    ov = overrides.get(rkey) or overrides.get(ckey)
+                    ov = lookup_override(overrides, comune, ubic)
                     if ov and ov.get("lat") is not None and ov.get("lon") is not None:
                         continue
                     effective_ubic = str(ov["fixedAddress"]) if (ov and ov.get("fixedAddress")) else ubic
@@ -1198,9 +1231,8 @@ def build_dataset(
                             note_contatti.append(info)
                     continue
 
-                rkey = raw_office_key(comune, ubic)
                 key = address_cache_key(comune, ubic)
-                ov = overrides.get(rkey) or overrides.get(key)
+                ov = lookup_override(overrides, comune, ubic)
                 if ov and ov.get("lat") is not None and ov.get("lon") is not None:
                     geo = {
                         "lat": float(ov["lat"]),
@@ -1339,6 +1371,7 @@ def main() -> None:
     parser.add_argument("--priority-comuni", type=str, default="", help="Comma-separated comuni to geocode first")
     parser.add_argument("--retry-comune", action="store_true", help="Retry addresses previously cached only at comune precision")
     parser.add_argument("--offline-estar", action="store_true", help="Skip live ESTAR fetch and reuse local snapshot")
+    parser.add_argument("--require-live", action="store_true", help="Fail instead of falling back to local snapshot if ESTAR is unreachable")
     args = parser.parse_args()
 
     prio = [c.strip() for c in args.priority_comuni.split(",") if c.strip()] or None
@@ -1354,6 +1387,7 @@ def main() -> None:
         priority_comuni=prio,
         retry_comune=args.retry_comune,
         offline_estar=args.offline_estar,
+        require_live_estar=args.require_live,
     )
 
 
