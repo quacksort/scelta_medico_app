@@ -82,6 +82,8 @@ print("true" if prev != curr else "false")
 PY
 )"
 
+CHECKED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
 if [ "$DATA_CHANGED" = "true" ] || [ "$FORCE" = "true" ]; then
   git add assets/data/toscana_medici.json data/geocode_cache.json data/needs_review.json
 else
@@ -90,12 +92,40 @@ else
   git add data/geocode_cache.json
 fi
 
-if git diff --cached --quiet; then
-  echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] No doctor/slot changes from ESTAR; skipping commit & push."
-  exit 0
+LAST_DATA_CHANGE_AT="$(python3 - <<'PY'
+import json, pathlib
+p = pathlib.Path("assets/data/toscana_medici.json")
+data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+print(data.get("generatedAt", ""))
+PY
+)"
+
+if ! git diff --cached --quiet; then
+  STAMP="$(date -u +%Y-%m-%d_%H:%M_UTC)"
+  git commit -m "chore(data): sync ESTAR Tuscany doctors ($STAMP)"
+  git push origin main
+  echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] Pushed updated ESTAR snapshot to origin/main."
+else
+  echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] No doctor/slot changes from ESTAR; skipping main commit."
 fi
 
-STAMP="$(date -u +%Y-%m-%d_%H:%M_UTC)"
-git commit -m "chore(data): sync ESTAR Tuscany doctors ($STAMP)"
-git push origin main
-echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] Pushed updated ESTAR snapshot to origin/main."
+# Always publish lightweight sync_status.json to single-commit 'status' branch
+# (zero main-branch noise, zero Pages rebuilds, updates app check timestamp immediately)
+STATUS_JSON="$(python3 - "$CHECKED_AT" "$LAST_DATA_CHANGE_AT" "$DATA_CHANGED" <<'PY'
+import json, sys
+print(json.dumps({
+    "lastCheckedAt": sys.argv[1],
+    "lastDataChangeAt": sys.argv[2] or sys.argv[1],
+    "dataChanged": sys.argv[3] == "true",
+}, separators=(",", ":")))
+PY
+)"
+
+if BLOB="$(printf '%s\n' "$STATUS_JSON" | git hash-object -w --stdin)" && \
+   TREE="$(printf '100644 blob %s\tsync_status.json\n' "$BLOB" | git mktree)" && \
+   COMMIT="$(git commit-tree "$TREE" -m "chore(status): ESTAR checked at $CHECKED_AT")" && \
+   git push --force origin "$COMMIT:refs/heads/status"; then
+  echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] Published sync_status.json (checked=$CHECKED_AT, changed=$DATA_CHANGED)."
+else
+  echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] Warning: failed to publish sync_status.json to status branch." >&2
+fi

@@ -52,7 +52,7 @@ class _HomeScreenState extends State<HomeScreen>
     ClinicDetailSheet.show(
       context,
       clinic,
-      dataUpdatedAt: cubit.state.dataset?.generatedAt,
+      dataUpdatedAt: cubit.state.dataset?.effectiveUpdatedAt,
     );
   }
 
@@ -91,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen>
       ClinicDetailSheet.show(
         context,
         matchingClinic,
-        dataUpdatedAt: state.dataset?.generatedAt,
+        dataUpdatedAt: state.dataset?.effectiveUpdatedAt,
       );
     } else if (entry.ambulatorio.point != null) {
       final synthetic = ClinicGroup(
@@ -107,7 +107,7 @@ class _HomeScreenState extends State<HomeScreen>
       ClinicDetailSheet.show(
         context,
         synthetic,
-        dataUpdatedAt: state.dataset?.generatedAt,
+        dataUpdatedAt: state.dataset?.effectiveUpdatedAt,
       );
     }
   }
@@ -129,7 +129,10 @@ class _HomeScreenState extends State<HomeScreen>
                 const SizedBox(height: 12),
                 Text(
                   s.infoMeta(
-                    updatedDate: ExternalActions.formatDateIt(ds?.generatedAt),
+                    updatedDate:
+                        ExternalActions.formatDateIt(ds?.effectiveUpdatedAt),
+                    lastDataChangeDate:
+                        ExternalActions.formatDateIt(ds?.generatedAt),
                     doctorsCount: ds?.medici.length ?? 0,
                     clinicsCount: ds?.totalAmbulatori ?? 0,
                   ),
@@ -671,7 +674,7 @@ class _ResultsSummaryStrip extends StatelessWidget {
     final offices = state.filteredOffices.length;
     final doctors = state.uniqueDoctorsCount;
     final hasLoc = state.userLocation != null;
-    final updatedAt = state.dataset?.generatedAt;
+    final updatedAt = state.dataset?.effectiveUpdatedAt;
     final effectiveSort = state.filter.effectiveSortOrder(hasLocation: hasLoc);
 
     return Semantics(

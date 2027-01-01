@@ -38,12 +38,23 @@ class MediciCubit extends Cubit<MediciState> {
         filteredOffices: offices,
         filteredClinics: clinics,
       ));
+      // Fetch lightweight last-checked timestamp in the background (non-blocking)
+      _refreshSyncStatus();
     } catch (e) {
       emit(state.copyWith(
         status: LoadStatus.error,
         errorMessage: 'Impossibile caricare i dati dei medici: $e',
       ));
     }
+  }
+
+  Future<void> _refreshSyncStatus() async {
+    final checkedAt = await _repository.fetchLastCheckedAt();
+    if (checkedAt == null || isClosed) return;
+    final ds = state.dataset;
+    if (ds == null) return;
+    if (ds.generatedAt != null && !checkedAt.isAfter(ds.generatedAt!)) return;
+    emit(state.copyWith(dataset: ds.copyWith(lastCheckedAt: checkedAt)));
   }
 
   void updateFilter(SearchFilter nextFilter) {

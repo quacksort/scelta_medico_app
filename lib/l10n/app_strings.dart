@@ -92,18 +92,23 @@ class AppStrings {
       );
   String infoMeta({
     required String updatedDate,
+    String? lastDataChangeDate,
     required int doctorsCount,
     required int clinicsCount,
-  }) =>
-      isEn
-          ? 'Data source: ESTAR ADIBA (Regione Toscana)\n'
-              'Last updated: $updatedDate\n'
-              'Doctors in catalog: $doctorsCount\n'
-              'Clinics: $clinicsCount'
-          : 'Fonte dati: ESTAR ADIBA (Regione Toscana)\n'
-              'Ultimo aggiornamento: $updatedDate\n'
-              'Medici nel catalogo: $doctorsCount\n'
-              'Ambulatori: $clinicsCount';
+  }) {
+    final hasSeparateChange =
+        lastDataChangeDate != null && lastDataChangeDate != updatedDate;
+    if (isEn) {
+      return 'Data source: ESTAR ADIBA (Regione Toscana)\n'
+          '${hasSeparateChange ? 'Last ESTAR check: $updatedDate\nLast data change: $lastDataChangeDate' : 'Last updated: $updatedDate'}\n'
+          'Doctors in catalog: $doctorsCount\n'
+          'Clinics: $clinicsCount';
+    }
+    return 'Fonte dati: ESTAR ADIBA (Regione Toscana)\n'
+        '${hasSeparateChange ? 'Ultimo controllo ESTAR: $updatedDate\nUltima variazione dati: $lastDataChangeDate' : 'Ultimo aggiornamento: $updatedDate'}\n'
+        'Medici nel catalogo: $doctorsCount\n'
+        'Ambulatori: $clinicsCount';
+  }
   String get longPressTip => _t(
         'Suggerimento: puoi tenere premuto un punto sulla mappa per impostare manualmente la tua posizione di riferimento.',
         'Tip: long-press anywhere on the map to manually drop or adjust your reference home pin.',

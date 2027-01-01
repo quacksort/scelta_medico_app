@@ -11,6 +11,11 @@ import 'package:scelta_medico_app/services/geocoding_service.dart';
 import 'package:scelta_medico_app/services/location_service.dart';
 
 class _FakeDatasetRepository extends DatasetRepository {
+  _FakeDatasetRepository() : super(statusUrl: '');
+
+  @override
+  Future<DateTime?> fetchLastCheckedAt() async => null;
+
   @override
   Future<({ToscanaDataset dataset, bool fromRemote})> loadDataset() async {
     return (

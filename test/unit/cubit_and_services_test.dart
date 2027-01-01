@@ -11,8 +11,12 @@ import 'package:scelta_medico_app/services/geocoding_service.dart';
 import 'package:scelta_medico_app/services/location_service.dart';
 
 class _StubRepo extends DatasetRepository {
-  _StubRepo({this.shouldThrow = false});
+  _StubRepo({this.shouldThrow = false, this.checkedAt}) : super(statusUrl: '');
   final bool shouldThrow;
+  final DateTime? checkedAt;
+
+  @override
+  Future<DateTime?> fetchLastCheckedAt() async => checkedAt;
 
   @override
   Future<({ToscanaDataset dataset, bool fromRemote})> loadDataset() async {
@@ -284,6 +288,41 @@ void main() {
       expect(await geo.searchAddresses('via cavour firenze'), isEmpty);
       final rev = await geo.reverseGeocode(43.77, 11.25);
       expect(rev, contains('43.7700'));
+    });
+  });
+
+  group('DatasetRepository sync status & lastCheckedAt', () {
+    test('parses sync_status.json and updates effectiveUpdatedAt when newer than generatedAt', () async {
+      final client = MockClient((req) async {
+        expect(req.url.toString(), contains('sync_status.json'));
+        return http.Response(
+          jsonEncode({
+            'lastCheckedAt': '2027-01-01T11:16:00Z',
+            'lastDataChangeAt': '2027-01-01T05:16:00Z',
+            'dataChanged': false,
+          }),
+          200,
+        );
+      });
+      final repo = DatasetRepository(httpClient: client);
+      final checked = await repo.fetchLastCheckedAt();
+      expect(checked, DateTime.utc(2027, 1, 1, 11, 16));
+
+      final cubit = MediciCubit(
+        repository: _StubRepo(checkedAt: DateTime.utc(2027, 1, 1, 11, 16)),
+        geocodingService: GeocodingService(
+          httpClient: MockClient((_) async => http.Response('{}', 200)),
+        ),
+        locationService: LocationService(),
+      );
+      await cubit.loadData();
+      // Let background _refreshSyncStatus() microtask settle
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(
+        cubit.state.dataset?.effectiveUpdatedAt,
+        DateTime.utc(2027, 1, 1, 11, 16),
+      );
+      await cubit.close();
     });
   });
 }

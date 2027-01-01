@@ -379,16 +379,36 @@ class ClinicGroup extends Equatable {
 
 class ToscanaDataset extends Equatable {
   final DateTime? generatedAt;
+  final DateTime? lastCheckedAt;
   final List<Medico> medici;
   final List<String> comuni;
   final int totalAmbulatori;
 
   const ToscanaDataset({
     required this.generatedAt,
+    this.lastCheckedAt,
     required this.medici,
     required this.comuni,
     required this.totalAmbulatori,
   });
+
+  /// Most recent timestamp confirming ESTAR data freshness: uses [lastCheckedAt]
+  /// when our Pi sync verified ESTAR more recently than the last data change.
+  DateTime? get effectiveUpdatedAt {
+    if (lastCheckedAt == null) return generatedAt;
+    if (generatedAt == null) return lastCheckedAt;
+    return lastCheckedAt!.isAfter(generatedAt!) ? lastCheckedAt : generatedAt;
+  }
+
+  ToscanaDataset copyWith({DateTime? lastCheckedAt}) {
+    return ToscanaDataset(
+      generatedAt: generatedAt,
+      lastCheckedAt: lastCheckedAt ?? this.lastCheckedAt,
+      medici: medici,
+      comuni: comuni,
+      totalAmbulatori: totalAmbulatori,
+    );
+  }
 
   factory ToscanaDataset.fromJson(Map<String, dynamic> json) {
     final mediciRaw = (json['medici'] as List<dynamic>?) ?? const [];
@@ -423,5 +443,11 @@ class ToscanaDataset extends Equatable {
   }
 
   @override
-  List<Object?> get props => [generatedAt, medici, comuni, totalAmbulatori];
+  List<Object?> get props => [
+        generatedAt,
+        lastCheckedAt,
+        medici,
+        comuni,
+        totalAmbulatori,
+      ];
 }
